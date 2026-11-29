@@ -1,5 +1,53 @@
 [
   {
+    "number": 84,
+    "id": "2026-11-30-clear-letter-detective-scanner",
+    "title": "찰칵찰칵! 또렷한 글자 탐정 스캐너",
+    "category": "국어·받침과 바른 맞춤법 스캔",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://emergent.sh/news/llamaindex-ocria-nano-1-8-1m-cpu-ocr-model",
+    "entry_html": "2026-11-30-clear-letter-detective-scanner/index.html",
+    "thumb_svg": "2026-11-30-clear-letter-detective-scanner/thumb.svg",
+    "html_bytes": 11380,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Pointer Events + 44px 터치 타깃",
+      "초1 맞춤법 낱말 4단계 스캔 + localStorage 최고점"
+    ],
+    "path": "2026-11-30-clear-letter-detective-scanner/index.html",
+    "thumb": "2026-11-30-clear-letter-detective-scanner/thumb.svg",
+    "thumbnail": "2026-11-30-clear-letter-detective-scanner/thumb.svg",
+    "date": "2026-11-30",
+    "created": "2026-11-30",
+    "title_ko": "🎮 찰칵찰칵! 또렷한 글자 탐정 스캐너",
+    "description": "🎮 찰칵찰칵! 또렷한 글자 탐정 스캐너 인터랙티브 미니게임입니다."
+  },
+  {
+    "number": 83,
+    "id": "2026-11-30-robot-chef-nine-pizza-party",
+    "title": "냠냠! 로봇 셰프의 아홉 판 피자 배달",
+    "category": "수학·가르기와 모으기(합 9)",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://emergent.sh/news/meta-muse-ai-agent-orders-9-pizzas-uk-first",
+    "entry_html": "2026-11-30-robot-chef-nine-pizza-party/index.html",
+    "thumb_svg": "2026-11-30-robot-chef-nine-pizza-party/thumb.svg",
+    "html_bytes": 10713,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Pointer Events + 44px 터치 타깃",
+      "합이 9가 되는 덧셈 4단계 + localStorage 최고점"
+    ],
+    "path": "2026-11-30-robot-chef-nine-pizza-party/index.html",
+    "thumb": "2026-11-30-robot-chef-nine-pizza-party/thumb.svg",
+    "thumbnail": "2026-11-30-robot-chef-nine-pizza-party/thumb.svg",
+    "date": "2026-11-30",
+    "created": "2026-11-30",
+    "title_ko": "🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달",
+    "description": "🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달 인터랙티브 미니게임입니다."
+  },
+  {
     "number": 82,
     "id": "2026-11-29-sleepy-memory-room-cleaner",
     "title": "쿨쿨 잠자는 컴퓨터 방 정리 대작전",

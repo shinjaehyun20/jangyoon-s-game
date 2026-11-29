@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>찰칵찰칵! 또렷한 글자 탐정 스캐너</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #E3F2FD 0%, #BBDEFB 100%);
+    color: #0D47A1;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #1976D2; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #0D47A1;
+  }
+  .top-title { font-size: 1.1rem; font-weight: 900; color: #0D47A1; }
+  .top-stats { display: flex; gap: 8px; font-size: 0.94rem; font-weight: 800; }
+  .pill { background: #E3F2FD; padding: 4px 10px; border-radius: 12px; border: 2px solid #1976D2; color: #0D47A1; }
+
+  .scanner-card {
+    background: #FFFFFF; border: 4px solid #0288D1; border-radius: 22px;
+    padding: 14px; text-align: center; box-shadow: 0 6px 0 #01579B;
+    margin: 6px 0;
+  }
+  .scanner-emoji { font-size: 2.5rem; margin-bottom: 4px; }
+  .scanner-label { font-size: 1.02rem; font-weight: 900; color: #01579B; margin-bottom: 6px; }
+  .clue-box {
+    font-size: 1.05rem; font-weight: 900; color: #0D47A1;
+    background: #F1F8E9; padding: 10px 12px; border-radius: 14px; border: 2px dashed #43A047;
+    line-height: 1.4;
+  }
+
+  .word-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; align-content: center; margin: 6px 0;
+  }
+  .word-btn {
+    background: #FFFFFF; border: 4px solid #1E88E5; border-radius: 20px;
+    padding: 12px 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 6px 0 #0D47A1; min-height: 108px;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .word-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0D47A1; }
+  .word-btn.good { background: #E8F5E9; border-color: #2E7D32; }
+  .word-btn.bad { background: #FFEBEE; border-color: #C62828; }
+  .word-text { font-size: 1.28rem; font-weight: 900; color: #0D47A1; margin-bottom: 4px; }
+  .word-sub { font-size: 0.84rem; font-weight: 800; color: #546E7A; }
+
+  .bottom-bar {
+    background: #FFFFFF; border: 3px solid #00897B; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #004D40;
+  }
+  .bottom-msg { font-size: 0.94rem; font-weight: 900; color: #004D40; flex: 1; }
+  .help-btn {
+    background: #0288D1; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 0.94rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #01579B; min-height: 44px;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(13, 71, 161, 0.82);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF; border: 5px solid #0288D1; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.4rem; font-weight: 900; color: #0D47A1; margin-bottom: 10px; }
+  .modal-body { font-size: 1rem; font-weight: 800; color: #1E293B; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-title">🔍 또렷한 글자 탐정 스캐너</div>
+    <div class="top-stats">
+      <span class="pill" id="stagePill">1 / 4 문서</span>
+      <span class="pill" id="scorePill">🌟 0점</span>
+    </div>
+  </div>
+
+  <div class="scanner-card">
+    <div class="scanner-emoji" id="scanEmoji">🐢📄</div>
+    <div class="scanner-label" id="scanLabel">1번 스캔 문서: 바른 낱말을 찾아 주세요!</div>
+    <div class="clue-box" id="clueBox">바닷속을 헤엄치는 동물이에요! 알맞게 쓰인 한글 낱말 카드는 무엇일까요?</div>
+  </div>
+
+  <div class="word-grid" id="wordGrid"></div>
+
+  <div class="bottom-bar">
+    <div class="bottom-msg" id="bottomMsg">⚡ 눈 깜짝할 사이(0.4초)에 바른 받침 글자를 찾아 터치해요!</div>
+    <button class="help-btn" id="hintBtn" type="button">글자 힌트</button>
+  </div>
+
+  <div class="modal" id="clearModal">
+    <div class="modal-box">
+      <div class="modal-title">🎉 초고속 글자 탐정 스캐너 완성!</div>
+      <div class="modal-body" id="clearBody">4장의 문서에 적힌 바른 한글 낱말을 0.4초 만에 또렷하게 읽어냈어요!</div>
+      <button class="help-btn" id="againBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const DOCS = [
+    {
+      emoji: "🐢🌊",
+      label: "1번 문서: 등딱지가 단단한 바다 동물",
+      clue: "“느릿느릿 걸어가지만 바다에서는 수영을 잘하는 [거북이]를 바르게 쓴 카드는?”",
+      hint: "💡 [거] + [북(ㄱ 받침)] + [이] = 거북이예요!",
+      correct: "거북이",
+      options: [
+        { word: "거북이", sub: "바른 맞춤법 카드" },
+        { word: "거부기", sub: "소리 나는 대로 쓴 글자" },
+        { word: "거붕이", sub: "받침이 다른 글자" },
+        { word: "고북이", sub: "모음이 다른 글자" }
+      ],
+      reason: "찰칵! [거북이] 글자를 정확히 스캔해서 도감에 저장했어요!"
+    },
+    {
+      emoji: "🌈☀️",
+      label: "2번 문서: 비 온 뒤 하늘에 뜨는 일곱 빛깔",
+      clue: "“비 온 뒤 해님이 반짝일 때 하늘에 뜨는 알록달록 [무지개]를 바르게 쓴 카드는?”",
+      hint: "💡 마지막 글자는 [아/어]가 아니라 [ㅐ(개)]를 써서 [무지개]예요!",
+      correct: "무지개",
+      options: [
+        { word: "무지개", sub: "바른 맞춤법 카드" },
+        { word: "무지게", sub: "ㅐ와 ㅔ가 헷갈린 글자" },
+        { word: "무자개", sub: "가운데 글자가 다른 카드" },
+        { word: "모지개", sub: "첫 글자가 다른 카드" }
+      ],
+      reason: "찰칵! 일곱 빛깔 [무지개] 낱말을 또렷하게 읽어냈어요!"
+    },
+    {
+      emoji: "🎒🏫",
+      label: "3번 문서: 학교 갈 때 등에 메는 물건",
+      clue: "“공책과 필통을 넣어서 어깨에 메고 학교에 가는 [책가방]을 바르게 쓴 카드는?”",
+      hint: "💡 [책(ㄱ 받침)] + [가] + [방(ㅇ 받침)] = 책가방이에요!",
+      correct: "책가방",
+      options: [
+        { word: "책가방", sub: "바른 맞춤법 카드" },
+        { word: "첵가방", sub: "ㅐ와 ㅔ가 바뀐 글자" },
+        { word: "채가방", sub: "ㄱ 받침이 빠진 글자" },
+        { word: "책카방", sub: "거센소리로 쓴 글자" }
+      ],
+      reason: "찰칵! 1학년 멋진 [책가방] 글자를 완벽하게 스캔했어요!"
+    },
+    {
+      emoji: "🌻🐝",
+      label: "4번 문서: 해님을 바라보며 활짝 피는 노란 꽃",
+      clue: "“노란 꽃잎을 활짝 펴고 해님을 따라 고개를 돌리는 [해바라기]를 바르게 쓴 카드는?”",
+      hint: "💡 [해] + [바] + [라] + [기] 네 글자를 또렷하게 찾아요!",
+      correct: "해바라기",
+      options: [
+        { word: "해바라기", sub: "바른 맞춤법 카드" },
+        { word: "헤바라기", sub: "첫 글자 모음이 다른 카드" },
+        { word: "해바리기", sub: "세 번째 글자가 다른 카드" },
+        { word: "해발아기", sub: "받침이 잘못 들어간 카드" }
+      ],
+      reason: "찰칵! 활짝 핀 [해바라기]까지 4장 모두 스캔 완료!"
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let locked = false;
+  let audioCtx = null;
+
+  function beep(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function renderDoc() {
+    locked = false;
+    const d = DOCS[idx];
+    document.getElementById("stagePill").textContent = (idx + 1) + " / " + DOCS.length + " 문서";
+    document.getElementById("scorePill").textContent = "🌟 " + score + "점";
+    document.getElementById("scanEmoji").textContent = d.emoji;
+    document.getElementById("scanLabel").textContent = d.label;
+    document.getElementById("clueBox").textContent = d.clue;
+    document.getElementById("bottomMsg").textContent = "🔍 네 장의 카드 중 맞춤법이 바른 낱말 카드를 터치해요!";
+
+    const grid = document.getElementById("wordGrid");
+    grid.innerHTML = "";
+    d.options.forEach((opt) => {
+      const btn = document.createElement("div");
+      btn.className = "word-btn";
+      btn.innerHTML =
+        '<div class="word-text">' + opt.word + '</div>' +
+        '<div class="word-sub">찰칵 스캔하기</div>';
+      btn.addEventListener("pointerdown", () => onPick(btn, opt.word));
+      grid.appendChild(btn);
+    });
+  }
+
+  function onPick(btn, word) {
+    if (locked) return;
+    const d = DOCS[idx];
+    if (word === d.correct) {
+      locked = true;
+      btn.classList.add("good");
+      score += 100;
+      try { localStorage.setItem("2026-11-30-clear-letter-detective-scanner_best", String(score)); } catch (e) {}
+      document.getElementById("scorePill").textContent = "🌟 " + score + "점";
+      document.getElementById("bottomMsg").textContent = "⭕ " + d.reason;
+      beep(659.25, 0.12, "triangle");
+      setTimeout(() => beep(880, 0.22, "triangle"), 130);
+      setTimeout(() => {
+        idx++;
+        if (idx < DOCS.length) {
+          renderDoc();
+        } else {
+          document.getElementById("clearBody").textContent =
+            "총점 " + score + "점! 거북이·무지개·책가방·해바라기 네 가지 바른 한글 낱말을 초고속 스캐너처럼 또렷하게 찾아냈어요!";
+          document.getElementById("clearModal").classList.add("show");
+        }
+      }, 1000);
+    } else {
+      btn.classList.add("bad");
+      document.getElementById("bottomMsg").textContent = "앗! 글자 모양이나 받침이 조금 달라요. 다시 자세히 살펴볼까요?";
+      beep(220, 0.2, "sawtooth");
+    }
+  }
+
+  document.getElementById("hintBtn").addEventListener("pointerdown", () => {
+    beep(587.33, 0.1, "sine");
+    document.getElementById("bottomMsg").textContent = DOCS[idx].hint;
+  });
+
+  document.getElementById("againBtn").addEventListener("pointerdown", () => {
+    beep(523.25, 0.14, "triangle");
+    idx = 0;
+    score = 0;
+    document.getElementById("clearModal").classList.remove("show");
+    renderDoc();
+  });
+
+  renderDoc();
+})();
+</script>
+</body>
+</html>

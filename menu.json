@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "2026-11-30-robot-chef-nine-pizza-party",
+        "title": "🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달",
+        "path": "2026-11-30-robot-chef-nine-pizza-party/index.html"
+      },
+      {
+        "id": "2026-11-30-clear-letter-detective-scanner",
+        "title": "🎮 찰칵찰칵! 또렷한 글자 탐정 스캐너",
+        "path": "2026-11-30-clear-letter-detective-scanner/index.html"
+      },
+      {
         "id": "2026-11-29-town-hotline-dispatch-hero",
         "title": "🎮 삐뽀삐뽀! 우리 동네 민원 해결 대장",
         "path": "2026-11-29-town-hotline-dispatch-hero/index.html"
