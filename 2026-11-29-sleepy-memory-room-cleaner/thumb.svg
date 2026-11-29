@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg82" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg82)"/>
+  <rect x="14" y="14" width="292" height="152" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="4"/>
+  <rect x="28" y="26" width="264" height="32" rx="10" fill="#312E81"/>
+  <text x="160" y="47" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">쿨쿨 잠자는 컴퓨터 방 정리 대작전</text>
+  <rect x="34" y="70" width="120" height="52" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+  <text x="94" y="92" font-family="sans-serif" font-size="13" font-weight="bold" fill="#065F46" text-anchor="middle">💤 잠자는 로봇</text>
+  <text x="94" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#10B981" text-anchor="middle">터치해서 정리!</text>
+  <rect x="166" y="70" width="120" height="52" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="3"/>
+  <text x="226" y="92" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991B1B" text-anchor="middle">🔥 일하는 로봇</text>
+  <text x="226" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#EF4444" text-anchor="middle">건드리지 않기!</text>
+  <text x="160" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1E1B4B" text-anchor="middle">잠든 로봇을 정리해 컴퓨터 속도를 쌩쌩 높여요!</text>
+</svg>

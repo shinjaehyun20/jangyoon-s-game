@@ -1,5 +1,53 @@
 [
   {
+    "number": 82,
+    "id": "2026-11-29-sleepy-memory-room-cleaner",
+    "title": "쿨쿨 잠자는 컴퓨터 방 정리 대작전",
+    "category": "관찰·자원 관리 퍼즐",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://emergent.sh/news/mac-memory-monitor-pauses-idle-claude-code",
+    "entry_html": "2026-11-29-sleepy-memory-room-cleaner/index.html",
+    "thumb_svg": "2026-11-29-sleepy-memory-room-cleaner/thumb.svg",
+    "html_bytes": 11433,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Pointer Events + 44px 터치 타깃",
+      "3단계 유휴 로봇 메모리 정리 + localStorage 최고점"
+    ],
+    "path": "2026-11-29-sleepy-memory-room-cleaner/index.html",
+    "thumb": "2026-11-29-sleepy-memory-room-cleaner/thumb.svg",
+    "thumbnail": "2026-11-29-sleepy-memory-room-cleaner/thumb.svg",
+    "date": "2026-11-29",
+    "created": "2026-11-29",
+    "title_ko": "🎮 쿨쿨 잠자는 컴퓨터 방 정리 대작전",
+    "description": "🎮 쿨쿨 잠자는 컴퓨터 방 정리 대작전 인터랙티브 미니게임입니다."
+  },
+  {
+    "number": 81,
+    "id": "2026-11-29-town-hotline-dispatch-hero",
+    "title": "삐뽀삐뽀! 우리 동네 민원 해결 대장",
+    "category": "사회·분류 추론",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://emergent.sh/news/beijing-s-ai-powered-12345-hotline-smart",
+    "entry_html": "2026-11-29-town-hotline-dispatch-hero/index.html",
+    "thumb_svg": "2026-11-29-town-hotline-dispatch-hero/thumb.svg",
+    "html_bytes": 10741,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Pointer Events + 44px 터치 타깃",
+      "4단계 민원 분류 + localStorage 최고점"
+    ],
+    "path": "2026-11-29-town-hotline-dispatch-hero/index.html",
+    "thumb": "2026-11-29-town-hotline-dispatch-hero/thumb.svg",
+    "thumbnail": "2026-11-29-town-hotline-dispatch-hero/thumb.svg",
+    "date": "2026-11-29",
+    "created": "2026-11-29",
+    "title_ko": "🎮 삐뽀삐뽀! 우리 동네 민원 해결 대장",
+    "description": "🎮 삐뽀삐뽀! 우리 동네 민원 해결 대장 인터랙티브 미니게임입니다."
+  },
+  {
     "number": 80,
     "id": "2026-11-28-bus-wifi-signal-relay",
     "title": "쌩쌩 버스! 무지개 전파 잇기",

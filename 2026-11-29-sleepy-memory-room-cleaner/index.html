@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>쿨쿨 잠자는 컴퓨터 방 정리 대작전</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #F3E8FF 0%, #E0E7FF 100%);
+    color: #1E1B4B;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #6366F1; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #4338CA;
+  }
+  .top-title { font-size: 1.12rem; font-weight: 900; color: #312E81; }
+  .top-stats { display: flex; gap: 8px; font-size: 0.94rem; font-weight: 800; }
+  .pill { background: #EEF2FF; padding: 4px 10px; border-radius: 12px; border: 2px solid #6366F1; color: #312E81; }
+
+  .meter-card {
+    background: #FFFFFF; border: 3px solid #EC4899; border-radius: 18px;
+    padding: 10px 14px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+  }
+  .meter-title { font-size: 1rem; font-weight: 900; color: #831843; margin-bottom: 6px; }
+  .bar-bg {
+    width: 100%; height: 22px; background: #FCE7F3; border-radius: 12px;
+    border: 2px solid #EC4899; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; width: 85%; background: linear-gradient(90deg, #F43F5E, #FB923C);
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .bar-fill.clean { background: linear-gradient(90deg, #10B981, #34D399); }
+
+  .rooms-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; align-content: center; margin: 8px 0;
+  }
+  .room-card {
+    background: #FFFFFF; border: 4px solid #A5B4FC; border-radius: 20px;
+    padding: 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; cursor: pointer;
+    box-shadow: 0 6px 0 #4F46E5; min-height: 122px;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .room-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #4F46E5; }
+  .room-card.paused { background: #ECFDF5; border-color: #10B981; }
+  .room-card.busy-warn { background: #FEF2F2; border-color: #EF4444; }
+  .room-emoji { font-size: 2.2rem; }
+  .room-name { font-size: 0.98rem; font-weight: 900; color: #1E1B4B; text-align: center; }
+  .room-state {
+    font-size: 0.85rem; font-weight: 900; padding: 4px 10px; border-radius: 10px;
+    background: #FEF3C7; color: #B45309; border: 2px solid #F59E0B;
+  }
+  .room-card.paused .room-state { background: #D1FAE5; color: #065F46; border-color: #10B981; }
+
+  .bottom-bar {
+    background: #FFFFFF; border: 3px solid #10B981; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #047857;
+  }
+  .bottom-msg { font-size: 0.95rem; font-weight: 900; color: #065F46; flex: 1; }
+  .next-btn {
+    background: #6366F1; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 0.95rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #3730A3; min-height: 44px;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(30, 27, 75, 0.82);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF; border: 5px solid #6366F1; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.42rem; font-weight: 900; color: #312E81; margin-bottom: 10px; }
+  .modal-body { font-size: 1.02rem; font-weight: 800; color: #1E1B4B; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-title">🧹 컴퓨터 방 정리 대작전</div>
+    <div class="top-stats">
+      <span class="pill" id="levelPill">1 / 3 단계</span>
+      <span class="pill" id="scorePill">⚡ 0점</span>
+    </div>
+  </div>
+
+  <div class="meter-card">
+    <div class="meter-title" id="meterTitle">컴퓨터 방이 꽉 찼어요! 쿨쿨 잠자는 로봇(💤)만 터치해 쉬게 해 주세요!</div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <div class="rooms-grid" id="roomsGrid"></div>
+
+  <div class="bottom-bar">
+    <div class="bottom-msg" id="bottomMsg">🔍 열심히 일하는 로봇(🔥)은 건드리지 말고, 졸고 있는 로봇(💤)만 재워요!</div>
+    <button class="next-btn" id="helpBtn" type="button">도움말</button>
+  </div>
+
+  <div class="modal" id="clearModal">
+    <div class="modal-box">
+      <div class="modal-title">🎉 컴퓨터 메모리 방 청소 대성공!</div>
+      <div class="modal-body" id="clearBody">잠자는 유휴 로봇들을 모두 정리해서 컴퓨터 속도가 54%나 더 빨라졌어요!</div>
+      <button class="next-btn" id="againBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const LEVELS = [
+    {
+      title: "1단계: 잠자는 로봇 2마리를 터치해 쉬게 해 주세요!",
+      rooms: [
+        { emoji: "🤖", name: "코딩 로봇 1호", idle: true, label: "💤 30분째 쿨쿨 조는 중" },
+        { emoji: "🎨", name: "그림 로봇 2호", idle: false, label: "🔥 열심히 그림 그리는 중" },
+        { emoji: "💤", name: "메모 로봇 3호", idle: true, label: "💤 1시간째 쿨쿨 자는 중" },
+        { emoji: "🎵", name: "음악 로봇 4호", idle: false, label: "🔥 신나게 노래 부르는 중" }
+      ]
+    },
+    {
+      title: "2단계: 잠자는 로봇 3마리를 찾아 방을 넓혀 주세요!",
+      rooms: [
+        { emoji: "💤", name: "검색 로봇 1호", idle: true, label: "💤 아까부터 쿨쿨 조는 중" },
+        { emoji: "💤", name: "계산 로봇 2호", idle: true, label: "💤 숙제 끝내고 자는 중" },
+        { emoji: "🚀", name: "우주 로봇 3호", idle: false, label: "🔥 로켓 길 계산하는 중" },
+        { emoji: "💤", name: "사전 로봇 4호", idle: true, label: "💤 책 덮고 쿨쿨 자는 중" }
+      ]
+    },
+    {
+      title: "3단계: 일하는 로봇 2마리는 지켜주고 잠자는 2마리만 정리해요!",
+      rooms: [
+        { emoji: "📚", name: "동화 로봇 1호", idle: false, label: "🔥 이야기 들려주는 중" },
+        { emoji: "💤", name: "퍼즐 로봇 2호", idle: true, label: "💤 멈춘 채로 자리 차지 중" },
+        { emoji: "🛡️", name: "보안 로봇 3호", idle: false, label: "🔥 문 앞을 든든히 지키는 중" },
+        { emoji: "💤", name: "일기 로봇 4호", idle: true, label: "💤 어제 켜놓고 잠든 중" }
+      ]
+    }
+  ];
+
+  let lvIdx = 0;
+  let score = 0;
+  let currentRooms = [];
+  let audioCtx = null;
+
+  function tone(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function startLevel() {
+    const lv = LEVELS[lvIdx];
+    currentRooms = lv.rooms.map(r => Object.assign({ paused: false }, r));
+    document.getElementById("levelPill").textContent = (lvIdx + 1) + " / " + LEVELS.length + " 단계";
+    document.getElementById("scorePill").textContent = "⚡ " + score + "점";
+    document.getElementById("meterTitle").textContent = lv.title;
+    document.getElementById("bottomMsg").textContent = "💡 [💤 쿨쿨 자는 중] 표시가 적힌 로봇 카드를 모두 터치해 보세요!";
+    updateView();
+  }
+
+  function updateView() {
+    const grid = document.getElementById("roomsGrid");
+    grid.innerHTML = "";
+    const totalIdle = currentRooms.filter(r => r.idle).length;
+    const pausedIdle = currentRooms.filter(r => r.idle && r.paused).length;
+    const pct = Math.max(20, 88 - Math.round((pausedIdle / totalIdle) * 65));
+    const fill = document.getElementById("barFill");
+    fill.style.width = pct + "%";
+    if (pausedIdle === totalIdle) fill.classList.add("clean");
+    else fill.classList.remove("clean");
+
+    currentRooms.forEach((r) => {
+      const card = document.createElement("div");
+      card.className = "room-card" + (r.paused ? " paused" : "");
+      card.innerHTML =
+        '<div class="room-emoji">' + (r.paused ? "😌" : r.emoji) + '</div>' +
+        '<div class="room-name">' + r.name + '</div>' +
+        '<div class="room-state">' + (r.paused ? "✨ 정리 완료! 방 비움" : r.label) + '</div>';
+      card.addEventListener("pointerdown", () => onTapRoom(card, r));
+      grid.appendChild(card);
+    });
+  }
+
+  function onTapRoom(card, r) {
+    if (r.paused) return;
+    if (r.idle) {
+      r.paused = true;
+      score += 100;
+      try { localStorage.setItem("2026-11-29-sleepy-memory-room-cleaner_best", String(score)); } catch (e) {}
+      document.getElementById("scorePill").textContent = "⚡ " + score + "점";
+      tone(659.25, 0.12, "triangle");
+      updateView();
+
+      const remaining = currentRooms.filter(x => x.idle && !x.paused).length;
+      if (remaining === 0) {
+        document.getElementById("bottomMsg").textContent = "⭕ 와아! 잠자는 로봇을 모두 정리해서 컴퓨터 방이 넓어졌어요!";
+        setTimeout(() => tone(880, 0.2, "triangle"), 120);
+        setTimeout(() => {
+          lvIdx++;
+          if (lvIdx < LEVELS.length) {
+            startLevel();
+          } else {
+            document.getElementById("clearBody").textContent =
+              "총점 " + score + "점! 일하는 로봇은 안전하게 지키고 잠자는 로봇만 쏙쏙 골라 컴퓨터 방을 54% 더 빠르게 만들었어요!";
+            document.getElementById("clearModal").classList.add("show");
+          }
+        }, 950);
+      } else {
+        document.getElementById("bottomMsg").textContent = "👍 잘했어요! 잠자는 로봇이 " + remaining + "마리 더 남아 있어요!";
+      }
+    } else {
+      card.classList.add("busy-warn");
+      tone(220, 0.2, "sawtooth");
+      document.getElementById("bottomMsg").textContent = "앗! 🔥 열심히 일하는 로봇은 멈추면 안 돼요! 💤 자는 로봇을 찾아요!";
+    }
+  }
+
+  document.getElementById("helpBtn").addEventListener("pointerdown", () => {
+    tone(587.33, 0.1, "sine");
+    document.getElementById("bottomMsg").textContent = "💡 노란색 배지에 [💤 쿨쿨]이라고 적힌 카드만 터치하면 방이 깨끗해져요!";
+  });
+
+  document.getElementById("againBtn").addEventListener("pointerdown", () => {
+    tone(523.25, 0.14, "triangle");
+    lvIdx = 0;
+    score = 0;
+    document.getElementById("clearModal").classList.remove("show");
+    startLevel();
+  });
+
+  startLevel();
+})();
+</script>
+</body>
+</html>

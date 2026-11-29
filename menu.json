@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "2026-11-29-town-hotline-dispatch-hero",
+        "title": "🎮 삐뽀삐뽀! 우리 동네 민원 해결 대장",
+        "path": "2026-11-29-town-hotline-dispatch-hero/index.html"
+      },
+      {
+        "id": "2026-11-29-sleepy-memory-room-cleaner",
+        "title": "🎮 쿨쿨 잠자는 컴퓨터 방 정리 대작전",
+        "path": "2026-11-29-sleepy-memory-room-cleaner/index.html"
+      },
+      {
         "id": "2026-11-28-true-star-shop-detective",
         "title": "🎮 진짜 별가게! 똑똑한 가격 탐정단",
         "path": "2026-11-28-true-star-shop-detective/index.html"

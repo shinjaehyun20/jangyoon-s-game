@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>삐뽀삐뽀! 우리 동네 민원 해결 대장</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #E8F8F5 0%, #D1F2EB 100%);
+    color: #1B263B;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .header-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #118AB2; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #073B4C;
+  }
+  .header-title { font-size: 1.12rem; font-weight: 900; color: #073B4C; }
+  .badge-group { display: flex; gap: 8px; font-size: 0.95rem; font-weight: 800; }
+  .badge { background: #E0F7FA; padding: 4px 10px; border-radius: 12px; border: 2px solid #118AB2; color: #073B4C; }
+
+  .caller-card {
+    background: #FFFFFF; border: 4px solid #F77F00; border-radius: 22px;
+    padding: 14px; text-align: center; box-shadow: 0 6px 0 #D62828;
+    margin: 8px 0;
+  }
+  .caller-emoji { font-size: 2.7rem; line-height: 1.1; margin-bottom: 4px; }
+  .caller-title { font-size: 1.08rem; font-weight: 900; color: #D62828; margin-bottom: 6px; }
+  .caller-speech {
+    font-size: 1.02rem; font-weight: 800; color: #1B263B;
+    background: #FFF8E7; padding: 10px 12px; border-radius: 14px; border: 2px dashed #F77F00;
+    line-height: 1.4;
+  }
+
+  .dept-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; align-content: center; margin: 6px 0;
+  }
+  .dept-btn {
+    background: #FFFFFF; border: 4px solid #118AB2; border-radius: 20px;
+    padding: 12px 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 6px 0 #073B4C; min-height: 112px;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .dept-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #073B4C; }
+  .dept-btn.good { background: #D8F3DC; border-color: #2D6A4F; }
+  .dept-btn.bad { background: #FFE5E7; border-color: #E63946; }
+  .dept-icon { font-size: 2.2rem; margin-bottom: 6px; }
+  .dept-name { font-size: 1.02rem; font-weight: 900; color: #073B4C; }
+  .dept-desc { font-size: 0.82rem; font-weight: 800; color: #457B9D; margin-top: 3px; text-align: center; }
+
+  .footer-bar {
+    background: #FFFFFF; border: 3px solid #06D6A0; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #049670;
+  }
+  .msg-box { font-size: 0.95rem; font-weight: 900; color: #073B4C; flex: 1; }
+  .hint-btn {
+    background: #F77F00; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 0.95rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #B55D00; min-height: 44px;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(7, 59, 76, 0.82);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    background: #FFFFFF; border: 5px solid #06D6A0; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.42rem; font-weight: 900; color: #073B4C; margin-bottom: 10px; }
+  .modal-desc { font-size: 1.02rem; font-weight: 800; color: #1B263B; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="header-title">☎️ 우리 동네 민원 해결 대장</div>
+    <div class="badge-group">
+      <span class="badge" id="stepBadge">1 / 4 전화</span>
+      <span class="badge" id="scoreBadge">🌟 0점</span>
+    </div>
+  </div>
+
+  <div class="caller-card">
+    <div class="caller-emoji" id="callerEmoji">👵</div>
+    <div class="caller-title" id="callerTitle">따르릉! 첫 번째 이웃 전화가 왔어요!</div>
+    <div class="caller-speech" id="callerSpeech">"밤에 공원 가로등 불이 꺼져서 어두워요! 어디로 출동해야 할까요?"</div>
+  </div>
+
+  <div class="dept-grid" id="deptGrid"></div>
+
+  <div class="footer-bar">
+    <div class="msg-box" id="msgBox">💡 알맞은 출동 대원을 터치해서 이웃을 도와주세요!</div>
+    <button class="hint-btn" id="hintBtn" type="button">찬스 힌트</button>
+  </div>
+
+  <div class="modal" id="endModal">
+    <div class="modal-card">
+      <div class="modal-title">🏅 우리 동네 민원 해결 대장 임명!</div>
+      <div class="modal-desc" id="endDesc">이웃들의 전화 4건을 모두 빛처럼 빠르게 알맞은 출동팀으로 연결했어요!</div>
+      <button class="hint-btn" id="replayBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const CALLS = [
+    {
+      emoji: "👵",
+      title: "1번 전화: 공원 앞 할머니의 전화",
+      speech: "“밤에 놀이터 가로등 불이 깜빡거려서 어두워요! 전구를 고쳐 주세요!”",
+      hint: "💡 반짝이는 전구와 가로등은 [번쩍번쩍 가로등 수리팀]이 고쳐요!",
+      target: "light",
+      reason: "정답! 가로등 수리팀이 출동해서 놀이터를 환하게 밝혔어요!"
+    },
+    {
+      emoji: "👦",
+      title: "2번 전화: 학교 가는 친구의 전화",
+      speech: "“비바람이 불어서 길가에 큰 나뭇가지가 쓰러져 있어요! 길을 치워 주세요!”",
+      hint: "💡 쓰러진 나무와 공원 길 정리는 [초록 나무 공원 관리팀]이 맡아요!",
+      target: "park",
+      reason: "멋져요! 공원 관리팀이 나뭇가지를 치워서 안전한 등굣길이 되었어요!"
+    },
+    {
+      emoji: "👨‍🍳",
+      title: "3번 전화: 빵집 아저씨의 전화",
+      speech: "“가게 앞 수도관에서 물이 졸졸 새어 나와요! 수도관을 잠가 주세요!”",
+      hint: "💡 새어 나오는 물과 수도관은 [보글보글 수도관 수리팀]을 불러요!",
+      target: "water",
+      reason: "정확해요! 수도관 수리팀이 출동해서 깨끗한 물을 아꼈어요!"
+    },
+    {
+      emoji: "👧",
+      title: "4번 전화: 도서관 앞 동생의 전화",
+      speech: "“목줄이 풀린 강아지가 길을 잃고 떨고 있어요! 안전하게 보호해 주세요!”",
+      hint: "💡 길 잃은 동물 친구는 [멍냥이 동물 구조팀]이 따뜻하게 돌봐줘요!",
+      target: "animal",
+      reason: "최고예요! 동물 구조팀이 강아지 주인을 안전하게 찾아주었어요!"
+    }
+  ];
+
+  const DEPTS = [
+    { id: "light", icon: "💡", name: "가로등 수리팀", desc: "전구·신호등 고치기" },
+    { id: "park", icon: "🌳", name: "공원 관리팀", desc: "나무·산책길 정리" },
+    { id: "water", icon: "🚰", name: "수도관 수리팀", desc: "수돗물·배수관 점검" },
+    { id: "animal", icon: "🐶", name: "동물 구조팀", desc: "길 잃은 동물 보호" }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let busy = false;
+  let audioCtx = null;
+
+  function playSound(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function renderCall() {
+    busy = false;
+    const c = CALLS[idx];
+    document.getElementById("stepBadge").textContent = (idx + 1) + " / " + CALLS.length + " 전화";
+    document.getElementById("scoreBadge").textContent = "🌟 " + score + "점";
+    document.getElementById("callerEmoji").textContent = c.emoji;
+    document.getElementById("callerTitle").textContent = c.title;
+    document.getElementById("callerSpeech").textContent = c.speech;
+    document.getElementById("msgBox").textContent = "☎️ 어떤 출동팀으로 연결하면 좋을지 버튼을 터치해요!";
+
+    const grid = document.getElementById("deptGrid");
+    grid.innerHTML = "";
+    DEPTS.forEach((d) => {
+      const btn = document.createElement("div");
+      btn.className = "dept-btn";
+      btn.innerHTML =
+        '<div class="dept-icon">' + d.icon + '</div>' +
+        '<div class="dept-name">' + d.name + '</div>' +
+        '<div class="dept-desc">' + d.desc + '</div>';
+      btn.addEventListener("pointerdown", () => selectDept(btn, d.id));
+      grid.appendChild(btn);
+    });
+  }
+
+  function selectDept(btn, id) {
+    if (busy) return;
+    const c = CALLS[idx];
+    if (id === c.target) {
+      busy = true;
+      btn.classList.add("good");
+      score += 100;
+      try { localStorage.setItem("2026-11-29-town-hotline-dispatch-hero_best", String(score)); } catch (e) {}
+      document.getElementById("scoreBadge").textContent = "🌟 " + score + "점";
+      document.getElementById("msgBox").textContent = "⭕ " + c.reason;
+      playSound(587.33, 0.12, "triangle");
+      setTimeout(() => playSound(880, 0.22, "triangle"), 130);
+      setTimeout(() => {
+        idx++;
+        if (idx < CALLS.length) {
+          renderCall();
+        } else {
+          document.getElementById("endDesc").textContent =
+            "총점 " + score + "점 달성! 이웃들의 민원 전화 4건을 40% 더 빠르게 척척 해결한 멋진 민원 해결 대장이에요!";
+          document.getElementById("endModal").classList.add("show");
+        }
+      }, 1050);
+    } else {
+      btn.classList.add("bad");
+      document.getElementById("msgBox").textContent = "앗! 다른 출동팀이 필요해요. 전화 내용을 다시 읽어 볼까요?";
+      playSound(220, 0.2, "sawtooth");
+    }
+  }
+
+  document.getElementById("hintBtn").addEventListener("pointerdown", () => {
+    playSound(660, 0.12, "sine");
+    document.getElementById("msgBox").textContent = CALLS[idx].hint;
+  });
+
+  document.getElementById("replayBtn").addEventListener("pointerdown", () => {
+    playSound(523.25, 0.15, "triangle");
+    idx = 0;
+    score = 0;
+    document.getElementById("endModal").classList.remove("show");
+    renderCall();
+  });
+
+  renderCall();
+})();
+</script>
+</body>
+</html>
