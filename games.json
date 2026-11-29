@@ -1,5 +1,53 @@
 [
   {
+    "number": 80,
+    "id": "2026-11-28-bus-wifi-signal-relay",
+    "title": "쌩쌩 버스! 무지개 전파 잇기",
+    "category": "공간지각·네트워크 퍼즐",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://www.korea.kr/news/policyNewsView.do?newsId=148976651&pWise=sub&pWiseSub=J2",
+    "entry_html": "2026-11-28-bus-wifi-signal-relay/index.html",
+    "thumb_svg": "2026-11-28-bus-wifi-signal-relay/thumb.svg",
+    "html_bytes": 11671,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Web Audio 효과음",
+      "3노선 방향 회전 퍼즐 + 재시작"
+    ],
+    "path": "2026-11-28-bus-wifi-signal-relay/index.html",
+    "thumb": "2026-11-28-bus-wifi-signal-relay/thumb.svg",
+    "thumbnail": "2026-11-28-bus-wifi-signal-relay/thumb.svg",
+    "date": "2026-11-28",
+    "created": "2026-11-28",
+    "title_ko": "🎮 쌩쌩 버스! 무지개 전파 잇기",
+    "description": "🎮 쌩쌩 버스! 무지개 전파 잇기 인터랙티브 미니게임입니다."
+  },
+  {
+    "number": 79,
+    "id": "2026-11-28-true-star-shop-detective",
+    "title": "진짜 별가게! 똑똑한 가격 탐정단",
+    "category": "경제·수리 판단",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://dataconomy.com/2026/11/27/ai-shopping-agents-chose-fake-deals-37-of-the-time/",
+    "entry_html": "2026-11-28-true-star-shop-detective/index.html",
+    "thumb_svg": "2026-11-28-true-star-shop-detective/thumb.svg",
+    "html_bytes": 12423,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Web Audio 효과음",
+      "3단계 라운드 + 재시작"
+    ],
+    "path": "2026-11-28-true-star-shop-detective/index.html",
+    "thumb": "2026-11-28-true-star-shop-detective/thumb.svg",
+    "thumbnail": "2026-11-28-true-star-shop-detective/thumb.svg",
+    "date": "2026-11-28",
+    "created": "2026-11-28",
+    "title_ko": "🎮 진짜 별가게! 똑똑한 가격 탐정단",
+    "description": "🎮 진짜 별가게! 똑똑한 가격 탐정단 인터랙티브 미니게임입니다."
+  },
+  {
     "number": 78,
     "id": "2026-11-27-starlight-bridge-number-jump",
     "title": "징검다리 수직선 위를 오른쪽(+)과 왼쪽(-)으로 점프하며 덧셈·뺄셈을 익히는 초1 연산 게임",

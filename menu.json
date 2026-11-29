@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "2026-11-28-true-star-shop-detective",
+        "title": "🎮 진짜 별가게! 똑똑한 가격 탐정단",
+        "path": "2026-11-28-true-star-shop-detective/index.html"
+      },
+      {
+        "id": "2026-11-28-bus-wifi-signal-relay",
+        "title": "🎮 쌩쌩 버스! 무지개 전파 잇기",
+        "path": "2026-11-28-bus-wifi-signal-relay/index.html"
+      },
+      {
         "id": "2026-11-27-parcel-box-robot-sorter",
         "title": "🎮 척척 로봇! 택배 상자 분류대",
         "path": "2026-11-27-parcel-box-robot-sorter/index.html"

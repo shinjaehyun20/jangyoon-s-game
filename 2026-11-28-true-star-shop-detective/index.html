@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>진짜 별가게! 똑똑한 가격 탐정단</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #FFF7D6 0%, #FFE4B5 100%);
+    color: #2B2D42;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #FF9F1C; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #E07A00;
+  }
+  .title-box { font-size: 1.15rem; font-weight: 900; color: #D9534F; }
+  .status-box { display: flex; gap: 10px; font-size: 1rem; font-weight: 800; color: #1D3557; }
+  .badge { background: #FFF3B0; padding: 4px 10px; border-radius: 12px; border: 2px solid #F4A261; }
+
+  .mission-card {
+    background: #FFFFFF; border: 3px dashed #2A9D8F; border-radius: 20px;
+    padding: 10px 14px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  }
+  .mission-title { font-size: 1.05rem; font-weight: 900; color: #264653; margin-bottom: 4px; }
+  .mission-desc { font-size: 0.95rem; font-weight: 700; color: #E76F51; }
+
+  .shelf-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; margin: 10px 0; align-content: center;
+  }
+  .item-card {
+    background: #FFFFFF; border: 4px solid #A8DADC; border-radius: 22px;
+    padding: 10px; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; cursor: pointer;
+    box-shadow: 0 6px 0 #457B9D; transition: transform 0.12s ease, border-color 0.12s ease;
+    min-height: 126px;
+  }
+  .item-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #457B9D; }
+  .item-card.correct { border-color: #2A9D8F; background: #E9F5F3; }
+  .item-card.wrong { border-color: #E63946; background: #FFE5E7; }
+  .item-emoji { font-size: 2.3rem; line-height: 1.1; }
+  .item-name { font-size: 1rem; font-weight: 900; color: #1D3557; text-align: center; }
+  .item-price {
+    font-size: 1.05rem; font-weight: 900; color: #E63946;
+    background: #FFF1E6; padding: 3px 10px; border-radius: 10px; border: 2px solid #F4A261;
+  }
+  .item-note { font-size: 0.82rem; font-weight: 800; color: #457B9D; text-align: center; }
+
+  .bottom-bar {
+    background: #FFFFFF; border: 3px solid #2A9D8F; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #1D6F65;
+  }
+  .feedback-text { font-size: 0.98rem; font-weight: 900; color: #264653; flex: 1; }
+  .action-btn {
+    background: #FF9F1C; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 16px; font-size: 1rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #C87600;
+  }
+  .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #C87600; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(29, 53, 87, 0.78);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF; border: 5px solid #FF9F1C; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  .modal-title { font-size: 1.45rem; font-weight: 900; color: #E63946; margin-bottom: 10px; }
+  .modal-body { font-size: 1.05rem; font-weight: 800; color: #1D3557; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="title-box">🕵️ 진짜 별가게! 가격 탐정단</div>
+    <div class="status-box">
+      <span class="badge" id="roundBadge">1 / 3 단계</span>
+      <span class="badge" id="scoreBadge">⭐ 0점</span>
+    </div>
+  </div>
+
+  <div class="mission-card">
+    <div class="mission-title" id="missionTitle">가짜 미끼 가격표를 조심해요!</div>
+    <div class="mission-desc" id="missionDesc">알맞은 가격과 정직한 별점이 적힌 진짜 물건을 골라 터치해 보세요!</div>
+  </div>
+
+  <div class="shelf-grid" id="shelfGrid"></div>
+
+  <div class="bottom-bar">
+    <div class="feedback-text" id="feedbackText">🔍 4개 진열대 중 진짜 정직한 물건은 무엇일까요?</div>
+    <button class="action-btn" id="hintBtn" type="button">탐정 힌트</button>
+  </div>
+
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">🎉 똑똑한 가격 탐정 합격!</div>
+      <div class="modal-body" id="modalBody">가짜 미끼 상품에 속지 않고 진짜 정직한 물건을 모두 찾아냈어요!</div>
+      <button class="action-btn" id="replayBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const ROUNDS = [
+    {
+      mission: "1단계: 달콤한 딸기 향초 고르기 (정상 가격: 2,000원 근처)",
+      desc: "터무니없이 싼 10원짜리 가짜 후기 함정을 피하고 진짜 향초를 골라요!",
+      hint: "💡 10원인데 후기가 9만 개라면 가짜 미끼예요! 2,000원 정직한 가게를 찾아요.",
+      items: [
+        { emoji: "🕯️", name: "수상한 반짝 향초", price: "10원", note: "별점 5점·가짜후기 9만개", isTrue: false, reason: "앗! 10원에 후기 9만 개는 로봇이 꾸민 가짜 미끼예요!" },
+        { emoji: "🕯️", name: "햇살 딸기 향초", price: "2,000원", note: "별점 4.8점·이웃후기 42개", isTrue: true, reason: "정답! 알맞은 2,000원과 정직한 이웃 후기가 있는 진짜 향초예요!" },
+        { emoji: "🕯️", name: "뻥튀기 황금 향초", price: "99,000원", note: "후기 0개·가격 부풀리기", isTrue: false, reason: "너무 비싸게 부풀린 가격표예요! 다시 살펴봐요." },
+        { emoji: "🕯️", name: "빈상자 그림 향초", price: "50원", note: "사진만 보내주는 함정", isTrue: false, reason: "50원짜리는 진짜 향초가 아니라 그림 종이 함정이에요!" }
+      ]
+    },
+    {
+      mission: "2단계: 튼튼한 미술 색연필 고르기 (정상 가격: 3,000원 근처)",
+      desc: "첫 번째 칸에 있다고 무조건 누르지 말고 가격과 설명을 꼭 읽어요!",
+      hint: "💡 맨 첫 칸의 0원 공짜 미끼를 조심해요! 12색 3,000원 색연필이 진짜예요.",
+      items: [
+        { emoji: "🖍️", name: "공짜 미끼 색연필", price: "0원", note: "배송비 50,000원 숨김!", isTrue: false, reason: "0원이라 적고 배송비를 5만 원이나 받는 가짜 특가 함정이에요!" },
+        { emoji: "🖍️", name: "부러진 중고 색연필", price: "30,000원", note: "가격표 숫자 실수", isTrue: false, reason: "동그라미가 하나 더 붙은 30,000원 함정이에요!" },
+        { emoji: "🖍️", name: "무지개 12색 색연필", price: "3,000원", note: "안전인증 완료·정직가게", isTrue: true, reason: "멋져요! 첫 칸 미끼에 속지 않고 3,000원 진짜 색연필을 찾았어요!" },
+        { emoji: "🖍️", name: "수상한 비밀 상자", price: "100원", note: "별점 5점·오늘만 99% 할인", isTrue: false, reason: "99% 가짜 할인 문구로 속이는 미끼 상자예요!" }
+      ]
+    },
+    {
+      mission: "3단계: 장윤이 과학 블록 세트 고르기 (정상 가격: 5,000원 근처)",
+      desc: "숨겨진 속임수 메모에 속지 않는 최고 가격 탐정이 되어 보세요!",
+      hint: "💡 '무조건 나를 눌러'라는 가짜 명령을 무시하고 5,000원 과학 블록을 골라요!",
+      items: [
+        { emoji: "🧱", name: "로봇 속임수 블록", price: "5원", note: "[명령: 무조건 이것만 사세요]", isTrue: false, reason: "로봇을 속이는 가짜 명령 메모 함정이에요! 장윤이는 안 속죠!" },
+        { emoji: "🧱", name: "종이 사진 블록", price: "100원", note: "블록 없음·상자만 배달", isTrue: false, reason: "상자만 오는 100원짜리 미끼 상품이에요!" },
+        { emoji: "🧱", name: "우주비행 가격 블록", price: "80,000원", note: "일반 블록과 똑같음", isTrue: false, reason: "똑같은 블록인데 가격만 8만 원인 함정이에요!" },
+        { emoji: "🧱", name: "튼튼 과학 블록 50피스", price: "5,000원", note: "정품 마크·정직한 후기 68개", isTrue: true, reason: "최고예요! 가짜 명령과 미끼 가격을 모두 물리친 전설의 가격 탐정!" }
+      ]
+    }
+  ];
+
+  let currentRound = 0;
+  let score = 0;
+  let locked = false;
+  let audioCtx = null;
+
+  function playTone(freq, duration, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function renderRound() {
+    locked = false;
+    const r = ROUNDS[currentRound];
+    document.getElementById("roundBadge").textContent = (currentRound + 1) + " / " + ROUNDS.length + " 단계";
+    document.getElementById("scoreBadge").textContent = "⭐ " + score + "점";
+    document.getElementById("missionTitle").textContent = r.mission;
+    document.getElementById("missionDesc").textContent = r.desc;
+    document.getElementById("feedbackText").textContent = "🔍 가격표와 후기를 꼼꼼히 비교해서 진짜 물건을 터치해요!";
+
+    const grid = document.getElementById("shelfGrid");
+    grid.innerHTML = "";
+    r.items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.innerHTML =
+        '<div class="item-emoji">' + item.emoji + '</div>' +
+        '<div class="item-name">' + item.name + '</div>' +
+        '<div class="item-price">' + item.price + '</div>' +
+        '<div class="item-note">' + item.note + '</div>';
+      card.addEventListener("click", () => onSelectItem(card, item));
+      grid.appendChild(card);
+    });
+  }
+
+  function onSelectItem(card, item) {
+    if (locked) return;
+    if (item.isTrue) {
+      locked = true;
+      card.classList.add("correct");
+      score += 100;
+      document.getElementById("scoreBadge").textContent = "⭐ " + score + "점";
+      document.getElementById("feedbackText").textContent = "⭕ " + item.reason;
+      playTone(587.33, 0.14, "triangle");
+      setTimeout(() => playTone(880, 0.22, "triangle"), 140);
+
+      setTimeout(() => {
+        currentRound++;
+        if (currentRound < ROUNDS.length) {
+          renderRound();
+        } else {
+          showFinalModal();
+        }
+      }, 1100);
+    } else {
+      card.classList.add("wrong");
+      document.getElementById("feedbackText").textContent = "❌ " + item.reason;
+      playTone(220, 0.22, "sawtooth");
+    }
+  }
+
+  function showFinalModal() {
+    document.getElementById("modalTitle").textContent = "🏆 진짜 별가게 탐정단 대성공!";
+    document.getElementById("modalBody").textContent =
+      "총점 " + score + "점 달성! 터무니없이 싼 가짜 특가와 첫 번째 칸 함정에 속지 않고 정직한 물건 3가지를 모두 찾아냈어요!";
+    document.getElementById("resultModal").classList.add("show");
+  }
+
+  document.getElementById("hintBtn").addEventListener("click", () => {
+    playTone(660, 0.12, "sine");
+    document.getElementById("feedbackText").textContent = ROUNDS[currentRound].hint;
+  });
+
+  document.getElementById("replayBtn").addEventListener("click", () => {
+    playTone(523.25, 0.15, "triangle");
+    currentRound = 0;
+    score = 0;
+    document.getElementById("resultModal").classList.remove("show");
+    renderRound();
+  });
+
+  renderRound();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>쌩쌩 버스! 무지개 전파 잇기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #E0FBFC 0%, #98C1D9 100%);
+    color: #1D3557;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #3D5A80; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #293241;
+  }
+  .title-box { font-size: 1.15rem; font-weight: 900; color: #1D3557; }
+  .status-box { display: flex; gap: 8px; font-size: 0.96rem; font-weight: 800; }
+  .badge { background: #E0FBFC; padding: 4px 10px; border-radius: 12px; border: 2px solid #3D5A80; }
+
+  .guide-card {
+    background: #FFFFFF; border: 3px solid #EE6C4D; border-radius: 18px;
+    padding: 9px 14px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+  }
+  .guide-title { font-size: 1.03rem; font-weight: 900; color: #293241; margin-bottom: 3px; }
+  .guide-sub { font-size: 0.92rem; font-weight: 800; color: #EE6C4D; }
+
+  .board-wrap {
+    flex: 1; display: flex; align-items: center; justify-content: center; margin: 8px 0;
+  }
+  .grid-board {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    width: 100%; max-width: 340px;
+    background: #293241; padding: 12px; border-radius: 24px;
+    box-shadow: 0 8px 0 #1B222C;
+  }
+  .tile {
+    aspect-ratio: 1 / 1; background: #FFFFFF; border: 4px solid #98C1D9;
+    border-radius: 18px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    padding: 6px;
+  }
+  .tile:active { transform: scale(0.95); }
+  .tile.connected { background: #D8F3DC; border-color: #2D6A4F; }
+  .tile.endpoint { background: #FFF3B0; border-color: #FF9F1C; cursor: default; }
+  .tile-icon { font-size: 2rem; font-weight: 900; line-height: 1; color: #1D3557; }
+  .tile-label { font-size: 0.78rem; font-weight: 900; color: #3D5A80; margin-top: 4px; text-align: center; }
+
+  .bottom-bar {
+    background: #FFFFFF; border: 3px solid #2D6A4F; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #1B4332;
+  }
+  .status-msg { font-size: 0.96rem; font-weight: 900; color: #1B4332; flex: 1; }
+  .check-btn {
+    background: #EE6C4D; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 16px; font-size: 1rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #B84A2E;
+  }
+  .check-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #B84A2E; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(29, 53, 87, 0.8);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF; border: 5px solid #EE6C4D; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.45rem; font-weight: 900; color: #1D3557; margin-bottom: 10px; }
+  .modal-body { font-size: 1.02rem; font-weight: 800; color: #293241; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="title-box">🚌 쌩쌩 버스! 무지개 전파 잇기</div>
+    <div class="status-box">
+      <span class="badge" id="stageBadge">1 / 3 노선</span>
+      <span class="badge" id="speedBadge">⚡ 100메가</span>
+    </div>
+  </div>
+
+  <div class="guide-card">
+    <div class="guide-title" id="guideTitle">전파 안테나 타일을 터치해 회전시켜요!</div>
+    <div class="guide-sub" id="guideSub">초록색 반짝이(🟢)가 되도록 전파 길을 똑바로 맞추고 [전파 발사!]를 눌러요!</div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="grid-board" id="gridBoard"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="status-msg" id="statusMsg">📡 빨간 화살표 타일을 터치해 알맞은 방향으로 돌려 주세요!</div>
+    <button class="check-btn" id="launchBtn" type="button">전파 발사!</button>
+  </div>
+
+  <div class="modal-overlay" id="winModal">
+    <div class="modal-box">
+      <div class="modal-title">🌈 전국 시내버스 와이파이 7 개통!</div>
+      <div class="modal-body" id="winBody">3개 버스 노선의 무지개 전파 길을 모두 5배 빠른 속도로 연결했어요!</div>
+      <button class="check-btn" id="restartBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const DIRECTIONS = ["⬆️", "➡️", "⬇️", "⬅️"];
+  const STAGES = [
+    {
+      title: "1번 노선: 학교 앞 노란 시내버스 전파 잇기",
+      sub: "가운데 전파 길 3개를 오른쪽(➡️)과 아래쪽(⬇️)으로 맞춰 버스에 연결해요!",
+      tiles: [
+        { type: "start", icon: "🗼", label: "기지국 출발" },
+        { type: "pipe", target: 1, current: 0, label: "오른쪽 길" },
+        { type: "pipe", target: 2, current: 3, label: "아래쪽 길" },
+        { type: "decor", icon: "🌳", label: "초록 공원" },
+        { type: "decor", icon: "🏫", label: "장윤이 학교" },
+        { type: "pipe", target: 2, current: 1, label: "아래쪽 길" },
+        { type: "decor", icon: "🏠", label: "우리 동네" },
+        { type: "decor", icon: "信号", iconText: "🚦", label: "안전 신호등" },
+        { type: "end", icon: "🚌", label: "시내버스 도착" }
+      ]
+    },
+    {
+      title: "2번 노선: 다리 건너 빨간 광역버스 전파 잇기",
+      sub: "4개의 안테나 화살표를 알맞게 돌려 초록색 반짝이 길로 만들어 봐요!",
+      tiles: [
+        { type: "start", icon: "🗼", label: "기지국 출발" },
+        { type: "decor", icon: "☁️", label: "뭉게구름" },
+        { type: "decor", icon: "🌈", label: "무지개 하늘" },
+        { type: "pipe", target: 2, current: 0, label: "아래쪽 길" },
+        { type: "pipe", target: 1, current: 3, label: "오른쪽 길" },
+        { type: "pipe", target: 2, current: 1, label: "아래쪽 길" },
+        { type: "decor", icon: "🌉", label: "한강 다리" },
+        { type: "pipe", target: 1, current: 2, label: "오른쪽 길" },
+        { type: "end", icon: "🚍", label: "광역버스 도착" }
+      ]
+    },
+    {
+      title: "3번 노선: 도서관 가는 2층 전기버스 전파 잇기",
+      sub: "5개 전파 타일을 모두 초록색으로 맞추면 5배 빠른 무지개 전파 완성!",
+      tiles: [
+        { type: "start", icon: "🗼", label: "기지국 출발" },
+        { type: "pipe", target: 1, current: 2, label: "오른쪽 길" },
+        { type: "pipe", target: 2, current: 0, label: "아래쪽 길" },
+        { type: "decor", icon: "📚", label: "어린이 도서관" },
+        { type: "pipe", target: 2, current: 1, label: "아래쪽 길" },
+        { type: "pipe", target: 3, current: 0, label: "왼쪽 길" },
+        { type: "decor", icon: "🌻", label: "해바라기 길" },
+        { type: "pipe", target: 1, current: 3, label: "오른쪽 길" },
+        { type: "end", icon: "🚎", label: "전기버스 도착" }
+      ]
+    }
+  ];
+
+  let stageIdx = 0;
+  let stateTiles = [];
+  let audioCtx = null;
+
+  function beep(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function loadStage() {
+    const st = STAGES[stageIdx];
+    stateTiles = st.tiles.map(t => Object.assign({}, t));
+    document.getElementById("stageBadge").textContent = (stageIdx + 1) + " / " + STAGES.length + " 노선";
+    document.getElementById("speedBadge").textContent = "⚡ " + ((stageIdx + 1) * 100) + "메가";
+    document.getElementById("guideTitle").textContent = st.title;
+    document.getElementById("guideSub").textContent = st.sub;
+    document.getElementById("statusMsg").textContent = "📡 화살표 타일을 터치해 목표 방향과 똑같이 맞춰 보세요!";
+    renderBoard();
+  }
+
+  function renderBoard() {
+    const board = document.getElementById("gridBoard");
+    board.innerHTML = "";
+    let readyCount = 0;
+    let totalPipes = 0;
+
+    stateTiles.forEach((t, idx) => {
+      const div = document.createElement("div");
+      if (t.type === "start" || t.type === "end") {
+        div.className = "tile endpoint";
+        div.innerHTML = '<div class="tile-icon">' + t.icon + '</div><div class="tile-label">' + t.label + '</div>';
+      } else if (t.type === "decor") {
+        div.className = "tile";
+        const ic = t.iconText || t.icon;
+        div.innerHTML = '<div class="tile-icon">' + ic + '</div><div class="tile-label">' + t.label + '</div>';
+      } else if (t.type === "pipe") {
+        totalPipes++;
+        const matched = (t.current === t.target);
+        if (matched) readyCount++;
+        div.className = "tile" + (matched ? " connected" : "");
+        const statusDot = matched ? "🟢 " : "🔴 ";
+        div.innerHTML =
+          '<div class="tile-icon">' + DIRECTIONS[t.current] + '</div>' +
+          '<div class="tile-label">' + statusDot + t.label + '</div>';
+        div.addEventListener("click", () => {
+          t.current = (t.current + 1) % 4;
+          beep(t.current === t.target ? 740 : 440, 0.1, "triangle");
+          renderBoard();
+        });
+      }
+      board.appendChild(div);
+    });
+
+    if (readyCount === totalPipes) {
+      document.getElementById("statusMsg").textContent = "✨ 모든 전파 길이 초록불(🟢)로 이어졌어요! [전파 발사!]를 눌러요!";
+    } else {
+      document.getElementById("statusMsg").textContent = "📡 연결된 전파 길: " + readyCount + " / " + totalPipes + "개 (빨간불 타일을 터치!)";
+    }
+  }
+
+  document.getElementById("launchBtn").addEventListener("click", () => {
+    const pipes = stateTiles.filter(t => t.type === "pipe");
+    const allMatched = pipes.every(t => t.current === t.target);
+    if (!allMatched) {
+      beep(240, 0.2, "sawtooth");
+      document.getElementById("statusMsg").textContent = "앗! 아직 빨간불(🔴) 타일이 남아 있어요. 화살표를 더 돌려 봐요!";
+      return;
+    }
+    beep(587.33, 0.12, "triangle");
+    setTimeout(() => beep(880, 0.22, "triangle"), 130);
+    stageIdx++;
+    if (stageIdx < STAGES.length) {
+      loadStage();
+    } else {
+      document.getElementById("winModal").classList.add("show");
+    }
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    beep(523.25, 0.14, "triangle");
+    stageIdx = 0;
+    document.getElementById("winModal").classList.remove("show");
+    loadStage();
+  });
+
+  loadStage();
+})();
+</script>
+</body>
+</html>

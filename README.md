@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 374개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 376개.
 
-[![Games](https://img.shields.io/badge/games-374-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-376-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![374개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![376개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -25,7 +25,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 374개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 376개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -403,6 +403,8 @@
 | [🎮 반짝별 54! 양자 별자리 텐프레임 (2026-11-26-quantum-star-tenframe)](./2026-11-26-quantum-star-tenframe/index.html) | 10칸 상자(텐프레임)의 빈 칸을 세어 10의 보수를 익히는 초1 수 감각 게임 | 어린이/아케이드 |
 | [🎮 척척 로봇! 택배 상자 분류대 (2026-11-27-parcel-box-robot-sorter)](./2026-11-27-parcel-box-robot-sorter/index.html) | 상자의 모양·무게·짝수/홀수 규칙을 보고 알맞은 바구니로 분류하는 초1 규칙 찾기 게임 | 어린이/아케이드 |
 | [🎮 별빛 다리! 점프점프 수직선 모험 (2026-11-27-starlight-bridge-number-jump)](./2026-11-27-starlight-bridge-number-jump/index.html) | 징검다리 수직선 위를 오른쪽(+)과 왼쪽(-)으로 점프하며 덧셈·뺄셈을 익히는 초1 연산 게임 | 어린이/아케이드 |
+| [🎮 진짜 별가게! 똑똑한 가격 탐정단 (2026-11-28-true-star-shop-detective)](./2026-11-28-true-star-shop-detective/index.html) | 🎮 진짜 별가게! 똑똑한 가격 탐정단 인터랙티브 미니게임입니다. | 어린이/아케이드 |
+| [🎮 쌩쌩 버스! 무지개 전파 잇기 (2026-11-28-bus-wifi-signal-relay)](./2026-11-28-bus-wifi-signal-relay/index.html) | 🎮 쌩쌩 버스! 무지개 전파 잇기 인터랙티브 미니게임입니다. | 어린이/아케이드 |
 
 </details>
 
@@ -578,6 +580,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-11)
+- 2026-11-30: [🎮 쌩쌩 버스! 무지개 전파 잇기](2026-11-28-bus-wifi-signal-relay/index.html), [🎮 진짜 별가게! 똑똑한 가격 탐정단](2026-11-28-true-star-shop-detective/index.html) (총 376개)
+
 - 2026-11-27: [🎮 별빛 다리! 점프점프 수직선 모험](2026-11-27-starlight-bridge-number-jump/index.html), [🎮 척척 로봇! 택배 상자 분류대](2026-11-27-parcel-box-robot-sorter/index.html) (총 374개)
 
 - 2026-11-26: [🎮 반짝별 54! 양자 별자리 텐프레임](2026-11-26-quantum-star-tenframe/index.html), [🎮 반짝반짝! 거울 미로 로봇 구출 작전](2026-11-26-mirror-robot-rescue/index.html) (총 372개)

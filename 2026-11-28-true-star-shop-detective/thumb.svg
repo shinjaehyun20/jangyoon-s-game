@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg79" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="100%" stop-color="#FF9F1C"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg79)"/>
+  <rect x="14" y="14" width="292" height="152" rx="14" fill="#FFFFFF" stroke="#E76F51" stroke-width="4"/>
+  <circle cx="68" cy="76" r="34" fill="#E9F5F3" stroke="#2A9D8F" stroke-width="4"/>
+  <text x="68" y="88" font-family="sans-serif" font-size="34" text-anchor="middle">🕵️</text>
+  <rect x="116" y="30" width="172" height="32" rx="10" fill="#2A9D8F"/>
+  <text x="202" y="51" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">진짜 별가게! 가격 탐정단</text>
+  <rect x="116" y="70" width="82" height="46" rx="10" fill="#FFE5E7" stroke="#E63946" stroke-width="2"/>
+  <text x="157" y="90" font-family="sans-serif" font-size="12" font-weight="bold" fill="#E63946" text-anchor="middle">가짜 10원?!</text>
+  <text x="157" y="108" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D3557" text-anchor="middle">미끼 주의!</text>
+  <rect x="206" y="70" width="82" height="46" rx="10" fill="#E9F5F3" stroke="#2A9D8F" stroke-width="2"/>
+  <text x="247" y="90" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2A9D8F" text-anchor="middle">진짜 2,000원</text>
+  <text x="247" y="108" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1D3557" text-anchor="middle">정직한 별점!</text>
+  <text x="160" y="146" font-family="sans-serif" font-size="14" font-weight="bold" fill="#264653" text-anchor="middle">가짜 특가 함정을 피해 진짜 물건을 찾아요!</text>
+</svg>
