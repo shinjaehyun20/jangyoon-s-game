@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "2026-12-01-wind-power-wire-cooler",
+        "title": "🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기",
+        "path": "2026-12-01-wind-power-wire-cooler/index.html"
+      },
+      {
+        "id": "2026-12-01-angle-magic-photo-studio",
+        "title": "🎮 요리조리! 각도 마법사 입체 사진관",
+        "path": "2026-12-01-angle-magic-photo-studio/index.html"
+      },
+      {
         "id": "2026-11-30-robot-chef-nine-pizza-party",
         "title": "🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달",
         "path": "2026-11-30-robot-chef-nine-pizza-party/index.html"

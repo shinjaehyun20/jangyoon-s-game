@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg85" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#00ACC1"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg85)"/>
+  <rect x="14" y="14" width="292" height="152" rx="14" fill="#FFFFFF" stroke="#00838F" stroke-width="4"/>
+  <rect x="28" y="26" width="264" height="32" rx="10" fill="#006064"/>
+  <text x="160" y="47" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">쌩쌩! 바람 센서 전력선 시원하게 식히기</text>
+  <circle cx="66" cy="96" r="28" fill="#E0F2F1" stroke="#00897B" stroke-width="3"/>
+  <text x="66" y="106" font-family="sans-serif" font-size="28" text-anchor="middle">🌬️</text>
+  <rect x="108" y="70" width="90" height="52" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="153" y="92" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1B5E20" text-anchor="middle">초속 9m 바람</text>
+  <text x="153" y="112" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2E7D32" text-anchor="middle">시원한 12도!</text>
+  <rect x="206" y="70" width="86" height="52" rx="10" fill="#FFF8E1" stroke="#FFA000" stroke-width="2"/>
+  <text x="249" y="92" font-family="sans-serif" font-size="13" font-weight="bold" fill="#E65100" text-anchor="middle">⚡ 용량 +30%</text>
+  <text x="249" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#F57C00" text-anchor="middle">스마트 송전망</text>
+  <text x="160" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#004D40" text-anchor="middle">바람·온도 숫자를 비교해 시원한 전력선을 찾아요!</text>
+</svg>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>쌩쌩! 바람 센서 전력선 시원하게 식히기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #E0F7FA 0%, #B2EBF2 100%);
+    color: #004D40;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .header-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #00838F; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #006064;
+  }
+  .header-title { font-size: 1.08rem; font-weight: 900; color: #006064; }
+  .badge-group { display: flex; gap: 8px; font-size: 0.94rem; font-weight: 800; }
+  .badge { background: #E0F2F1; padding: 4px 10px; border-radius: 12px; border: 2px solid #00897B; color: #004D40; }
+
+  .sensor-card {
+    background: #FFFFFF; border: 4px solid #00ACC1; border-radius: 22px;
+    padding: 12px; text-align: center; box-shadow: 0 6px 0 #00838F;
+    margin: 6px 0;
+  }
+  .sensor-emoji { font-size: 2.3rem; line-height: 1.1; margin-bottom: 4px; }
+  .sensor-title { font-size: 1.05rem; font-weight: 900; color: #006064; margin-bottom: 5px; }
+  .sensor-speech {
+    font-size: 0.98rem; font-weight: 800; color: #004D40;
+    background: #F1F8E9; padding: 10px; border-radius: 14px; border: 2px dashed #43A047;
+    line-height: 1.38;
+  }
+
+  .choice-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; align-content: center; margin: 6px 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; border: 4px solid #00897B; border-radius: 20px;
+    padding: 12px 8px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 6px 0 #00695C; min-height: 108px;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .choice-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #00695C; }
+  .choice-btn.good { background: #E8F5E9; border-color: #2E7D32; }
+  .choice-btn.bad { background: #FFEBEE; border-color: #C62828; }
+  .choice-icon { font-size: 1.95rem; margin-bottom: 4px; }
+  .choice-num { font-size: 1.12rem; font-weight: 900; color: #004D40; }
+  .choice-desc { font-size: 0.82rem; font-weight: 800; color: #546E7A; margin-top: 2px; text-align: center; }
+
+  .footer-bar {
+    background: #FFFFFF; border: 3px solid #2E7D32; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #1B5E20;
+  }
+  .msg-box { font-size: 0.94rem; font-weight: 900; color: #1B5E20; flex: 1; }
+  .hint-btn {
+    background: #00838F; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 0.94rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #006064; min-height: 44px;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(0, 77, 64, 0.84);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    background: #FFFFFF; border: 5px solid #00ACC1; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.38rem; font-weight: 900; color: #006064; margin-bottom: 10px; }
+  .modal-desc { font-size: 1rem; font-weight: 800; color: #004D40; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="header-bar">
+    <div class="header-title">🌬️ 바람 센서 전력선 시원하게 식히기</div>
+    <div class="badge-group">
+      <span class="badge" id="stepBadge">1 / 4 구간</span>
+      <span class="badge" id="scoreBadge">🌟 0점</span>
+    </div>
+  </div>
+
+  <div class="sensor-card">
+    <div class="sensor-emoji" id="sensorEmoji">⚡🌡️</div>
+    <div class="sensor-title" id="sensorTitle">1번 구간: 전기를 안전하게 더 보내요!</div>
+    <div class="sensor-speech" id="sensorSpeech">"선생님! 바람이 솔솔 불어 전선을 식혀 주면 전기를 더 많이 보낼 수 있대요!"</div>
+  </div>
+
+  <div class="choice-grid" id="choiceGrid"></div>
+
+  <div class="footer-bar">
+    <div class="msg-box" id="msgBox">⚡ 가장 시원하고 여유 있는 전력선 길을 터치해 주세요!</div>
+    <button class="hint-btn" id="hintBtn" type="button">센서 힌트</button>
+  </div>
+
+  <div class="modal" id="endModal">
+    <div class="modal-card">
+      <div class="modal-title">🏅 스마트 전력망 지킴이 대성공!</div>
+      <div class="modal-desc" id="endDesc">바람 센서와 똑똑한 길 찾기로 4개 구간의 전선을 시원하게 식히고 AI 도시에 전기를 반짝반짝 밝혔어요!</div>
+      <button class="hint-btn" id="replayBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const STAGES = [
+    {
+      emoji: "🌬️⚡",
+      title: "1번 구간: 바람이 가장 세게 부는 시원한 전선은?",
+      speech: "“바람이 쌩쌩 불수록 전선이 시원해져서 전기를 많이 보낼 수 있어요! 바람 숫자가 가장 큰 전선은 어디일까요?”",
+      hint: "💡 2, 5, 9, 4 중에서 가장 큰 숫자는 [초속 9미터 바람길]이에요!",
+      target: "9m",
+      options: [
+        { id: "2m", icon: "🍃 2m", label: "산들바람 2미터 길", desc: "바람이 약해요" },
+        { id: "5m", icon: "🎏 5m", label: "시원바람 5미터 길", desc: "보통 바람이에요" },
+        { id: "9m", icon: "🌬️ 9m", label: "쌩쌩바람 9미터 길", desc: "가장 시원해요!" },
+        { id: "4m", icon: "🎐 4m", label: "살랑바람 4미터 길", desc: "조금 시원해요" }
+      ],
+      reason: "정답! 초속 9미터 시원한 바람 덕분에 전선이 과열되지 않고 전기가 쌩쌩 흘러가요!"
+    },
+    {
+      emoji: "🌡️❄️",
+      title: "2번 구간: 온도가 가장 낮고 시원한 전선은?",
+      speech: "“이번에는 온도 센서를 볼까요? 숫자가 가장 작은 시원한 전선으로 전기를 보내 주세요!”",
+      hint: "💡 12도, 28도, 35도, 20도 중에서 가장 작은 숫자는 [12도 시원한 길]이에요!",
+      target: "12c",
+      options: [
+        { id: "28c", icon: "☀️ 28도", label: "따뜻한 28도 전선", desc: "조금 더워요" },
+        { id: "12c", icon: "❄️ 12도", label: "시원한 12도 전선", desc: "가장 시원해요!" },
+        { id: "35c", icon: "🔥 35도", label: "뜨거운 35도 전선", desc: "열이 많이 나요" },
+        { id: "20c", icon: "🌤️ 20도", label: "포근한 20도 전선", desc: "보통 온도예요" }
+      ],
+      reason: "멋져요! 12도 시원한 산골짜기 전선으로 전기를 안전하게 보냈어요!"
+    },
+    {
+      emoji: "🔋🛤️",
+      title: "3번 구간: 합쳐서 전기 10칸을 채우려면?",
+      speech: "“AI 학교에 전기 10칸이 필요해요! 지금 6칸이 흐르고 있다면 몇 칸을 더 보내야 10칸이 될까요?”",
+      hint: "💡 6에 4를 더하면 6 + 4 = 10칸이 완성돼요!",
+      target: "4p",
+      options: [
+        { id: "2p", icon: "⚡×2칸", label: "전기 2칸 더 보내기", desc: "6 + 2 = 8칸" },
+        { id: "3p", icon: "⚡×3칸", label: "전기 3칸 더 보내기", desc: "6 + 3 = 9칸" },
+        { id: "4p", icon: "⚡×4칸", label: "전기 4칸 더 보내기", desc: "6 + 4 = 10칸!" },
+        { id: "5p", icon: "⚡×5칸", label: "전기 5칸 더 보내기", desc: "6 + 5 = 11칸" }
+      ],
+      reason: "정확해요! 6칸 + 4칸 = 10칸! AI 학교 컴퓨터가 환하게 켜졌어요!"
+    },
+    {
+      emoji: "🏙️💡",
+      title: "4번 구간: 여유 자리가 가장 많이 남은 길은?",
+      speech: "“전기가 몰리는 길을 피해 여유 칸이 가장 많은 전선으로 돌아서 보내 볼까요?”",
+      hint: "💡 남은 칸이 8칸인 [바닷가 8칸 여유길]이 가장 넓어요!",
+      target: "8s",
+      options: [
+        { id: "1s", icon: "🚧 1칸", label: "도심 1칸 여유길", desc: "거의 꽉 찼어요" },
+        { id: "3s", icon: "🛤️ 3칸", label: "언덕 3칸 여유길", desc: "조금 남았어요" },
+        { id: "8s", icon: "🌊 8칸", label: "바닷가 8칸 여유길", desc: "가장 널찍해요!" },
+        { id: "2s", icon: "🌉 2칸", label: "다리 2칸 여유길", desc: "자리가 좁아요" }
+      ],
+      reason: "최고예요! 8칸 여유가 있는 바닷가 길로 전기를 나눠 보내 도시 전체가 반짝여요!"
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let busy = false;
+  let audioCtx = null;
+
+  function playTone(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function renderStage() {
+    busy = false;
+    const s = STAGES[idx];
+    document.getElementById("stepBadge").textContent = (idx + 1) + " / " + STAGES.length + " 구간";
+    document.getElementById("scoreBadge").textContent = "🌟 " + score + "점";
+    document.getElementById("sensorEmoji").textContent = s.emoji;
+    document.getElementById("sensorTitle").textContent = s.title;
+    document.getElementById("sensorSpeech").textContent = s.speech;
+    document.getElementById("msgBox").textContent = "🌬️ 센서 숫자를 비교해서 가장 알맞은 전력선 버튼을 터치해요!";
+
+    const grid = document.getElementById("choiceGrid");
+    grid.innerHTML = "";
+    s.options.forEach((c) => {
+      const btn = document.createElement("div");
+      btn.className = "choice-btn";
+      btn.innerHTML =
+        '<div class="choice-icon">' + c.icon + '</div>' +
+        '<div class="choice-num">' + c.label + '</div>' +
+        '<div class="choice-desc">' + c.desc + '</div>';
+      btn.addEventListener("pointerdown", () => onSelect(btn, c.id));
+      grid.appendChild(btn);
+    });
+  }
+
+  function onSelect(btn, id) {
+    if (busy) return;
+    const s = STAGES[idx];
+    if (id === s.target) {
+      busy = true;
+      btn.classList.add("good");
+      score += 100;
+      try { localStorage.setItem("2026-12-01-wind-power-wire-cooler_best", String(score)); } catch (e) {}
+      document.getElementById("scoreBadge").textContent = "🌟 " + score + "점";
+      document.getElementById("msgBox").textContent = "⭕ " + s.reason;
+      playTone(587.33, 0.12, "triangle");
+      setTimeout(() => playTone(880, 0.22, "triangle"), 130);
+      setTimeout(() => {
+        idx++;
+        if (idx < STAGES.length) {
+          renderStage();
+        } else {
+          document.getElementById("endDesc").textContent =
+            "총점 " + score + "점 달성! 바람·온도 센서와 숫자 비교로 4개 전력선 구간을 모두 시원하고 안전하게 연결했어요!";
+          document.getElementById("endModal").classList.add("show");
+        }
+      }, 1000);
+    } else {
+      btn.classList.add("bad");
+      document.getElementById("msgBox").textContent = "앗! 그 전선은 뜨겁거나 칸이 부족해요. 센서 숫자를 다시 볼까요?";
+      playTone(220, 0.2, "sawtooth");
+    }
+  }
+
+  document.getElementById("hintBtn").addEventListener("pointerdown", () => {
+    playTone(660, 0.12, "sine");
+    document.getElementById("msgBox").textContent = STAGES[idx].hint;
+  });
+
+  document.getElementById("replayBtn").addEventListener("pointerdown", () => {
+    playTone(523.25, 0.15, "triangle");
+    idx = 0;
+    score = 0;
+    document.getElementById("endModal").classList.remove("show");
+    renderStage();
+  });
+
+  renderStage();
+})();
+</script>
+</body>
+</html>

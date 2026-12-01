@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>요리조리! 각도 마법사 입체 사진관</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #F3E5F5 0%, #E1BEE7 100%);
+    color: #4A148C;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #8E24AA; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #4A148C;
+  }
+  .top-title { font-size: 1.08rem; font-weight: 900; color: #4A148C; }
+  .top-stats { display: flex; gap: 8px; font-size: 0.94rem; font-weight: 800; }
+  .pill { background: #F3E5F5; padding: 4px 10px; border-radius: 12px; border: 2px solid #8E24AA; color: #4A148C; }
+
+  .studio-card {
+    background: #FFFFFF; border: 4px solid #7B1FA2; border-radius: 22px;
+    padding: 14px; text-align: center; box-shadow: 0 6px 0 #4A148C;
+    margin: 6px 0;
+  }
+  .studio-emoji { font-size: 2.5rem; margin-bottom: 4px; }
+  .studio-label { font-size: 1.02rem; font-weight: 900; color: #6A1B9A; margin-bottom: 6px; }
+  .clue-box {
+    font-size: 1.02rem; font-weight: 900; color: #4A148C;
+    background: #FFF8E1; padding: 10px 12px; border-radius: 14px; border: 2px dashed #FFA000;
+    line-height: 1.4;
+  }
+
+  .angle-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; align-content: center; margin: 6px 0;
+  }
+  .angle-btn {
+    background: #FFFFFF; border: 4px solid #8E24AA; border-radius: 20px;
+    padding: 12px 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 6px 0 #4A148C; min-height: 108px;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .angle-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #4A148C; }
+  .angle-btn.good { background: #E8F5E9; border-color: #2E7D32; }
+  .angle-btn.bad { background: #FFEBEE; border-color: #C62828; }
+  .angle-icon { font-size: 1.9rem; margin-bottom: 4px; }
+  .angle-text { font-size: 1.15rem; font-weight: 900; color: #4A148C; margin-bottom: 3px; }
+  .angle-sub { font-size: 0.82rem; font-weight: 800; color: #6A1B9A; text-align: center; }
+
+  .bottom-bar {
+    background: #FFFFFF; border: 3px solid #6A1B9A; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #4A148C;
+  }
+  .bottom-msg { font-size: 0.94rem; font-weight: 900; color: #4A148C; flex: 1; }
+  .help-btn {
+    background: #8E24AA; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 0.94rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #4A148C; min-height: 44px;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(74, 20, 140, 0.84);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF; border: 5px solid #8E24AA; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.38rem; font-weight: 900; color: #4A148C; margin-bottom: 10px; }
+  .modal-body { font-size: 1rem; font-weight: 800; color: #1E293B; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-title">📸 각도 마법사 입체 사진관</div>
+    <div class="top-stats">
+      <span class="pill" id="stagePill">1 / 4 사진</span>
+      <span class="pill" id="scorePill">🌟 0점</span>
+    </div>
+  </div>
+
+  <div class="studio-card">
+    <div class="studio-emoji" id="studioEmoji">🚗📷</div>
+    <div class="studio-label" id="studioLabel">1번 입체 사진: 어느 방향에서 보았을까요?</div>
+    <div class="clue-box" id="clueBox">자동차의 동그란 바퀴 두 개와 옆문이 길게 보여요! 어느 쪽에서 찍은 사진일까요?</div>
+  </div>
+
+  <div class="angle-grid" id="angleGrid"></div>
+
+  <div class="bottom-bar">
+    <div class="bottom-msg" id="bottomMsg">🪄 위·앞·옆·뒤 중에서 알맞은 촬영 방향 카드를 터치해요!</div>
+    <button class="help-btn" id="hintBtn" type="button">각도 힌트</button>
+  </div>
+
+  <div class="modal" id="clearModal">
+    <div class="modal-box">
+      <div class="modal-title">🎉 입체 각도 마법사 앨범 완성!</div>
+      <div class="modal-body" id="clearBody">앞·옆·위·뒤 네 가지 촬영 각도와 입체 모양을 모두 정확하게 찾아냈어요!</div>
+      <button class="help-btn" id="againBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const PHOTOS = [
+    {
+      emoji: "🚗🛞",
+      label: "1번 입체 사진: 장난감 자동차의 바퀴 2개와 옆문",
+      clue: "“사진 속에 동그란 바퀴 두 개와 긴 옆문이 나란히 보여요! 자동차를 어느 방향에서 찍었을까요?”",
+      hint: "💡 바퀴 두 개와 옆문이 보이는 것은 [옆에서 본 모양]이에요!",
+      correct: "옆에서 본 모양",
+      options: [
+        { icon: "🚘", word: "앞에서 본 모양", sub: "헤드라이트 두 개와 앞유리" },
+        { icon: "🚗", word: "옆에서 본 모양", sub: "바퀴 두 개와 긴 옆문" },
+        { icon: "🟥", word: "위에서 본 모양", sub: "네모난 지붕만 보임" },
+        { icon: "🔧", word: "아래에서 본 모양", sub: "바닥 바퀴 축이 보임" }
+      ],
+      reason: "찰칵! AI 리컴포즈로 자동차를 [옆에서 본 모양]으로 멋지게 회전시켰어요!"
+    },
+    {
+      emoji: "🥫⭕",
+      label: "2번 입체 사진: 둥근 원기둥 모양 음료수 캔",
+      clue: "“원기둥 모양 음료수 캔을 찍었더니 동그란 원(⭕) 모양 하나만 보였어요! 어디서 내려다보고 찍었을까요?”",
+      hint: "💡 원기둥을 바로 하늘 위에서 내려다보면 [위에서 본 모양]이 동그란 원이에요!",
+      correct: "위에서 본 모양",
+      options: [
+        { icon: "⭕", word: "위에서 본 모양", sub: "동그란 뚜껑 원 모양" },
+        { icon: "▭", word: "앞에서 본 모양", sub: "길쭉한 네모 모양" },
+        { icon: "▯", word: "옆에서 본 모양", sub: "세로로 긴 네모 모양" },
+        { icon: "🔺", word: "비스듬히 본 모양", sub: "타원과 옆면이 함께 보임" }
+      ],
+      reason: "찰칵! 하늘 [위에서 본 모양]으로 각도를 바꾸니 동그란 원이 되었어요!"
+    },
+    {
+      emoji: "🏠🚪",
+      label: "3번 입체 사진: 세모 지붕과 현관문이 정면에 있는 집",
+      clue: "“예쁜 세모 지붕 아래에 현관문과 창문이 똑바로 마주 보여요! 집의 어느 방향에서 찍은 사진일까요?”",
+      hint: "💡 현관문과 정면 창문이 똑바로 보이는 것은 [앞에서 본 모양]이에요!",
+      correct: "앞에서 본 모양",
+      options: [
+        { icon: "🏠", word: "앞에서 본 모양", sub: "현관문과 앞창문이 정면!" },
+        { icon: "🧱", word: "뒤에서 본 모양", sub: "문 없이 뒷벽만 보임" },
+        { icon: "🟧", word: "위에서 본 모양", sub: "지붕 기와만 네모로 보임" },
+        { icon: "🪜", word: "옆에서 본 모양", sub: "옆벽과 굴뚝 옆면만 보임" }
+      ],
+      reason: "찰칵! 집의 현관문이 반갑게 맞이하는 [앞에서 본 모양]이에요!"
+    },
+    {
+      emoji: "🎒🏷️",
+      label: "4번 입체 사진: 어깨끈 두 개가 나란히 보이는 책가방",
+      clue: "“책가방의 앞주머니 대신 어깨에 메는 끈 두 개와 등받이가 보여요! 가방을 어느 쪽에서 찍었을까요?”",
+      hint: "💡 등에 메는 어깨끈이 보이는 쪽은 책가방의 [뒤에서 본 모양]이에요!",
+      correct: "뒤에서 본 모양",
+      options: [
+        { icon: "🎒", word: "앞에서 본 모양", sub: "앞주머니와 귀여운 배지" },
+        { icon: "🪢", word: "뒤에서 본 모양", sub: "어깨끈 두 개와 등받이" },
+        { icon: "📏", word: "옆에서 본 모양", sub: "물통 주머니 한쪽만 보임" },
+        { icon: "➖", word: "위에서 본 모양", sub: "손잡이 고리만 보임" }
+      ],
+      reason: "찰칵! 어깨끈이 달린 [뒤에서 본 모양]까지 4장 모두 입체 각도 변환 성공!"
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let locked = false;
+  let audioCtx = null;
+
+  function beep(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function renderPhoto() {
+    locked = false;
+    const p = PHOTOS[idx];
+    document.getElementById("stagePill").textContent = (idx + 1) + " / " + PHOTOS.length + " 사진";
+    document.getElementById("scorePill").textContent = "🌟 " + score + "점";
+    document.getElementById("studioEmoji").textContent = p.emoji;
+    document.getElementById("studioLabel").textContent = p.label;
+    document.getElementById("clueBox").textContent = p.clue;
+    document.getElementById("bottomMsg").textContent = "📸 네 가지 촬영 각도 중에서 설명에 딱 맞는 방향을 터치해요!";
+
+    const grid = document.getElementById("angleGrid");
+    grid.innerHTML = "";
+    p.options.forEach((opt) => {
+      const btn = document.createElement("div");
+      btn.className = "angle-btn";
+      btn.innerHTML =
+        '<div class="angle-icon">' + opt.icon + '</div>' +
+        '<div class="angle-text">' + opt.word + '</div>' +
+        '<div class="angle-sub">' + opt.sub + '</div>';
+      btn.addEventListener("pointerdown", () => onPick(btn, opt.word));
+      grid.appendChild(btn);
+    });
+  }
+
+  function onPick(btn, word) {
+    if (locked) return;
+    const p = PHOTOS[idx];
+    if (word === p.correct) {
+      locked = true;
+      btn.classList.add("good");
+      score += 100;
+      try { localStorage.setItem("2026-12-01-angle-magic-photo-studio_best", String(score)); } catch (e) {}
+      document.getElementById("scorePill").textContent = "🌟 " + score + "점";
+      document.getElementById("bottomMsg").textContent = "⭕ " + p.reason;
+      beep(659.25, 0.12, "triangle");
+      setTimeout(() => beep(880, 0.22, "triangle"), 130);
+      setTimeout(() => {
+        idx++;
+        if (idx < PHOTOS.length) {
+          renderPhoto();
+        } else {
+          document.getElementById("clearBody").textContent =
+            "총점 " + score + "점! 옆·위·앞·뒤에서 본 입체 모양 4가지를 각도 마법사처럼 완벽하게 찾아냈어요!";
+          document.getElementById("clearModal").classList.add("show");
+        }
+      }, 1000);
+    } else {
+      btn.classList.add("bad");
+      document.getElementById("bottomMsg").textContent = "앗! 그 방향에서 보면 다른 모양이 보여요. 다시 상상해 볼까요?";
+      beep(220, 0.2, "sawtooth");
+    }
+  }
+
+  document.getElementById("hintBtn").addEventListener("pointerdown", () => {
+    beep(587.33, 0.1, "sine");
+    document.getElementById("bottomMsg").textContent = PHOTOS[idx].hint;
+  });
+
+  document.getElementById("againBtn").addEventListener("pointerdown", () => {
+    beep(523.25, 0.14, "triangle");
+    idx = 0;
+    score = 0;
+    document.getElementById("clearModal").classList.remove("show");
+    renderPhoto();
+  });
+
+  renderPhoto();
+})();
+</script>
+</body>
+</html>

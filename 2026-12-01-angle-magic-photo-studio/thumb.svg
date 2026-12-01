@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg86" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3E5F5"/>
+      <stop offset="100%" stop-color="#8E24AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg86)"/>
+  <rect x="14" y="14" width="292" height="152" rx="14" fill="#FFFFFF" stroke="#6A1B9A" stroke-width="4"/>
+  <rect x="28" y="26" width="264" height="32" rx="10" fill="#4A148C"/>
+  <text x="160" y="47" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">요리조리! 각도 마법사 입체 사진관</text>
+  <rect x="34" y="70" width="120" height="52" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="3"/>
+  <text x="94" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1B5E20" text-anchor="middle">🚗 옆에서 본 모양</text>
+  <text x="94" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2E7D32" text-anchor="middle">3D 입체 각도 회전!</text>
+  <rect x="166" y="70" width="120" height="52" rx="12" fill="#F3E5F5" stroke="#8E24AA" stroke-width="3"/>
+  <text x="226" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4A148C" text-anchor="middle">📸 위·앞·뒤 방향</text>
+  <text x="226" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#6A1B9A" text-anchor="middle">AI 리컴포즈 스튜디오</text>
+  <text x="160" y="148" font-family="sans-serif" font-size="13" font-weight="bold" fill="#4A148C" text-anchor="middle">어느 방향에서 찍은 입체 사진인지 맞춰 보아요!</text>
+</svg>

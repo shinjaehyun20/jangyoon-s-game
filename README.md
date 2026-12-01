@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 380개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 382개.
 
-[![Games](https://img.shields.io/badge/games-380-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-382-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![380개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![382개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -25,7 +25,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 380개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 382개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -409,6 +409,8 @@
 | [🎮 쿨쿨 잠자는 컴퓨터 방 정리 대작전 (2026-11-29-sleepy-memory-room-cleaner)](./2026-11-29-sleepy-memory-room-cleaner/index.html) | 🎮 쿨쿨 잠자는 컴퓨터 방 정리 대작전 인터랙티브 미니게임입니다. | 어린이/아케이드 |
 | [🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달 (2026-11-30-robot-chef-nine-pizza-party)](./2026-11-30-robot-chef-nine-pizza-party/index.html) | 🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달 인터랙티브 미니게임입니다. | 어린이/아케이드 |
 | [🎮 찰칵찰칵! 또렷한 글자 탐정 스캐너 (2026-11-30-clear-letter-detective-scanner)](./2026-11-30-clear-letter-detective-scanner/index.html) | 🎮 찰칵찰칵! 또렷한 글자 탐정 스캐너 인터랙티브 미니게임입니다. | 어린이/아케이드 |
+| [🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기 (2026-12-01-wind-power-wire-cooler)](./2026-12-01-wind-power-wire-cooler/index.html) | 🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기 인터랙티브 미니게임입니다. | 어린이/아케이드 |
+| [🎮 요리조리! 각도 마법사 입체 사진관 (2026-12-01-angle-magic-photo-studio)](./2026-12-01-angle-magic-photo-studio/index.html) | 🎮 요리조리! 각도 마법사 입체 사진관 인터랙티브 미니게임입니다. | 어린이/아케이드 |
 
 </details>
 
@@ -582,6 +584,10 @@ VS Code `Live Server` 확장을 써도 된다.
 - **외부 의존성 없음** — CDN 스크립트 로드 없음 (일부 게임의 배경 이미지 제외)
 - **API 사용**: `fetch`, `Canvas 2D`, `Pointer Events`, `localStorage`, `ResizeObserver`
 - **호스팅**: GitHub Pages (정적)
+
+## 최근 변경사항 (2026-12)
+- 2026-12-01: [🎮 요리조리! 각도 마법사 입체 사진관](2026-12-01-angle-magic-photo-studio/index.html), [🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기](2026-12-01-wind-power-wire-cooler/index.html) (총 382개)
+
 
 ## 최근 변경사항 (2026-11)
 - 2026-11-30: [🎮 찰칵찰칵! 또렷한 글자 탐정 스캐너](2026-11-30-clear-letter-detective-scanner/index.html), [🎮 냠냠! 로봇 셰프의 아홉 판 피자 배달](2026-11-30-robot-chef-nine-pizza-party/index.html) (총 380개)
