@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "2026-12-02-genfocal-weather-zoom-lens",
+        "title": "🎮 슝슝! 구름 안경 25km 우리 동네 날씨 돋보기",
+        "path": "2026-12-02-genfocal-weather-zoom-lens/index.html"
+      },
+      {
+        "id": "2026-12-02-town-shop-ai-helper-counter",
+        "title": "🎮 척척! 동네 가게 손님 숫자 도우미",
+        "path": "2026-12-02-town-shop-ai-helper-counter/index.html"
+      },
+      {
         "id": "2026-12-01-wind-power-wire-cooler",
         "title": "🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기",
         "path": "2026-12-01-wind-power-wire-cooler/index.html"

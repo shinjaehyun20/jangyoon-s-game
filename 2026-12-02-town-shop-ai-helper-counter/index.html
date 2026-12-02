@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>척척! 동네 가게 손님 숫자 도우미</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(180deg, #FFF3E0 0%, #FFE0B2 100%);
+    color: #E65100;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFFFFF; border: 3px solid #FB8C00; border-radius: 18px;
+    padding: 8px 14px; box-shadow: 0 4px 0 #E65100;
+  }
+  .top-title { font-size: 1.08rem; font-weight: 900; color: #E65100; }
+  .top-stats { display: flex; gap: 8px; font-size: 0.94rem; font-weight: 800; }
+  .pill { background: #FFF3E0; padding: 4px 10px; border-radius: 12px; border: 2px solid #FB8C00; color: #E65100; }
+
+  .shop-card {
+    background: #FFFFFF; border: 4px solid #F57C00; border-radius: 22px;
+    padding: 14px; text-align: center; box-shadow: 0 6px 0 #E65100;
+    margin: 6px 0;
+  }
+  .shop-emoji { font-size: 2.45rem; margin-bottom: 4px; }
+  .shop-label { font-size: 1.02rem; font-weight: 900; color: #BF360C; margin-bottom: 6px; }
+  .clue-box {
+    font-size: 1.0rem; font-weight: 900; color: #3E2723;
+    background: #F1F8E9; padding: 10px 12px; border-radius: 14px; border: 2px dashed #43A047;
+    line-height: 1.4;
+  }
+
+  .shop-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    flex: 1; align-content: center; margin: 6px 0;
+  }
+  .shop-btn {
+    background: #FFFFFF; border: 4px solid #FB8C00; border-radius: 20px;
+    padding: 12px 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 6px 0 #E65100; min-height: 108px;
+    transition: transform 0.1s ease, background 0.12s ease;
+  }
+  .shop-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #E65100; }
+  .shop-btn.good { background: #E8F5E9; border-color: #2E7D32; }
+  .shop-btn.bad { background: #FFEBEE; border-color: #C62828; }
+  .shop-icon { font-size: 1.9rem; margin-bottom: 4px; }
+  .shop-text { font-size: 1.14rem; font-weight: 900; color: #BF360C; margin-bottom: 3px; }
+  .shop-sub { font-size: 0.82rem; font-weight: 800; color: #5D4037; text-align: center; }
+
+  .bottom-bar {
+    background: #FFFFFF; border: 3px solid #E65100; border-radius: 18px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 0 #BF360C;
+  }
+  .bottom-msg { font-size: 0.94rem; font-weight: 900; color: #BF360C; flex: 1; }
+  .help-btn {
+    background: #F57C00; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 10px 14px; font-size: 0.94rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #BF360C; min-height: 44px;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(191, 54, 12, 0.84);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF; border: 5px solid #FB8C00; border-radius: 26px;
+    padding: 22px; text-align: center; max-width: 360px; width: 100%;
+  }
+  .modal-title { font-size: 1.38rem; font-weight: 900; color: #E65100; margin-bottom: 10px; }
+  .modal-body { font-size: 1rem; font-weight: 800; color: #1E293B; margin-bottom: 18px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-title">🏪 척척! 동네 가게 손님 숫자 도우미</div>
+    <div class="top-stats">
+      <span class="pill" id="stagePill">1 / 4 가게</span>
+      <span class="pill" id="scorePill">🌟 0점</span>
+    </div>
+  </div>
+
+  <div class="shop-card">
+    <div class="shop-emoji" id="shopEmoji">🥐🤖</div>
+    <div class="shop-label" id="shopLabel">1번 상담: 우리 동네에서 손님이 가장 많은 가게는?</div>
+    <div class="clue-box" id="clueBox">소상공인 AI 도우미가 동네 가게 손님 숫자를 세어 보았어요! 손님이 가장 많이 찾아온 가게는 어디일까요?</div>
+  </div>
+
+  <div class="shop-grid" id="shopGrid"></div>
+
+  <div class="bottom-bar">
+    <div class="bottom-msg" id="bottomMsg">🤖 AI 도우미와 함께 손님 숫자를 계산해 알맞은 카드를 터치해요!</div>
+    <button class="help-btn" id="hintBtn" type="button">AI 도우미 힌트</button>
+  </div>
+
+  <div class="modal" id="clearModal">
+    <div class="modal-box">
+      <div class="modal-title">🎉 우리 동네 가게 AI 도우미 박사님!</div>
+      <div class="modal-body" id="clearBody">가게 손님 수 비교와 덧셈·뺄셈 4단계를 모두 척척 해결해서 동네 사장님들을 도와드렸어요!</div>
+      <button class="help-btn" id="againBtn" type="button">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const MISSIONS = [
+    {
+      emoji: "🥐📚",
+      label: "1번 상담: 오늘 손님이 가장 많이 온 가게 찾기",
+      clue: "“꽃집 8명, 빵집 17명, 문구점 12명, 세탁소 6명이 찾아왔어요! 손님 숫자가 가장 큰 가게는 어디일까요?”",
+      hint: "💡 8, 17, 12, 6 중에서 가장 큰 숫자는 17명인 [고소한 빵집]이에요!",
+      correct: "고소한 빵집 (17명)",
+      options: [
+        { icon: "🌷", word: "향기 꽃집 (8명)", sub: "손님 8명 방문" },
+        { icon: "🥐", word: "고소한 빵집 (17명)", sub: "손님 17명 방문!" },
+        { icon: "✏️", word: "신나는 문구점 (12명)", sub: "손님 12명 방문" },
+        { icon: "👕", word: "깨끗한 세탁소 (6명)", sub: "손님 6명 방문" }
+      ],
+      reason: "딩동댕! 17명이 찾아온 [고소한 빵집]이 오늘 우리 동네 인기 1등 가게예요!"
+    },
+    {
+      emoji: "🍎🍊",
+      label: "2번 상담: 과일 가게 오전·오후 손님 합치기",
+      clue: "“과일 가게에 오전에 손님 8명, 오후에 손님 6명이 오셨어요! 오늘 찾아온 손님은 모두 몇 명일까요?”",
+      hint: "💡 8에 2를 더해 10을 만들고 4를 더하면 8 + 6 = [14명]이에요!",
+      correct: "모두 14명",
+      options: [
+        { icon: "🙋", word: "모두 12명", sub: "8 + 4 = 12명" },
+        { icon: "🙌", word: "모두 13명", sub: "8 + 5 = 13명" },
+        { icon: "🎉", word: "모두 14명", sub: "8 + 6 = 14명!" },
+        { icon: "🌟", word: "모두 16명", sub: "8 + 8 = 16명" }
+      ],
+      reason: "정확해요! 오전 8명 + 오후 6명 = 모두 14명의 손님이 과일을 사 가셨어요!"
+    },
+    {
+      emoji: "🧁🎁",
+      label: "3번 상담: 떡집 선물 상자 남은 개수 세기",
+      clue: "“떡집 사장님이 선물 상자 16개를 준비하셨는데 9개가 팔렸어요! 아직 남아 있는 상자는 몇 개일까요?”",
+      hint: "💡 16에서 9를 빼면 16 - 9 = [7개]가 남아요!",
+      correct: "7개 남음",
+      options: [
+        { icon: "📦", word: "5개 남음", sub: "16 - 11 = 5개" },
+        { icon: "🎀", word: "6개 남음", sub: "16 - 10 = 6개" },
+        { icon: "🎁", word: "7개 남음", sub: "16 - 9 = 7개!" },
+        { icon: "🛍️", word: "8개 남음", sub: "16 - 8 = 8개" }
+      ],
+      reason: "척척박사! 16개 - 9개 = 7개! AI 도우미가 남은 재고를 정확하게 알려주었어요!"
+    },
+    {
+      emoji: "💌🪙",
+      label: "4번 상담: 온누리 응원 상품권 10장 채우기",
+      clue: "“착한 가게 응원 상품권 10장을 모으려고 해요! 지금 4장이 있다면 몇 장을 더 모아야 10장이 될까요?”",
+      hint: "💡 4에 6을 더하면 4 + 6 = 10장이 완성돼요!",
+      correct: "6장 더 모으기",
+      options: [
+        { icon: "🎫", word: "4장 더 모으기", sub: "4 + 4 = 8장" },
+        { icon: "🎟️", word: "5장 더 모으기", sub: "4 + 5 = 9장" },
+        { icon: "🪙", word: "6장 더 모으기", sub: "4 + 6 = 10장!" },
+        { icon: "🏅", word: "7장 더 모으기", sub: "4 + 7 = 11장" }
+      ],
+      reason: "최고예요! 4장 + 6장 = 10장 완성! 우리 동네 가게들이 활짝 웃어요!"
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let locked = false;
+  let audioCtx = null;
+
+  function beep(freq, dur, type) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function renderMission() {
+    locked = false;
+    const m = MISSIONS[idx];
+    document.getElementById("stagePill").textContent = (idx + 1) + " / " + MISSIONS.length + " 가게";
+    document.getElementById("scorePill").textContent = "🌟 " + score + "점";
+    document.getElementById("shopEmoji").textContent = m.emoji;
+    document.getElementById("shopLabel").textContent = m.label;
+    document.getElementById("clueBox").textContent = m.clue;
+    document.getElementById("bottomMsg").textContent = "🏪 네 가지 보기 중에서 알맞은 숫자 카드를 터치해요!";
+
+    const grid = document.getElementById("shopGrid");
+    grid.innerHTML = "";
+    m.options.forEach((opt) => {
+      const btn = document.createElement("div");
+      btn.className = "shop-btn";
+      btn.innerHTML =
+        '<div class="shop-icon">' + opt.icon + '</div>' +
+        '<div class="shop-text">' + opt.word + '</div>' +
+        '<div class="shop-sub">' + opt.sub + '</div>';
+      btn.addEventListener("pointerdown", () => onPick(btn, opt.word));
+      grid.appendChild(btn);
+    });
+  }
+
+  function onPick(btn, word) {
+    if (locked) return;
+    const m = MISSIONS[idx];
+    if (word === m.correct) {
+      locked = true;
+      btn.classList.add("good");
+      score += 100;
+      try { localStorage.setItem("2026-12-02-town-shop-ai-helper-counter_best", String(score)); } catch (e) {}
+      document.getElementById("scorePill").textContent = "🌟 " + score + "점";
+      document.getElementById("bottomMsg").textContent = "⭕ " + m.reason;
+      beep(659.25, 0.12, "triangle");
+      setTimeout(() => beep(880, 0.22, "triangle"), 130);
+      setTimeout(() => {
+        idx++;
+        if (idx < MISSIONS.length) {
+          renderMission();
+        } else {
+          document.getElementById("clearBody").textContent =
+            "총점 " + score + "점! 동네 가게 손님 수 비교와 덧셈·뺄셈 4문제를 모두 맞혀서 최고의 소상공인 AI 도우미가 되었어요!";
+          document.getElementById("clearModal").classList.add("show");
+        }
+      }, 1000);
+    } else {
+      btn.classList.add("bad");
+      document.getElementById("bottomMsg").textContent = "앗! 손님 숫자를 다시 한번 세어 볼까요?";
+      beep(220, 0.2, "sawtooth");
+    }
+  }
+
+  document.getElementById("hintBtn").addEventListener("pointerdown", () => {
+    beep(587.33, 0.1, "sine");
+    document.getElementById("bottomMsg").textContent = MISSIONS[idx].hint;
+  });
+
+  document.getElementById("againBtn").addEventListener("pointerdown", () => {
+    beep(523.25, 0.14, "triangle");
+    idx = 0;
+    score = 0;
+    document.getElementById("clearModal").classList.remove("show");
+    renderMission();
+  });
+
+  renderMission();
+})();
+</script>
+</body>
+</html>

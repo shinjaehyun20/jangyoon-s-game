@@ -1,5 +1,53 @@
 [
   {
+    "number": 88,
+    "id": "2026-12-02-town-shop-ai-helper-counter",
+    "title": "척척! 동네 가게 손님 숫자 도우미",
+    "category": "수학·자료 비교와 가게 손님·재고 덧셈·뺄셈",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://www.korea.kr/news/policyNewsView.do?newsId=148976896",
+    "entry_html": "2026-12-02-town-shop-ai-helper-counter/index.html",
+    "thumb_svg": "2026-12-02-town-shop-ai-helper-counter/thumb.svg",
+    "html_bytes": 11947,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Pointer Events + 44px 터치 타깃",
+      "상권 손님 수 비교 및 덧셈·뺄셈 4단계 + localStorage 최고점"
+    ],
+    "path": "2026-12-02-town-shop-ai-helper-counter/index.html",
+    "thumb": "2026-12-02-town-shop-ai-helper-counter/thumb.svg",
+    "thumbnail": "2026-12-02-town-shop-ai-helper-counter/thumb.svg",
+    "date": "2026-12-02",
+    "created": "2026-12-02",
+    "title_ko": "🎮 척척! 동네 가게 손님 숫자 도우미",
+    "description": "🎮 척척! 동네 가게 손님 숫자 도우미 인터랙티브 미니게임입니다."
+  },
+  {
+    "number": 87,
+    "id": "2026-12-02-genfocal-weather-zoom-lens",
+    "title": "슝슝! 구름 안경 25km 우리 동네 날씨 돋보기",
+    "category": "과학·시간 규칙과 기온·강수량 덧셈·뺄셈",
+    "target_age": "초등 1학년 (7세)",
+    "inspiration_source": "https://emergent.sh/news/google-open-sources-genfocal-25km-climate",
+    "entry_html": "2026-12-02-genfocal-weather-zoom-lens/index.html",
+    "thumb_svg": "2026-12-02-genfocal-weather-zoom-lens/thumb.svg",
+    "html_bytes": 12282,
+    "features": [
+      "100dvh 무스크롤",
+      "100% 한글 UI",
+      "Pointer Events + 44px 터치 타깃",
+      "2시간 시계 규칙 및 기상 덧셈·뺄셈 4단계 + localStorage 최고점"
+    ],
+    "path": "2026-12-02-genfocal-weather-zoom-lens/index.html",
+    "thumb": "2026-12-02-genfocal-weather-zoom-lens/thumb.svg",
+    "thumbnail": "2026-12-02-genfocal-weather-zoom-lens/thumb.svg",
+    "date": "2026-12-02",
+    "created": "2026-12-02",
+    "title_ko": "🎮 슝슝! 구름 안경 25km 우리 동네 날씨 돋보기",
+    "description": "🎮 슝슝! 구름 안경 25km 우리 동네 날씨 돋보기 인터랙티브 미니게임입니다."
+  },
+  {
     "number": 86,
     "id": "2026-12-01-angle-magic-photo-studio",
     "title": "요리조리! 각도 마법사 입체 사진관",
