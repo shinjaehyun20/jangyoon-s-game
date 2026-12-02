@@ -592,9 +592,9 @@ VS Code `Live Server` 확장을 써도 된다.
 ## 최근 변경사항 (2026-12)
 - 2026-12-03: [🎮 장윤이 눈꽃 구슬 10만들기 연구소](jangyoon-ten-frame-snowflake/index.html), [🎮 장윤이 한글 기차 칙칙폭폭 연결소](jangyoon-hangeul-train-coupler/index.html) (총 386개)
 
-- 2026-12-02: [🎮 척척! 동네 가게 손님 숫자 도우미](2026-12-02-town-shop-ai-helper-counter/index.html), [🎮 슝슝! 구름 안경 25km 우리 동네 날씨 돋보기](2026-12-02-genfocal-weather-zoom-lens/index.html) (총 384개)
+- 2026-12-02: [🎮 척척! 동네 가게 손님 숫자 도우미](2026-12-02-town-shop-ai-helper-counter/index.html), [🎮 슝슝! 구름 안경 25km 우리 동네 날씨 돋보기](2026-12-02-genfocal-weather-zoom-lens/index.html) (총 386개)
 
-- 2026-12-01: [🎮 요리조리! 각도 마법사 입체 사진관](2026-12-01-angle-magic-photo-studio/index.html), [🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기](2026-12-01-wind-power-wire-cooler/index.html) (총 382개)
+- 2026-12-01: [🎮 요리조리! 각도 마법사 입체 사진관](2026-12-01-angle-magic-photo-studio/index.html), [🎮 쌩쌩! 바람 센서 전력선 시원하게 식히기](2026-12-01-wind-power-wire-cooler/index.html) (총 386개)
 
 
 ## 최근 변경사항 (2026-11)
