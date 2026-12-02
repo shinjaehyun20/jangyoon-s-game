@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>장윤이 눈꽃 구슬 10만들기 연구소 (#090)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, #E0E7FF 0%, #ECFEFF 55%, #F0FDF4 100%);
+    color: #1E293B;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.94); border-radius: 18px;
+    padding: 10px 16px; border: 3px solid #6366F1;
+    box-shadow: 0 4px 12px rgba(99,102,241,0.15);
+  }
+  .title-box h1 { font-size: 1.22rem; color: #4338CA; font-weight: 800; }
+  .title-box p { font-size: 0.85rem; color: #475569; font-weight: 600; }
+  .score-box { display: flex; gap: 8px; font-weight: 800; }
+  .badge {
+    background: #EEF2FF; border: 2px solid #818CF8; border-radius: 12px;
+    padding: 6px 12px; color: #3730A3; font-size: 0.95rem;
+  }
+  .main-lab {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 14px;
+  }
+  .equation-banner {
+    background: #FFFFFF; border: 4px solid #06B6D4; border-radius: 22px;
+    padding: 12px 24px; font-size: 1.6rem; font-weight: 900; color: #0E7490;
+    box-shadow: 0 6px 16px rgba(6,182,212,0.16);
+  }
+  .ten-frame {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    background: #FFFFFF; border: 4px solid #4F46E5; border-radius: 20px;
+    padding: 12px; width: 100%; max-width: 460px;
+    box-shadow: 0 8px 20px rgba(79,70,229,0.15);
+  }
+  .cell {
+    aspect-ratio: 1 / 1; border: 3px dashed #A5B4FC; border-radius: 14px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.8rem; background: #F8FAFC;
+  }
+  .cell.filled { background: #DBEAFE; border-style: solid; border-color: #3B82F6; }
+  .cell.added { background: #FEF3C7; border-style: solid; border-color: #F59E0B; }
+  .numpad {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    width: 100%; max-width: 480px;
+  }
+  .num-btn {
+    background: #FFFFFF; border: 4px solid #6366F1; border-radius: 16px;
+    height: 62px; font-size: 1.55rem; font-weight: 900; color: #4338CA;
+    cursor: pointer; box-shadow: 0 4px 0 #4F46E5;
+  }
+  .num-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4F46E5; }
+  .num-btn.correct { background: #86EFAC; border-color: #16A34A; color: #14532D; }
+  .num-btn.wrong { background: #FECACA; border-color: #DC2626; color: #7F1D1D; }
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.92); border-radius: 16px;
+    padding: 8px 16px; border: 2px solid #C7D2FE;
+  }
+  .status-msg { font-size: 1rem; font-weight: 800; color: #4338CA; }
+  .reset-btn {
+    background: #4F46E5; color: #FFFFFF; border: none; border-radius: 12px;
+    padding: 8px 16px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-box">
+      <h1>❄️ 장윤이 눈꽃 구슬 10만들기 연구소</h1>
+      <p>10칸 상자에 눈꽃 구슬이 몇 개 더 있으면 10개가 될까요?</p>
+    </div>
+    <div class="score-box">
+      <span class="badge" id="roundBadge">1 / 10 단계</span>
+      <span class="badge" id="scoreBadge">🌟 0점</span>
+    </div>
+  </div>
+
+  <div class="main-lab">
+    <div class="equation-banner" id="eqBanner">6 + ? = 10</div>
+    <div class="ten-frame" id="tenFrame"></div>
+    <div class="numpad" id="numPad"></div>
+  </div>
+
+  <div class="footer">
+    <div class="status-msg" id="statusMsg">빈칸 개수를 세어 아래 숫자 단추를 눌러 보세요!</div>
+    <button class="reset-btn" id="resetBtn" type="button">새 연구 시작</button>
+  </div>
+
+<script>
+const ROUNDS = [6, 7, 5, 8, 4, 9, 3, 2, 1, 5];
+let roundIdx = 0;
+let score = 0;
+let locked = false;
+
+function beep(freq, dur) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq;
+    osc.type = "sine";
+    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function renderRound() {
+  locked = false;
+  const given = ROUNDS[roundIdx];
+  const need = 10 - given;
+  document.getElementById("roundBadge").textContent = (roundIdx + 1) + " / " + ROUNDS.length + " 단계";
+  document.getElementById("scoreBadge").textContent = "🌟 " + score + "점";
+  document.getElementById("eqBanner").textContent = given + " + ? = 10";
+
+  const frame = document.getElementById("tenFrame");
+  frame.innerHTML = "";
+  for (let i = 0; i < 10; i++) {
+    const cell = document.createElement("div");
+    if (i < given) {
+      cell.className = "cell filled";
+      cell.textContent = "❄️";
+    } else {
+      cell.className = "cell";
+      cell.textContent = "";
+    }
+    frame.appendChild(cell);
+  }
+
+  const pad = document.getElementById("numPad");
+  pad.innerHTML = "";
+  for (let n = 1; n <= 9; n++) {
+    if (n > 9) continue;
+  }
+  const choices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  choices.forEach(n => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "num-btn";
+    btn.textContent = n;
+    btn.addEventListener("click", () => checkAnswer(btn, n, given, need));
+    pad.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, picked, given, need) {
+  if (locked) return;
+  if (picked === need) {
+    locked = true;
+    btn.classList.add("correct");
+    document.getElementById("eqBanner").textContent = given + " + " + need + " = 10 🎉";
+    const cells = document.querySelectorAll("#tenFrame .cell");
+    cells.forEach((c, idx) => {
+      if (idx >= given) {
+        c.className = "cell added";
+        c.textContent = "⭐";
+      }
+    });
+    score += 10;
+    document.getElementById("scoreBadge").textContent = "🌟 " + score + "점";
+    document.getElementById("statusMsg").textContent = "정답이에요! " + given + "에 " + need + "를 더하면 10이 돼요!";
+    beep(659.25, 0.16);
+    setTimeout(() => beep(987.77, 0.24), 140);
+    setTimeout(() => {
+      roundIdx = (roundIdx + 1) % ROUNDS.length;
+      renderRound();
+    }, 1100);
+  } else {
+    btn.classList.add("wrong");
+    document.getElementById("statusMsg").textContent = "빈 상자가 몇 칸인지 다시 한번 세어 볼까요?";
+    beep(240, 0.18);
+  }
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  roundIdx = 0;
+  score = 0;
+  document.getElementById("statusMsg").textContent = "새로운 10만들기 연구를 시작해요!";
+  renderRound();
+});
+
+renderRound();
+</script>
+</body>
+</html>

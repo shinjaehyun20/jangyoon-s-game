@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-hangeul-train-coupler",
+        "title": "🎮 장윤이 한글 기차 칙칙폭폭 연결소",
+        "path": "jangyoon-hangeul-train-coupler/index.html"
+      },
+      {
+        "id": "jangyoon-ten-frame-snowflake",
+        "title": "🎮 장윤이 눈꽃 구슬 10만들기 연구소",
+        "path": "jangyoon-ten-frame-snowflake/index.html"
+      },
+      {
         "id": "2026-12-02-genfocal-weather-zoom-lens",
         "title": "🎮 슝슝! 구름 안경 25km 우리 동네 날씨 돋보기",
         "path": "2026-12-02-genfocal-weather-zoom-lens/index.html"

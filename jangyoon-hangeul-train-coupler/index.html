@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>장윤이 한글 기차 칙칙폭폭 연결소 (#089)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw; height: 100dvh; overflow: hidden;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, #E0F2FE 0%, #FEF3C7 65%, #D9F99D 100%);
+    color: #1E293B;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.92); border-radius: 18px;
+    padding: 10px 16px; border: 3px solid #38BDF8;
+    box-shadow: 0 4px 12px rgba(14,165,233,0.15);
+  }
+  .title-box h1 { font-size: 1.25rem; color: #0369A1; font-weight: 800; }
+  .title-box p { font-size: 0.85rem; color: #475569; font-weight: 600; }
+  .score-box {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 1rem; font-weight: 800; color: #0284C7;
+  }
+  .badge {
+    background: #FEF08A; border: 2px solid #FACC15; border-radius: 12px;
+    padding: 6px 12px; color: #854D0E;
+  }
+  .stage-area {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 14px; position: relative;
+  }
+  .prompt-card {
+    background: #FFFFFF; border: 4px solid #F59E0B; border-radius: 24px;
+    padding: 14px 22px; text-align: center;
+    box-shadow: 0 8px 20px rgba(245,158,11,0.18);
+    max-width: 520px; width: 100%;
+  }
+  .prompt-emoji { font-size: 2.8rem; line-height: 1.1; }
+  .prompt-hint { font-size: 1.15rem; font-weight: 800; color: #B45309; margin-top: 4px; }
+  .train-track {
+    width: 100%; max-width: 560px; background: #475569; border-radius: 18px;
+    padding: 14px 12px; border-bottom: 8px solid #1E293B;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .car {
+    background: #38BDF8; border: 4px solid #0284C7; border-radius: 16px;
+    width: 110px; height: 84px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; color: #FFFFFF;
+    font-size: 2rem; font-weight: 900; position: relative;
+    box-shadow: 0 4px 0 #0369A1;
+  }
+  .car.engine { background: #EF4444; border-color: #B91C1C; box-shadow: 0 4px 0 #991B1B; }
+  .car.target {
+    background: #FEF9C3; border: 4px dashed #CA8A04; color: #A16207;
+    box-shadow: none;
+  }
+  .coupler { width: 18px; height: 10px; background: #CBD5E1; border-radius: 4px; }
+  .choices-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    width: 100%; max-width: 560px;
+  }
+  .choice-btn {
+    background: #FFFFFF; border: 4px solid #0EA5E9; border-radius: 18px;
+    height: 74px; font-size: 1.8rem; font-weight: 900; color: #0369A1;
+    cursor: pointer; transition: transform 0.12s, background 0.12s;
+    box-shadow: 0 5px 0 #0284C7;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0284C7; }
+  .choice-btn.correct { background: #86EFAC; border-color: #16A34A; color: #14532D; }
+  .choice-btn.wrong { background: #FECACA; border-color: #DC2626; color: #7F1D1D; }
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.9); border-radius: 16px;
+    padding: 8px 16px; border: 2px solid #BAE6FD;
+  }
+  .status-msg { font-size: 1rem; font-weight: 800; color: #0F766E; }
+  .reset-btn {
+    background: #F59E0B; color: #FFFFFF; border: none; border-radius: 12px;
+    padding: 8px 16px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-box">
+      <h1>🚂 장윤이 한글 기차 칙칙폭폭 연결소</h1>
+      <p>빈 객차에 알맞은 받침 글자를 연결해 낱말 기차를 출발시켜요!</p>
+    </div>
+    <div class="score-box">
+      <span class="badge" id="stageBadge">1 / 8 기차</span>
+      <span class="badge" id="scoreBadge">⭐ 0점</span>
+    </div>
+  </div>
+
+  <div class="stage-area">
+    <div class="prompt-card">
+      <div class="prompt-emoji" id="wordEmoji">🍎</div>
+      <div class="prompt-hint" id="wordHint">아삭아삭 맛있는 빨간 과일이에요!</div>
+    </div>
+
+    <div class="train-track">
+      <div class="car engine">🚂</div>
+      <div class="coupler"></div>
+      <div class="car" id="carFirst">사</div>
+      <div class="coupler"></div>
+      <div class="car target" id="carSecond">?</div>
+    </div>
+
+    <div class="choices-grid" id="choicesGrid"></div>
+  </div>
+
+  <div class="footer">
+    <div class="status-msg" id="statusMsg">글자 객차를 눌러 기차를 연결해 보세요!</div>
+    <button class="reset-btn" id="resetBtn" type="button">처음부터 다시 하기</button>
+  </div>
+
+<script>
+const WORDS = [
+  { emoji: "🍎", hint: "아삭아삭 맛있는 빨간 과일이에요!", first: "사", second: "과", choices: ["과", "구", "가", "고"] },
+  { emoji: "🐯", hint: "어흥! 숲속의 용감한 줄무늬 동물이에요!", first: "호", second: "랑", choices: ["랑", "링", "롱", "강"] },
+  { emoji: "🌻", hint: "해님을 바라보며 활짝 피는 노란 꽃이에요!", first: "해", second: "바", choices: ["바", "비", "보", "버"] },
+  { emoji: "🐢", hint: "등딱지가 단단하고 엉금엉금 걸어요!", first: "거", second: "북", choices: ["북", "복", "박", "부"] },
+  { emoji: "🌈", hint: "비가 그친 뒤 하늘에 뜨는 일곱 빛깔 다리!", first: "무", second: "지", choices: ["지", "자", "주", "조"] },
+  { emoji: "🍓", hint: "새콤달콤 빨간 봄 과일이에요!", first: "딸", second: "기", choices: ["기", "가", "구", "고"] },
+  { emoji: "🐧", hint: "남극 얼음 위를 뒤뚱뒤뚱 걸어 다녀요!", first: "펭", second: "귄", choices: ["귄", "군", "관", "권"] },
+  { emoji: "🚀", hint: "우주로 슈웅 날아가는 멋진 비행선이에요!", first: "로", second: "켓", choices: ["켓", "캣", "콧", "킷"] }
+];
+
+let currentIdx = 0;
+let score = 0;
+let locked = false;
+
+function playTone(freq, duration) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq;
+    osc.type = "triangle";
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch (e) {}
+}
+
+function renderStage() {
+  locked = false;
+  const item = WORDS[currentIdx];
+  document.getElementById("stageBadge").textContent = (currentIdx + 1) + " / " + WORDS.length + " 기차";
+  document.getElementById("scoreBadge").textContent = "⭐ " + score + "점";
+  document.getElementById("wordEmoji").textContent = item.emoji;
+  document.getElementById("wordHint").textContent = item.hint;
+  document.getElementById("carFirst").textContent = item.first;
+  const secondEl = document.getElementById("carSecond");
+  secondEl.textContent = "?";
+  secondEl.className = "car target";
+
+  const grid = document.getElementById("choicesGrid");
+  grid.innerHTML = "";
+  const shuffled = item.choices.slice().sort(() => Math.random() - 0.5);
+  shuffled.forEach(ch => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-btn";
+    btn.textContent = ch;
+    btn.addEventListener("click", () => handleChoice(btn, ch, item.second));
+    grid.appendChild(btn);
+  });
+}
+
+function handleChoice(btn, picked, answer) {
+  if (locked) return;
+  if (picked === answer) {
+    locked = true;
+    btn.classList.add("correct");
+    const secondEl = document.getElementById("carSecond");
+    secondEl.textContent = answer;
+    secondEl.className = "car";
+    score += 10;
+    document.getElementById("scoreBadge").textContent = "⭐ " + score + "점";
+    document.getElementById("statusMsg").textContent = "칙칙폭폭! '" + WORDS[currentIdx].first + answer + "' 기차 연결 성공!";
+    playTone(587.33, 0.18);
+    setTimeout(() => playTone(880, 0.25), 150);
+    setTimeout(() => {
+      currentIdx = (currentIdx + 1) % WORDS.length;
+      renderStage();
+    }, 1100);
+  } else {
+    btn.classList.add("wrong");
+    document.getElementById("statusMsg").textContent = "앗! 다른 글자 객차를 골라 볼까요?";
+    playTone(220, 0.2);
+  }
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  currentIdx = 0;
+  score = 0;
+  document.getElementById("statusMsg").textContent = "새 기차가 플랫폼에 들어왔어요!";
+  renderStage();
+});
+
+renderStage();
+</script>
+</body>
+</html>
