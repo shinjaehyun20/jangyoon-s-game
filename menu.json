@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-hangul-constellation-star",
+        "title": "🎮 별자리 자모 이어 별빛 낱말 완성",
+        "path": "jangyoon-hangul-constellation-star/index.html"
+      },
+      {
+        "id": "jangyoon-clock-hour-half-bakery",
+        "title": "🎮 빵집 시계 정각·30분 주문 맞추기",
+        "path": "jangyoon-clock-hour-half-bakery/index.html"
+      },
+      {
         "id": "jangyoon-hangeul-train-coupler",
         "title": "🎮 장윤이 한글 기차 칙칙폭폭 연결소",
         "path": "jangyoon-hangeul-train-coupler/index.html"

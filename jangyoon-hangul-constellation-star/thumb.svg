@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e295d"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg1)"/>
+  <line x1="70" y1="95" x2="160" y2="65" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5,5"/>
+  <line x1="160" y1="65" x2="250" y2="100" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5,5"/>
+  <circle cx="70" cy="95" r="26" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+  <circle cx="160" cy="65" r="26" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+  <circle cx="250" cy="100" r="26" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+  <text x="70" y="103" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#0f172a">은</text>
+  <text x="160" y="73" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#0f172a">하</text>
+  <text x="250" y="108" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#0f172a">수</text>
+  <rect x="30" y="138" width="260" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="160" y="157" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#fef08a">별자리 자모 이어 낱말 완성</text>
+</svg>
