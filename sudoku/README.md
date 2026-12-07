@@ -37,7 +37,7 @@
 ### 1. 간단한 HTTP 서버로 실행
 ```bash
 # Python 3
-cd /Users/jaehyunshin/Desktop/macbookDev/sudoku
+cd sudoku
 python3 -m http.server 8001
 ```
 브라우저에서 `http://localhost:8001/` 접속
