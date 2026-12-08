@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="18" fill="#FFF7E0"/>
+  <rect x="16" y="16" width="288" height="148" rx="14" fill="#FFFFFF" stroke="#FDBA74" stroke-width="4"/>
+  <circle cx="88" cy="94" r="36" fill="#F59E0B" stroke="#FDE68A" stroke-width="5"/>
+  <text x="88" y="102" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">500</text>
+  <circle cx="152" cy="108" r="26" fill="#64748B" stroke="#E2E8F0" stroke-width="4"/>
+  <text x="152" y="115" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">100</text>
+  <text x="235" y="78" text-anchor="middle" font-size="22" font-weight="900" fill="#EA580C">1,000원</text>
+  <text x="235" y="110" text-anchor="middle" font-size="19" font-weight="800" fill="#2B2118">동전 장보기</text>
+</svg>

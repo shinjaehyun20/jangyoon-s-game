@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-money-market-1000",
+        "title": "🎮 동전 뚝딱! 1,000원 장보기",
+        "path": "jangyoon-money-market-1000/index.html"
+      },
+      {
+        "id": "jangyoon-hangul-word-puzzle",
+        "title": "🎮 낱말 쏙쏙! 받침 꼬마 기차",
+        "path": "jangyoon-hangul-word-puzzle/index.html"
+      },
+      {
         "id": "jangyoon-hangul-constellation-star",
         "title": "🎮 별자리 자모 이어 별빛 낱말 완성",
         "path": "jangyoon-hangul-constellation-star/index.html"

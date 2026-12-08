@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>동전 뚝딱! 1,000원 장보기</title>
+<style>
+  :root {
+    --bg: #FFF9EC;
+    --card: #FFFFFF;
+    --ink: #2B2118;
+    --sub: #6D5D4E;
+    --accent: #FF7A00;
+    --good: #16A34A;
+    --bad: #DC2626;
+    --gold: #F59E0B;
+    --silver: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .app { display: flex; flex-direction: column; height: 100dvh; max-width: 520px; margin: 0 auto; padding: 10px 14px 14px; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+  .home-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 14px; background: #FFE8CC; color: #9A3412; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid #FDBA74; }
+  .hud { display: flex; gap: 8px; }
+  .pill { background: var(--card); border: 2px solid #F3E5D0; border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+  .stage { flex: 1; min-height: 0; background: var(--card); border-radius: 24px; border: 3px solid #FDE68A; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 20px rgba(180, 120, 40, 0.08); }
+  .item-box { display: flex; align-items: center; justify-content: center; gap: 16px; background: #FFFBEB; border-radius: 18px; padding: 14px; border: 2px dashed #FCD34D; }
+  .item-emoji { font-size: 58px; line-height: 1; }
+  .item-info { text-align: left; }
+  .item-name { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+  .item-price { font-size: 30px; font-weight: 900; color: var(--accent); }
+  .tray-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .tray-head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 800; color: var(--sub); }
+  .sum-badge { font-size: 22px; font-weight: 900; color: var(--ink); }
+  .sum-badge.over { color: var(--bad); }
+  .sum-badge.exact { color: var(--good); }
+  .tray { min-height: 76px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow: hidden; }
+  .tray-empty { color: #94A3B8; font-size: 14px; font-weight: 700; width: 100%; text-align: center; }
+  .mini-coin { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.16); cursor: pointer; }
+  .c500 { background: linear-gradient(135deg, #F59E0B, #D97706); border: 2px solid #FDE68A; }
+  .c100 { background: linear-gradient(135deg, #94A3B8, #64748B); border: 2px solid #E2E8F0; }
+  .c50 { background: linear-gradient(135deg, #FB923C, #EA580C); border: 2px solid #FED7AA; }
+  .msg { text-align: center; font-size: 17px; font-weight: 800; min-height: 26px; color: var(--sub); }
+  .msg.ok { color: var(--good); }
+  .msg.no { color: var(--bad); }
+  .controls { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+  .coin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .coin-btn { min-height: 68px; border: none; border-radius: 18px; font-size: 18px; font-weight: 900; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 0 rgba(0,0,0,0.18); transition: transform 0.08s; }
+  .coin-btn:active { transform: translateY(3px); }
+  .coin-btn small { font-size: 12px; opacity: 0.92; font-weight: 700; }
+  .btn-500 { background: linear-gradient(180deg, #F59E0B, #D97706); }
+  .btn-100 { background: linear-gradient(180deg, #64748B, #475569); }
+  .btn-50 { background: linear-gradient(180deg, #FB923C, #EA580C); }
+  .act-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+  .act-btn { min-height: 54px; border: none; border-radius: 16px; font-size: 18px; font-weight: 900; cursor: pointer; }
+  .btn-reset { background: #E2E8F0; color: #334155; }
+  .btn-pay { background: #16A34A; color: #fff; box-shadow: 0 4px 0 #15803D; }
+  .btn-pay:active { transform: translateY(2px); }
+  .overlay { position: fixed; inset: 0; background: rgba(20, 14, 8, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { background: #fff; border-radius: 26px; padding: 24px 20px; width: 100%; max-width: 360px; text-align: center; border: 4px solid #FDBA74; }
+  .modal h2 { font-size: 26px; margin-bottom: 8px; }
+  .modal p { font-size: 16px; color: var(--sub); margin-bottom: 18px; line-height: 1.5; }
+  .modal button { width: 100%; min-height: 54px; border: none; border-radius: 16px; background: var(--accent); color: #fff; font-size: 19px; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="hud">
+      <div class="pill">문제 <span id="roundEl">1</span>/8</div>
+      <div class="pill">점수 <span id="scoreEl">0</span></div>
+      <div class="pill">최고 <span id="bestEl">0</span></div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="item-box">
+      <div class="item-emoji" id="emojiEl">🍓</div>
+      <div class="item-info">
+        <div class="item-name" id="nameEl">달콤 딸기 우유</div>
+        <div class="item-price" id="priceEl">600원</div>
+      </div>
+    </div>
+
+    <div class="tray-wrap">
+      <div class="tray-head">
+        <span>내가 낸 동전 (누르면 빼기)</span>
+        <span class="sum-badge" id="sumEl">0원</span>
+      </div>
+      <div class="tray" id="trayEl">
+        <span class="tray-empty">아래 동전을 눌러 가격에 맞게 내보세요!</span>
+      </div>
+    </div>
+
+    <div class="msg" id="msgEl">가격과 똑같이 동전을 모아 계산해 주세요.</div>
+  </main>
+
+  <section class="controls">
+    <div class="coin-pad">
+      <button type="button" class="coin-btn btn-500" data-val="500">500원<small>큰 동전</small></button>
+      <button type="button" class="coin-btn btn-100" data-val="100">100원<small>은색 동전</small></button>
+      <button type="button" class="coin-btn btn-50" data-val="50">50원<small>작은 동전</small></button>
+    </div>
+    <div class="act-row">
+      <button type="button" class="act-btn btn-reset" id="resetBtn">다시 담기</button>
+      <button type="button" class="act-btn btn-pay" id="payBtn">계산할게요!</button>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="endModal">
+  <div class="modal">
+    <h2>장보기 성공! 🎉</h2>
+    <p id="endText">8개 간식을 모두 정확하게 계산했어요!</p>
+    <button type="button" id="restartBtn">한 번 더 장보기</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const BEST_KEY = "jangyoon-money-market-1000_best";
+  const ITEMS = [
+    { emoji: "🍓", name: "딸기 우유", price: 600 },
+    { emoji: "🍩", name: "초코 도넛", price: 750 },
+    { emoji: "🍎", name: "아삭 사과", price: 550 },
+    { emoji: "🍦", name: "바닐라 아이스크림", price: 800 },
+    { emoji: "🍪", name: "버터 쿠키", price: 350 },
+    { emoji: "🍌", name: "노란 바나나", price: 450 },
+    { emoji: "🧁", name: "생크림 컵케이크", price: 900 },
+    { emoji: "🧃", name: "오렌지 주스", price: 650 },
+    { emoji: "🍞", name: "따끈 식빵", price: 850 },
+    { emoji: "🍇", name: "달콤 포도", price: 950 }
+  ];
+
+  let deck = [];
+  let round = 0;
+  let score = 0;
+  let coins = [];
+  let best = Number(localStorage.getItem(BEST_KEY) || 0);
+  let locked = false;
+
+  const roundEl = document.getElementById("roundEl");
+  const scoreEl = document.getElementById("scoreEl");
+  const bestEl = document.getElementById("bestEl");
+  const emojiEl = document.getElementById("emojiEl");
+  const nameEl = document.getElementById("nameEl");
+  const priceEl = document.getElementById("priceEl");
+  const sumEl = document.getElementById("sumEl");
+  const trayEl = document.getElementById("trayEl");
+  const msgEl = document.getElementById("msgEl");
+  const endModal = document.getElementById("endModal");
+  const endText = document.getElementById("endText");
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderTray() {
+    const target = deck[round].price;
+    const total = coins.reduce((a, b) => a + b, 0);
+    sumEl.textContent = total + "원";
+    sumEl.className = "sum-badge" + (total > target ? " over" : total === target ? " exact" : "");
+    trayEl.innerHTML = "";
+    if (coins.length === 0) {
+      trayEl.innerHTML = '<span class="tray-empty">아래 동전을 눌러 가격에 맞게 내보세요!</span>';
+      return;
+    }
+    coins.forEach((v, idx) => {
+      const btn = document.createElement("div");
+      btn.className = "mini-coin c" + v;
+      btn.textContent = v;
+      btn.addEventListener("pointerdown", () => {
+        if (locked) return;
+        coins.splice(idx, 1);
+        renderTray();
+      });
+      trayEl.appendChild(btn);
+    });
+  }
+
+  function loadRound() {
+    locked = false;
+    coins = [];
+    const cur = deck[round];
+    roundEl.textContent = round + 1;
+    scoreEl.textContent = score;
+    bestEl.textContent = best;
+    emojiEl.textContent = cur.emoji;
+    nameEl.textContent = cur.name;
+    priceEl.textContent = cur.price + "원";
+    msgEl.className = "msg";
+    msgEl.textContent = "가격과 똑같이 동전을 모아 계산해 주세요.";
+    renderTray();
+  }
+
+  function startGame() {
+    deck = shuffle(ITEMS).slice(0, 8);
+    round = 0;
+    score = 0;
+    endModal.classList.remove("show");
+    loadRound();
+  }
+
+  document.querySelectorAll(".coin-btn").forEach((b) => {
+    b.addEventListener("pointerdown", () => {
+      if (locked) return;
+      if (coins.length >= 12) {
+        msgEl.className = "msg no";
+        msgEl.textContent = "동전이 너무 많아요! 큰 동전을 써 볼까요?";
+        return;
+      }
+      coins.push(Number(b.dataset.val));
+      msgEl.className = "msg";
+      msgEl.textContent = "좋아요! 다 모았으면 계산할게요를 눌러요.";
+      renderTray();
+    });
+  });
+
+  document.getElementById("resetBtn").addEventListener("pointerdown", () => {
+    if (locked) return;
+    coins = [];
+    msgEl.className = "msg";
+    msgEl.textContent = "동전을 비웠어요. 다시 골라 볼까요?";
+    renderTray();
+  });
+
+  document.getElementById("payBtn").addEventListener("pointerdown", () => {
+    if (locked) return;
+    const target = deck[round].price;
+    const total = coins.reduce((a, b) => a + b, 0);
+    if (total === target) {
+      locked = true;
+      score += 10;
+      if (score > best) {
+        best = score;
+        localStorage.setItem(BEST_KEY, String(best));
+      }
+      scoreEl.textContent = score;
+      bestEl.textContent = best;
+      msgEl.className = "msg ok";
+      msgEl.textContent = "딩동댕! 딱 맞게 계산했어요! ✨";
+      setTimeout(() => {
+        round += 1;
+        if (round >= deck.length) {
+          endText.textContent = "총 " + score + "점을 받았어요! 최고 기록: " + best + "점";
+          endModal.classList.add("show");
+        } else {
+          loadRound();
+        }
+      }, 850);
+    } else if (total < target) {
+      msgEl.className = "msg no";
+      msgEl.textContent = (target - total) + "원이 더 필요해요! 조금 더 내 볼까요?";
+    } else {
+      msgEl.className = "msg no";
+      msgEl.textContent = (total - target) + "원이 넘쳤어요! 동전을 눌러 빼 보세요.";
+    }
+  });
+
+  document.getElementById("restartBtn").addEventListener("pointerdown", startGame);
+  startGame();
+})();
+</script>
+</body>
+</html>

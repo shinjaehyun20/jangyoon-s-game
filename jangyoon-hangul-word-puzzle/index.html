@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>낱말 쏙쏙! 받침 꼬마 기차</title>
+<style>
+  :root {
+    --bg: #EEF8FF;
+    --card: #FFFFFF;
+    --ink: #1E293B;
+    --sub: #475569;
+    --blue: #2563EB;
+    --good: #16A34A;
+    --bad: #DC2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  .app { display: flex; flex-direction: column; height: 100dvh; max-width: 520px; margin: 0 auto; padding: 10px 14px 14px; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+  .home-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 14px; background: #DBEAFE; color: #1D4ED8; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid #93C5FD; }
+  .hud { display: flex; gap: 8px; }
+  .pill { background: var(--card); border: 2px solid #BFDBFE; border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
+  .stage { flex: 1; min-height: 0; background: var(--card); border-radius: 24px; border: 3px solid #93C5FD; padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+  .hint-card { width: 100%; background: #F0F9FF; border-radius: 18px; padding: 14px; text-align: center; border: 2px dashed #7DD3FC; }
+  .hint-emoji { font-size: 62px; line-height: 1.05; margin-bottom: 6px; }
+  .hint-clue { font-size: 17px; font-weight: 800; color: var(--sub); }
+  .word-train { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .car { min-width: 82px; height: 92px; border-radius: 18px; background: #EFF6FF; border: 3px solid #60A5FA; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 42px; font-weight: 900; position: relative; }
+  .car.target { background: #FEF9C3; border-color: #F59E0B; }
+  .car.solved { background: #DCFCE7; border-color: #16A34A; color: #15803D; }
+  .slot-q { font-size: 18px; font-weight: 900; color: #D97706; background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 8px; padding: 1px 10px; margin-top: 2px; }
+  .msg { font-size: 17px; font-weight: 800; color: var(--sub); text-align: center; min-height: 26px; }
+  .msg.ok { color: var(--good); }
+  .msg.no { color: var(--bad); }
+  .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0; }
+  .jamo-btn { min-height: 64px; border: none; border-radius: 18px; background: #2563EB; color: #fff; font-size: 28px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #1E40AF; transition: transform 0.08s; }
+  .jamo-btn:active { transform: translateY(3px); }
+  .jamo-btn.wide { grid-column: span 2; background: #0EA5E9; box-shadow: 0 4px 0 #0369A1; font-size: 20px; }
+  .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { background: #fff; border-radius: 26px; padding: 24px 20px; width: 100%; max-width: 360px; text-align: center; border: 4px solid #60A5FA; }
+  .modal h2 { font-size: 26px; margin-bottom: 8px; }
+  .modal p { font-size: 16px; color: var(--sub); margin-bottom: 18px; line-height: 1.5; }
+  .modal button { width: 100%; min-height: 54px; border: none; border-radius: 16px; background: var(--blue); color: #fff; font-size: 19px; font-weight: 900; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="hud">
+      <div class="pill">문제 <span id="roundEl">1</span>/8</div>
+      <div class="pill">점수 <span id="scoreEl">0</span></div>
+      <div class="pill">최고 <span id="bestEl">0</span></div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="hint-card">
+      <div class="hint-emoji" id="emojiEl">🍉</div>
+      <div class="hint-clue" id="clueEl">여름에 먹는 빨갛고 시원한 과일</div>
+    </div>
+
+    <div class="word-train" id="trainEl"></div>
+
+    <div class="msg" id="msgEl">빈칸에 알맞은 받침을 눌러 기차를 출발시켜요!</div>
+  </main>
+
+  <section class="pad" id="padEl">
+    <button type="button" class="jamo-btn" data-jamo="ㄱ">ㄱ</button>
+    <button type="button" class="jamo-btn" data-jamo="ㄴ">ㄴ</button>
+    <button type="button" class="jamo-btn" data-jamo="ㄹ">ㄹ</button>
+    <button type="button" class="jamo-btn" data-jamo="ㅁ">ㅁ</button>
+    <button type="button" class="jamo-btn" data-jamo="ㅂ">ㅂ</button>
+    <button type="button" class="jamo-btn" data-jamo="ㅅ">ㅅ</button>
+    <button type="button" class="jamo-btn" data-jamo="ㅇ">ㅇ</button>
+    <button type="button" class="jamo-btn" id="hintBtn" style="background:#F59E0B;box-shadow:0 4px 0 #B45309;font-size:18px;">힌트</button>
+  </section>
+</div>
+
+<div class="overlay" id="endModal">
+  <div class="modal">
+    <h2>받침 기차 도착! 🚂</h2>
+    <p id="endText">8개 낱말을 모두 멋지게 완성했어요!</p>
+    <button type="button" id="restartBtn">새 낱말 기차 타기</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const BEST_KEY = "jangyoon-hangul-word-puzzle_best";
+  const WORDS = [
+    { emoji: "🍉", clue: "여름에 먹는 빨갛고 시원한 과일", pre: "수", base: "바", ans: "ㄱ", full: "수박" },
+    { emoji: "🐻", clue: "꿀을 좋아하고 덩치가 큰 동물", pre: "", base: "고", ans: "ㅁ", full: "곰" },
+    { emoji: "⭐", clue: "밤하늘에서 반짝반짝 빛나요", pre: "", base: "벼", ans: "ㄹ", full: "별" },
+    { emoji: "🍚", clue: "매일 식사 때 먹는 하얀 음식", pre: "", base: "바", ans: "ㅂ", full: "밥" },
+    { emoji: "👕", clue: "우리가 몸에 입는 예쁜 것", pre: "", base: "오", ans: "ㅅ", full: "옷" },
+    { emoji: "⚽", clue: "발로 차고 굴리며 노는 장난감", pre: "", base: "고", ans: "ㅇ", full: "공" },
+    { emoji: "✏️", clue: "글씨를 쓰고 그림을 그리는 학용품", pre: "여", base: "피", ans: "ㄹ", full: "연필", preFixed: "연" },
+    { emoji: "☁️", clue: "하늘에 둥실둥실 떠다니는 솜사탕", pre: "구", base: "르", ans: "ㅁ", full: "구름" },
+    { emoji: "👀", clue: "세상을 보는 얼굴의 두 개", pre: "", base: "누", ans: "ㄴ", full: "눈" },
+    { emoji: "🦁", clue: "초원의 임금님, 갈기가 멋져요", pre: "사", base: "자", ans: "", full: "사자" }
+  ].filter(w => w.ans);
+
+  let deck = [];
+  let round = 0;
+  let score = 0;
+  let best = Number(localStorage.getItem(BEST_KEY) || 0);
+  let locked = false;
+
+  const roundEl = document.getElementById("roundEl");
+  const scoreEl = document.getElementById("scoreEl");
+  const bestEl = document.getElementById("bestEl");
+  const emojiEl = document.getElementById("emojiEl");
+  const clueEl = document.getElementById("clueEl");
+  const trainEl = document.getElementById("trainEl");
+  const msgEl = document.getElementById("msgEl");
+  const endModal = document.getElementById("endModal");
+  const endText = document.getElementById("endText");
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderTrain(solved) {
+    const cur = deck[round];
+    trainEl.innerHTML = "";
+    const preTxt = cur.preFixed || cur.pre;
+    if (preTxt) {
+      const c1 = document.createElement("div");
+      c1.className = "car" + (solved ? " solved" : "");
+      c1.textContent = preTxt;
+      trainEl.appendChild(c1);
+    }
+    const c2 = document.createElement("div");
+    c2.className = "car " + (solved ? "solved" : "target");
+    if (solved) {
+      c2.textContent = cur.full.slice(-1);
+    } else {
+      c2.innerHTML = '<div>' + cur.base + '</div><div class="slot-q">?</div>';
+    }
+    trainEl.appendChild(c2);
+  }
+
+  function loadRound() {
+    locked = false;
+    const cur = deck[round];
+    roundEl.textContent = round + 1;
+    scoreEl.textContent = score;
+    bestEl.textContent = best;
+    emojiEl.textContent = cur.emoji;
+    clueEl.textContent = cur.clue;
+    msgEl.className = "msg";
+    msgEl.textContent = "빈칸(?)에 들어갈 알맞은 받침을 골라 보세요!";
+    renderTrain(false);
+  }
+
+  function startGame() {
+    deck = shuffle(WORDS).slice(0, 8);
+    round = 0;
+    score = 0;
+    endModal.classList.remove("show");
+    loadRound();
+  }
+
+  document.querySelectorAll(".jamo-btn[data-jamo]").forEach((btn) => {
+    btn.addEventListener("pointerdown", () => {
+      if (locked) return;
+      const pick = btn.dataset.jamo;
+      const cur = deck[round];
+      if (pick === cur.ans) {
+        locked = true;
+        score += 10;
+        if (score > best) {
+          best = score;
+          localStorage.setItem(BEST_KEY, String(best));
+        }
+        scoreEl.textContent = score;
+        bestEl.textContent = best;
+        renderTrain(true);
+        msgEl.className = "msg ok";
+        msgEl.textContent = "정답! '" + cur.full + "' 완성! 칙칙폭폭! 🚂";
+        setTimeout(() => {
+          round += 1;
+          if (round >= deck.length) {
+            endText.textContent = "총 " + score + "점을 모았어요! 최고 기록: " + best + "점";
+            endModal.classList.add("show");
+          } else {
+            loadRound();
+          }
+        }, 900);
+      } else {
+        msgEl.className = "msg no";
+        msgEl.textContent = "'" + pick + "' 받침은 아니에요. 소리 내어 읽어 볼까요?";
+      }
+    });
+  });
+
+  document.getElementById("hintBtn").addEventListener("pointerdown", () => {
+    if (locked) return;
+    const cur = deck[round];
+    msgEl.className = "msg";
+    msgEl.textContent = "힌트: '" + cur.full + "'을 천천히 발음해 보세요!";
+  });
+
+  document.getElementById("restartBtn").addEventListener("pointerdown", startGame);
+  startGame();
+})();
+</script>
+</body>
+</html>
