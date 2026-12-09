@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>글자 수 톡톡! 꼬마 북치기</title>
+<style>
+  :root {
+    --bg: #fefce8;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --accent: #ea580c;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --line: #fed7aa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #fff7ed 0%, #fefce8 100%);
+    color: var(--ink);
+    display: flex; flex-direction: column;
+    word-break: keep-all;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92); border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .home-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 12px;
+    background: #fff7ed; color: #9a3412; text-decoration: none;
+    font-size: 15px; font-weight: 700; border: 1px solid #fdba74;
+  }
+  header h1 { font-size: 18px; font-weight: 800; color: #c2410c; }
+  .stats { display: flex; gap: 8px; font-size: 14px; font-weight: 700; }
+  .pill { background: #ffedd5; color: #9a3412; padding: 6px 10px; border-radius: 999px; }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px; max-width: 600px; width: 100%; margin: 0 auto; gap: 10px;
+  }
+  .word-card {
+    background: var(--card); border-radius: 24px; padding: 18px 16px;
+    border: 2px solid var(--line); text-align: center;
+    box-shadow: 0 8px 20px rgba(234,88,12,0.08);
+  }
+  .round-lbl { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .emoji { font-size: 58px; line-height: 1.2; margin: 6px 0; }
+  .word-txt { font-size: 36px; font-weight: 900; letter-spacing: 0.14em; color: var(--ink); }
+  .sub-txt { font-size: 16px; color: var(--muted); margin-top: 6px; font-weight: 700; }
+  .beats {
+    display: flex; justify-content: center; gap: 10px; min-height: 36px; align-items: center;
+  }
+  .dot {
+    width: 28px; height: 28px; border-radius: 50%; background: #fde68a; border: 2px solid #f59e0b;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #92400e;
+  }
+  .feedback {
+    min-height: 34px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; text-align: center;
+  }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+  .btn-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-bottom: 6px;
+  }
+  .num-btn {
+    min-height: 76px; border-radius: 18px; border: 3px solid #fdba74;
+    background: #ffffff; color: #9a3412; font-size: 24px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 5px 0 #fdba74; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px;
+  }
+  .num-btn span { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .num-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #fdba74; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 24px; padding: 24px; text-align: center;
+    max-width: 360px; width: 100%;
+  }
+  .modal h2 { font-size: 24px; color: #c2410c; margin-bottom: 10px; }
+  .modal p { font-size: 17px; margin-bottom: 18px; line-height: 1.5; }
+  .restart-btn {
+    min-height: 52px; width: 100%; border-radius: 14px; border: none;
+    background: #ea580c; color: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">← 홈으로</a>
+  <h1>꼬마 북치기</h1>
+  <div class="stats">
+    <span class="pill" id="scorePill">점수 0</span>
+    <span class="pill" id="bestPill">최고 0</span>
+  </div>
+</header>
+<main>
+  <div class="word-card">
+    <div class="round-lbl" id="roundLbl">1 / 10 문제</div>
+    <div class="emoji" id="emojiBox">🍎</div>
+    <div class="word-txt" id="wordTxt">사과</div>
+    <div class="sub-txt">이 낱말은 모두 몇 글자일까요?</div>
+  </div>
+  <div class="beats" id="beats"></div>
+  <div class="feedback" id="feedback">손뼉을 치며 글자 수를 세어 보세요!</div>
+  <div class="btn-grid" id="btnGrid"></div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🥁 북치기 대장!</h2>
+    <p id="finalMsg">10문제를 모두 맞혔어요!</p>
+    <button class="restart-btn" id="restartBtn" type="button">다시 놀이하기</button>
+  </div>
+</div>
+<script>
+(() => {
+  const BEST_KEY = "jangyoon-syllable-count-drum_best";
+  const WORDS = [
+    { emoji: "🍎", word: "사과", len: 2 },
+    { emoji: "🍌", word: "바나나", len: 3 },
+    { emoji: "🍓", word: "딸기", len: 2 },
+    { emoji: "🍉", word: "수박", len: 2 },
+    { emoji: "🐘", word: "코끼리", len: 3 },
+    { emoji: "🦋", word: "호랑나비", len: 4 },
+    { emoji: "🚒", word: "소방차", len: 3 },
+    { emoji: "🌈", word: "무지개", len: 3 },
+    { emoji: "🍦", word: "아이스크림", len: 5 },
+    { emoji: "🌻", word: "해바라기", len: 4 }
+  ];
+
+  let idx = 0, score = 0, locked = false;
+  let best = Number(localStorage.getItem(BEST_KEY) || "0");
+  const scorePill = document.getElementById("scorePill");
+  const bestPill = document.getElementById("bestPill");
+  const roundLbl = document.getElementById("roundLbl");
+  const emojiBox = document.getElementById("emojiBox");
+  const wordTxt = document.getElementById("wordTxt");
+  const beats = document.getElementById("beats");
+  const feedback = document.getElementById("feedback");
+  const btnGrid = document.getElementById("btnGrid");
+  const overlay = document.getElementById("overlay");
+  const finalMsg = document.getElementById("finalMsg");
+  const restartBtn = document.getElementById("restartBtn");
+
+  function render() {
+    locked = false;
+    scorePill.textContent = "점수 " + score;
+    bestPill.textContent = "최고 " + best;
+    const w = WORDS[idx];
+    roundLbl.textContent = (idx + 1) + " / " + WORDS.length + " 문제";
+    emojiBox.textContent = w.emoji;
+    wordTxt.textContent = w.word;
+    beats.innerHTML = "";
+    feedback.textContent = "알맞은 글자 수 북을 톡 눌러 보세요!";
+    feedback.className = "feedback";
+
+    btnGrid.innerHTML = "";
+    [2, 3, 4, 5].forEach(n => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "num-btn";
+      b.innerHTML = `${n}<span>${n}글자</span>`;
+      b.addEventListener("pointerdown", (e) => { e.preventDefault(); answer(n); });
+      btnGrid.appendChild(b);
+    });
+  }
+
+  function answer(n) {
+    if (locked) return;
+    const w = WORDS[idx];
+    if (n === w.len) {
+      locked = true;
+      score += 10;
+      if (score > best) { best = score; localStorage.setItem(BEST_KEY, String(best)); }
+      beats.innerHTML = "";
+      [...w.word].forEach(ch => {
+        const d = document.createElement("span");
+        d.className = "dot";
+        d.textContent = ch;
+        beats.appendChild(d);
+      });
+      feedback.textContent = `딩동댕! '${w.word}'는 ${w.len}글자예요 🥁`;
+      feedback.className = "feedback ok";
+      scorePill.textContent = "점수 " + score;
+      bestPill.textContent = "최고 " + best;
+      setTimeout(() => {
+        idx++;
+        if (idx >= WORDS.length) {
+          finalMsg.textContent = `10개의 낱말 글자 수를 모두 맞혔어요! 점수 ${score}점!`;
+          overlay.classList.add("show");
+        } else {
+          render();
+        }
+      }, 850);
+    } else {
+      feedback.textContent = "한 글자씩 손가락으로 짚으며 다시 세어 볼까요?";
+      feedback.className = "feedback bad";
+    }
+  }
+
+  restartBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    idx = 0; score = 0;
+    overlay.classList.remove("show");
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

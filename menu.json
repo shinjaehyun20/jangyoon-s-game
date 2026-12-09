@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-pattern-block-castle",
+        "title": "🎮 규칙 쏙쏙! 무지개 블록 성",
+        "path": "jangyoon-pattern-block-castle/index.html"
+      },
+      {
+        "id": "jangyoon-syllable-count-drum",
+        "title": "🎮 글자 수 톡톡! 꼬마 북치기",
+        "path": "jangyoon-syllable-count-drum/index.html"
+      },
+      {
         "id": "jangyoon-money-market-1000",
         "title": "🎮 동전 뚝딱! 1,000원 장보기",
         "path": "jangyoon-money-market-1000/index.html"

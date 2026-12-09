@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>규칙 쏙쏙! 무지개 블록 성</title>
+<style>
+  :root {
+    --bg: #fff9f0;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #eff6ff 0%, #fff9f0 100%);
+    color: var(--ink);
+    display: flex; flex-direction: column;
+    word-break: keep-all;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92); border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .home-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px; border-radius: 12px;
+    background: #f1f5f9; color: var(--ink); text-decoration: none;
+    font-size: 15px; font-weight: 700; border: 1px solid #cbd5e1;
+  }
+  .title-wrap { text-align: center; }
+  .title-wrap h1 { font-size: 18px; font-weight: 800; color: #1d4ed8; }
+  .stats { display: flex; gap: 8px; font-size: 14px; font-weight: 700; }
+  .pill { background: #eff6ff; color: #1e40af; padding: 6px 10px; border-radius: 999px; }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px; max-width: 640px; width: 100%; margin: 0 auto; gap: 10px;
+  }
+  .prompt-box {
+    background: var(--card); border-radius: 20px; padding: 14px 16px;
+    box-shadow: 0 6px 18px rgba(30,41,59,0.06); text-align: center;
+    border: 2px solid #dbeafe;
+  }
+  .round-lbl { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .guide-txt { font-size: 20px; font-weight: 800; color: var(--ink); }
+  .castle-row {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--card); border-radius: 22px; padding: 18px 10px;
+    box-shadow: 0 6px 18px rgba(30,41,59,0.06); border: 2px solid #e2e8f0;
+    flex-wrap: nowrap;
+  }
+  .block {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800; color: #ffffff;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.16);
+    flex-shrink: 0;
+  }
+  .block.mystery {
+    background: #f8fafc; color: #2563eb; border: 3px dashed #3b82f6;
+    box-shadow: none; font-size: 28px;
+  }
+  .feedback {
+    min-height: 36px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; text-align: center;
+  }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+  .choices {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    padding-bottom: 6px;
+  }
+  .choice-btn {
+    min-height: 82px; border-radius: 18px; border: 3px solid #cbd5e1;
+    background: var(--card); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    box-shadow: 0 5px 0 #cbd5e1; transition: transform 0.08s ease;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #cbd5e1; }
+  .choice-icon {
+    width: 44px; height: 44px; border-radius: 12px; display: flex;
+    align-items: center; justify-content: center; font-size: 24px; color: #fff;
+  }
+  .choice-name { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 24px; padding: 24px; text-align: center;
+    max-width: 360px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal h2 { font-size: 24px; color: #1d4ed8; margin-bottom: 10px; }
+  .modal p { font-size: 17px; margin-bottom: 18px; line-height: 1.5; }
+  .restart-btn {
+    min-height: 52px; width: 100%; border-radius: 14px; border: none;
+    background: #2563eb; color: #fff; font-size: 18px; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">← 홈으로</a>
+  <div class="title-wrap"><h1>무지개 블록 성</h1></div>
+  <div class="stats">
+    <span class="pill" id="scorePill">점수 0</span>
+    <span class="pill" id="bestPill">최고 0</span>
+  </div>
+</header>
+<main>
+  <div class="prompt-box">
+    <div class="round-lbl" id="roundLbl">1 / 10 문제</div>
+    <div class="guide-txt" id="guideTxt">규칙을 보고 빈칸에 올 블록을 골라요!</div>
+  </div>
+  <div class="castle-row" id="castleRow"></div>
+  <div class="feedback" id="feedback">어떤 모양이 차례일까요?</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🏰 멋진 성 완성!</h2>
+    <p id="finalMsg">10문제를 모두 풀었어요!</p>
+    <button class="restart-btn" id="restartBtn" type="button">다시 놀이하기</button>
+  </div>
+</div>
+<script>
+(() => {
+  const BEST_KEY = "jangyoon-pattern-block-castle_best";
+  const TOKENS = {
+    red:    { bg: "#ef4444", sym: "★", name: "빨강 별" },
+    blue:   { bg: "#3b82f6", sym: "●", name: "파랑 동글" },
+    yellow: { bg: "#eab308", sym: "▲", name: "노랑 세모" },
+    green:  { bg: "#22c55e", sym: "■", name: "초록 네모" },
+    purple: { bg: "#a855f7", sym: "♥", name: "보라 하트" }
+  };
+  const ROUNDS = [
+    { seq: ["red","blue","red","blue","red"], ans: "blue", opts: ["blue","red","yellow"], hint: "빨강 별, 파랑 동글이 번갈아 나와요!" },
+    { seq: ["yellow","green","yellow","green","yellow"], ans: "green", opts: ["yellow","green","purple"], hint: "노랑 세모와 초록 네모 규칙이에요!" },
+    { seq: ["red","red","blue","red","red"], ans: "blue", opts: ["red","blue","green"], hint: "별 둘, 동글 하나씩 반복돼요!" },
+    { seq: ["purple","yellow","blue","purple","yellow"], ans: "blue", opts: ["purple","yellow","blue"], hint: "하트, 세모, 동글 세 가지 순서예요!" },
+    { seq: ["green","green","yellow","green","green"], ans: "yellow", opts: ["green","yellow","red"], hint: "네모 두 번, 세모 한 번 규칙이에요!" },
+    { seq: ["blue","purple","blue","purple","blue"], ans: "purple", opts: ["blue","purple","red"], hint: "파랑과 보라가 사이좋게 번갈아 와요!" },
+    { seq: ["red","yellow","green","red","yellow"], ans: "green", opts: ["red","yellow","green"], hint: "신호등처럼 빨강, 노랑, 초록 순서예요!" },
+    { seq: ["purple","purple","red","purple","purple"], ans: "red", opts: ["purple","red","blue"], hint: "보라 하트 둘, 빨강 별 하나예요!" },
+    { seq: ["yellow","blue","green","yellow","blue"], ans: "green", opts: ["yellow","blue","green"], hint: "세모, 동글, 네모가 반복돼요!" },
+    { seq: ["blue","red","purple","blue","red"], ans: "purple", opts: ["blue","red","purple"], hint: "마지막 성 꼭대기! 동글, 별 다음은?" }
+  ];
+
+  let idx = 0, score = 0, locked = false;
+  let best = Number(localStorage.getItem(BEST_KEY) || "0");
+  const scorePill = document.getElementById("scorePill");
+  const bestPill = document.getElementById("bestPill");
+  const roundLbl = document.getElementById("roundLbl");
+  const guideTxt = document.getElementById("guideTxt");
+  const castleRow = document.getElementById("castleRow");
+  const feedback = document.getElementById("feedback");
+  const choices = document.getElementById("choices");
+  const overlay = document.getElementById("overlay");
+  const finalMsg = document.getElementById("finalMsg");
+  const restartBtn = document.getElementById("restartBtn");
+
+  function render() {
+    locked = false;
+    scorePill.textContent = "점수 " + score;
+    bestPill.textContent = "최고 " + best;
+    const r = ROUNDS[idx];
+    roundLbl.textContent = (idx + 1) + " / " + ROUNDS.length + " 문제";
+    guideTxt.textContent = r.hint;
+    feedback.textContent = "빈칸(?)에 알맞은 블록을 눌러 보세요!";
+    feedback.className = "feedback";
+
+    castleRow.innerHTML = "";
+    r.seq.forEach(k => {
+      const t = TOKENS[k];
+      const div = document.createElement("div");
+      div.className = "block";
+      div.style.background = t.bg;
+      div.textContent = t.sym;
+      castleRow.appendChild(div);
+    });
+    const mys = document.createElement("div");
+    mys.className = "block mystery";
+    mys.id = "mysteryBlock";
+    mys.textContent = "?";
+    castleRow.appendChild(mys);
+
+    choices.innerHTML = "";
+    r.opts.forEach(k => {
+      const t = TOKENS[k];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.innerHTML = `<span class="choice-icon" style="background:${t.bg}">${t.sym}</span><span class="choice-name">${t.name}</span>`;
+      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); choose(k); });
+      choices.appendChild(btn);
+    });
+  }
+
+  function choose(k) {
+    if (locked) return;
+    const r = ROUNDS[idx];
+    if (k === r.ans) {
+      locked = true;
+      score += 10;
+      if (score > best) { best = score; localStorage.setItem(BEST_KEY, String(best)); }
+      const mys = document.getElementById("mysteryBlock");
+      const t = TOKENS[k];
+      mys.className = "block";
+      mys.style.background = t.bg;
+      mys.textContent = t.sym;
+      feedback.textContent = "정답이에요! 블록이 딱 맞았어요 🎉";
+      feedback.className = "feedback ok";
+      scorePill.textContent = "점수 " + score;
+      bestPill.textContent = "최고 " + best;
+      setTimeout(() => {
+        idx++;
+        if (idx >= ROUNDS.length) {
+          finalMsg.textContent = `10문제 모두 완료! 점수는 ${score}점이에요. 정말 잘했어요!`;
+          overlay.classList.add("show");
+        } else {
+          render();
+        }
+      }, 750);
+    } else {
+      feedback.textContent = "조금 달라요! 앞의 순서를 천천히 다시 볼까요?";
+      feedback.className = "feedback bad";
+    }
+  }
+
+  restartBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    idx = 0; score = 0;
+    overlay.classList.remove("show");
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
