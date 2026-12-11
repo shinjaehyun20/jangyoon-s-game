@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg2)"/>
+  <ellipse cx="94" cy="82" rx="52" ry="44" fill="#F472B6" stroke="#BE185D" stroke-width="4"/>
+  <text x="94" y="89" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">크다</text>
+  <text x="160" y="90" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#4338CA">↔</text>
+  <ellipse cx="226" cy="82" rx="52" ry="44" fill="#38BDF8" stroke="#0369A1" stroke-width="4"/>
+  <text x="226" y="89" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">작다</text>
+  <rect x="64" y="138" width="192" height="28" rx="14" fill="#FFFFFF" stroke="#A855F7" stroke-width="2"/>
+  <text x="160" y="157" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#6B21A8">반대말 구름 풍선 팡팡!</text>
+</svg>

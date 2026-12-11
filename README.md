@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 392개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 394개.
 
-[![Games](https://img.shields.io/badge/games-392-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-394-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![392개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![394개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -25,7 +25,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 392개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 394개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -421,6 +421,8 @@
 | [🎮 낱말 쏙쏙! 받침 꼬마 기차 (jangyoon-hangul-word-puzzle)](./jangyoon-hangul-word-puzzle/index.html) | 그림과 뜻 힌트를 보고 빈칸에 알맞은 7대표 받침(ㄱ·ㄴ·ㄹ·ㅁ·ㅂ·ㅅ·ㅇ)을 눌러 낱말 기차를 출발시키는 한글 놀이입니다. | 어린이/아케이드 |
 | [🎮 규칙 쏙쏙! 무지개 블록 성 (jangyoon-pattern-block-castle)](./jangyoon-pattern-block-castle/index.html) | AB·AAB·ABB·ABC 색깔과 모양 반복 규칙을 관찰해 물음표 자리에 들어갈 알맞은 무지개 블록을 눌러 성탑을 쌓는 10라운드 규칙 찾기 놀이입니다. | 어린이/아케이드 |
 | [🎮 글자 수 톡톡! 꼬마 북치기 (jangyoon-syllable-count-drum)](./jangyoon-syllable-count-drum/index.html) | 제시된 친숙한 우리말 낱말(1~5글자)을 소리 내어 읽으며 글자 수만큼 꼬마 북을 둥둥 두드려 박자를 맞추는 10라운드 한글 음절 감각 놀이입니다. | 어린이/아케이드 |
+| [🎮 시계 뚝딱! 몇 시 몇 분 기차 (jangyoon-clock-half-hour-train)](./jangyoon-clock-half-hour-train/index.html) | 짧은바늘과 긴바늘이 가리키는 정각(12)과 30분(6) 아날로그 시계를 읽고 알맞은 시각 기차표를 눌러 무지개 기차를 출발시키는 10라운드 시계 읽기 놀이입니다. | 어린이/아케이드 |
+| [🎮 반대말 팡팡! 구름 풍선 놀이 (jangyoon-opposite-word-balloon)](./jangyoon-opposite-word-balloon/index.html) | 크다↔작다, 높다↔낮다, 밝다↔어둡다 등 제시된 우리말 낱말과 뜻이 반대인 구름 풍선을 찾아 팡팡 터뜨리는 10라운드 초등 1학년 어휘 감각 놀이입니다. | 어린이/아케이드 |
 
 </details>
 
@@ -596,6 +598,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-12)
+- 2026-12-11: [🎮 반대말 팡팡! 구름 풍선 놀이](jangyoon-opposite-word-balloon/index.html), [🎮 시계 뚝딱! 몇 시 몇 분 기차](jangyoon-clock-half-hour-train/index.html) (총 394개)
+
 - 2026-12-10: [🎮 글자 수 톡톡! 꼬마 북치기](jangyoon-syllable-count-drum/index.html), [🎮 규칙 쏙쏙! 무지개 블록 성](jangyoon-pattern-block-castle/index.html) (총 392개)
 
 - 2026-12-09: [🎮 낱말 쏙쏙! 받침 꼬마 기차](jangyoon-hangul-word-puzzle/index.html), [🎮 동전 뚝딱! 1,000원 장보기](jangyoon-money-market-1000/index.html) (총 392개)

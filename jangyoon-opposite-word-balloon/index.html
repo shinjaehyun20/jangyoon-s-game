@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>반대말 팡팡! 구름 풍선 놀이</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-scalable=none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: linear-gradient(180deg, #FDF2F8 0%, #E0E7FF 100%); color: #1E293B; }
+  .app { width: 100%; height: 100dvh; max-width: 520px; margin: 0 auto; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 14px; background: #FFFFFF; color: #0F172A; font-size: 15px; font-weight: 800; text-decoration: none; border: 2px solid #CBD5E1; box-shadow: 0 2px 0 #CBD5E1; }
+  .stats { display: flex; gap: 6px; font-size: 14px; font-weight: 800; }
+  .pill { background: #FFFFFF; border: 2px solid #F472B6; border-radius: 14px; padding: 6px 10px; color: #BE185D; }
+  .pill.best { border-color: #818CF8; color: #4338CA; }
+  .header-box { text-align: center; }
+  .header-box h1 { font-size: 21px; font-weight: 900; color: #0F172A; }
+  .header-box p { font-size: 14px; font-weight: 700; color: #475569; margin-top: 2px; }
+  .progress-track { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #EC4899, #6366F1); transition: width 0.25s; }
+  .prompt-card { flex: 0.9; min-height: 0; background: #FFFFFF; border: 3px solid #F472B6; border-radius: 24px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 18px rgba(190, 24, 93, 0.12); text-align: center; }
+  .prompt-tag { font-size: 14px; font-weight: 800; color: #9D174D; background: #FCE7F3; padding: 4px 12px; border-radius: 999px; }
+  .prompt-word { font-size: 38px; font-weight: 900; color: #1E1B4B; letter-spacing: -0.02em; }
+  .prompt-example { font-size: 15px; font-weight: 700; color: #475569; }
+  .feedback { min-height: 28px; font-size: 16px; font-weight: 900; text-align: center; color: #0F766E; }
+  .feedback.bad { color: #DC2626; }
+  .balloons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .balloon-btn { min-height: 76px; border-radius: 28px; border: 3px solid #A855F7; background: #FAF5FF; color: #581C87; font-size: 22px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #9333EA; transition: transform 0.08s; }
+  .balloon-btn:nth-child(2) { border-color: #0EA5E9; background: #F0F9FF; color: #0C4A6E; box-shadow: 0 5px 0 #0284C7; }
+  .balloon-btn:nth-child(3) { border-color: #F59E0B; background: #FFFBEB; color: #78350F; box-shadow: 0 5px 0 #D97706; }
+  .balloon-btn:nth-child(4) { border-color: #10B981; background: #ECFDF5; color: #064E3B; box-shadow: 0 5px 0 #059669; }
+  .balloon-btn:active { transform: translateY(3px); }
+  .balloon-btn.ok { background: #DCFCE7 !important; border-color: #16A34A !important; color: #14532D !important; }
+  .balloon-btn.no { background: #FEE2E2 !important; border-color: #EF4444 !important; color: #7F1D1D !important; }
+  .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { width: 100%; max-width: 380px; background: #FFFFFF; border: 4px solid #EC4899; border-radius: 26px; padding: 24px 20px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+  .modal h2 { font-size: 24px; font-weight: 900; color: #0F172A; }
+  .modal p { font-size: 16px; font-weight: 700; color: #334155; line-height: 1.5; }
+  .restart-btn { min-height: 52px; border: none; border-radius: 16px; background: #DB2777; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #9D174D; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top-bar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="stats">
+      <div class="pill" id="roundBox">1 / 10</div>
+      <div class="pill" id="scoreBox">점수 0</div>
+      <div class="pill best" id="bestBox">최고 0</div>
+    </div>
+  </div>
+  <div class="header-box">
+    <h1>반대말 팡팡! 구름 풍선 놀이</h1>
+    <p>가운데 낱말과 뜻이 반대인 풍선을 톡 터뜨려요</p>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  <div class="prompt-card">
+    <div class="prompt-tag">이 낱말의 반대말은?</div>
+    <div class="prompt-word" id="promptWord">크다</div>
+    <div class="prompt-example" id="promptEx">코끼리는 몸집이 커요.</div>
+  </div>
+  <div class="feedback" id="feedback">알맞은 반대말 풍선을 눌러 보세요!</div>
+  <div class="balloons" id="balloons"></div>
+</div>
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>반대말 박사님 완성!</h2>
+    <p id="endDesc"></p>
+    <button type="button" class="restart-btn" id="restartBtn">다시 놀이하기</button>
+  </div>
+</div>
+<script>
+(function() {
+  const BEST_KEY = "jangyoon-opposite-word-balloon_best";
+  const BANK = [
+    { w: "크다", a: "작다", ex: "코끼리는 크고, 개미는 작아요.", d: ["길다", "높다", "밝다"] },
+    { w: "높다", a: "낮다", ex: "산은 높고, 언덕은 낮아요.", d: ["넓다", "크다", "깊다"] },
+    { w: "밝다", a: "어둡다", ex: "낮에는 밝고, 밤에는 어두워요.", d: ["차갑다", "조용하다", "느리다"] },
+    { w: "빠르다", a: "느리다", ex: "치타는 빠르고, 거북이는 느려요.", d: ["짧다", "가볍다", "작다"] },
+    { w: "길다", a: "짧다", ex: "기린 목은 길고, 토끼 꼬리는 짧아요.", d: ["좁다", "낮다", "얇다"] },
+    { w: "무겁다", a: "가볍다", ex: "바위는 무겁고, 깃털은 가벼워요.", d: ["작다", "차갑다", "느리다"] },
+    { w: "뜨겁다", a: "차갑다", ex: "국은 뜨겁고, 얼음은 차가워요.", d: ["어둡다", "적다", "약하다"] },
+    { w: "넓다", a: "좁다", ex: "운동장은 넓고, 골목길은 좁아요.", d: ["짧다", "낮다", "가볍다"] },
+    { w: "많다", a: "적다", ex: "바구니에 사과가 많고, 접시엔 적어요.", d: ["작다", "느리다", "어둡다"] },
+    { w: "열다", a: "닫다", ex: "창문을 열고, 문을 닫아요.", d: ["밀다", "앉다", "오다"] },
+    { w: "밀다", a: "당기다", ex: "문을 앞으로 밀고, 손잡이를 당겨요.", d: ["닫다", "서다", "잡다"] },
+    { w: "웃다", a: "울다", ex: "기쁘면 웃고, 슬프면 울어요.", d: ["자다", "뛰다", "놀다"] }
+  ];
+  const TOTAL = 10;
+  let round = 0, score = 0, locked = false, list = [];
+  let best = Number(localStorage.getItem(BEST_KEY) || "0");
+
+  const roundBox = document.getElementById("roundBox");
+  const scoreBox = document.getElementById("scoreBox");
+  const bestBox = document.getElementById("bestBox");
+  const progFill = document.getElementById("progFill");
+  const promptWord = document.getElementById("promptWord");
+  const promptEx = document.getElementById("promptEx");
+  const feedback = document.getElementById("feedback");
+  const balloons = document.getElementById("balloons");
+  const endOverlay = document.getElementById("endOverlay");
+  const endDesc = document.getElementById("endDesc");
+
+  function popTone(freq, dur) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function start() {
+    round = 0; score = 0;
+    list = BANK.slice().sort(() => Math.random() - 0.5).slice(0, TOTAL);
+    render();
+  }
+
+  function render() {
+    locked = false;
+    const q = list[round];
+    roundBox.textContent = `${round + 1} / ${TOTAL}`;
+    scoreBox.textContent = `점수 ${score}`;
+    bestBox.textContent = `최고 ${best}`;
+    progFill.style.width = `${(round / TOTAL) * 100}%`;
+    promptWord.textContent = q.w;
+    promptEx.textContent = q.ex;
+    feedback.className = "feedback";
+    feedback.textContent = `"${q.w}"의 반대말 풍선을 톡 눌러요!`;
+
+    const opts = [q.a, ...q.d].sort(() => Math.random() - 0.5);
+    balloons.innerHTML = "";
+    opts.forEach((word) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "balloon-btn";
+      btn.textContent = word;
+      btn.addEventListener("pointerdown", () => {
+        if (locked) return;
+        locked = true;
+        if (word === q.a) {
+          score += 10;
+          btn.classList.add("ok");
+          feedback.className = "feedback";
+          feedback.textContent = `팡! 맞았어요! "${q.w}"의 반대말은 "${q.a}"예요!`;
+          popTone(720, 0.12);
+          setTimeout(() => popTone(960, 0.16), 100);
+        } else {
+          btn.classList.add("no");
+          feedback.className = "feedback bad";
+          feedback.textContent = `조금 아쉬워요! 정답은 "${q.a}"예요.`;
+          popTone(240, 0.2);
+        }
+        scoreBox.textContent = `점수 ${score}`;
+        setTimeout(() => {
+          round++;
+          if (round >= TOTAL) {
+            if (score > best) {
+              best = score;
+              localStorage.setItem(BEST_KEY, String(best));
+            }
+            bestBox.textContent = `최고 ${best}`;
+            progFill.style.width = "100%";
+            endDesc.textContent = `반대말 풍선 10개 가운데 ${score / 10}개를 맞혀 ${score}점을 받았어요! (최고 ${best}점)`;
+            endOverlay.classList.add("show");
+          } else {
+            render();
+          }
+        }, 900);
+      });
+      balloons.appendChild(btn);
+    });
+  }
+
+  document.getElementById("restartBtn").addEventListener("pointerdown", () => {
+    endOverlay.classList.remove("show");
+    start();
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>

@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-clock-half-hour-train",
+        "title": "🎮 시계 뚝딱! 몇 시 몇 분 기차",
+        "path": "jangyoon-clock-half-hour-train/index.html"
+      },
+      {
+        "id": "jangyoon-opposite-word-balloon",
+        "title": "🎮 반대말 팡팡! 구름 풍선 놀이",
+        "path": "jangyoon-opposite-word-balloon/index.html"
+      },
+      {
         "id": "jangyoon-pattern-block-castle",
         "title": "🎮 규칙 쏙쏙! 무지개 블록 성",
         "path": "jangyoon-pattern-block-castle/index.html"
