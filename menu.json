@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-measure-length-worm-garden",
+        "title": "🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기",
+        "path": "jangyoon-measure-length-worm-garden/index.html"
+      },
+      {
+        "id": "jangyoon-hangul-chosung-magic-hat",
+        "title": "🎮 초성 힌트 팡! 마술 모자 낱말 찾기",
+        "path": "jangyoon-hangul-chosung-magic-hat/index.html"
+      },
+      {
         "id": "jangyoon-shape-shadow-museum",
         "title": "🎮 도형 그림자 쏙! 모양 박물관",
         "path": "jangyoon-shape-shadow-museum/index.html"

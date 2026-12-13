@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg2)"/>
+  <rect x="40" y="42" width="560" height="276" rx="22" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="6"/>
+  <text x="320" y="96" text-anchor="middle" font-size="30" font-weight="900" fill="#6D28D9" font-family="sans-serif">마술 모자 초성 낱말 찾기</text>
+  <rect x="200" y="138" width="104" height="104" rx="22" fill="#7C3AED"/>
+  <text x="252" y="210" text-anchor="middle" font-size="56" font-weight="900" fill="#FFFFFF" font-family="sans-serif">ㅅ</text>
+  <rect x="336" y="138" width="104" height="104" rx="22" fill="#7C3AED"/>
+  <text x="388" y="210" text-anchor="middle" font-size="56" font-weight="900" fill="#FFFFFF" font-family="sans-serif">ㄱ</text>
+  <text x="320" y="292" text-anchor="middle" font-size="24" font-weight="800" fill="#EA580C" font-family="sans-serif">초성 힌트 보고 낱말 팡!</text>
+</svg>

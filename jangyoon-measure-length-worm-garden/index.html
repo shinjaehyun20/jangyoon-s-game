@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #E8F8E5 0%, #FFFDF4 100%);
+    color: #1E293B; user-select: none;
+  }
+  .app {
+    width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; padding: 12px 16px 14px; gap: 10px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFFFFF; border-radius: 16px; padding: 8px 12px;
+    box-shadow: 0 3px 10px rgba(34, 197, 94, 0.12); flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #DCFCE7; color: #166534;
+    font-weight: 800; font-size: 14px; padding: 8px 12px; border-radius: 12px;
+  }
+  .title-pill { font-size: 15px; font-weight: 800; color: #15803D; }
+  .progress { font-size: 14px; font-weight: 800; color: #EA580C; background: #FFEDD5; padding: 6px 10px; border-radius: 10px; }
+  .prompt-card {
+    background: #FFFFFF; border-radius: 18px; padding: 12px 14px; text-align: center;
+    border: 2px solid #BBF7D0; flex-shrink: 0;
+  }
+  .prompt-sub { font-size: 13px; font-weight: 700; color: #16A34A; margin-bottom: 4px; }
+  .prompt-main { font-size: 19px; font-weight: 900; color: #0F172A; line-height: 1.35; word-break: keep-all; }
+  .stage {
+    flex: 1; min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07); border: 2px solid #E2E8F0;
+  }
+  .lane {
+    background: #F8FAFC; border: 3px solid #CBD5E1; border-radius: 18px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .lane:active { transform: scale(0.98); }
+  .lane.correct { border-color: #16A34A; background: #DCFCE7; }
+  .lane.wrong { border-color: #EF4444; background: #FEE2E2; }
+  .lane-head { display: flex; justify-content: space-between; align-items: center; }
+  .lane-name { font-size: 16px; font-weight: 900; color: #1E293B; }
+  .lane-badge { font-size: 13px; font-weight: 800; color: #64748B; background: #E2E8F0; padding: 3px 9px; border-radius: 999px; }
+  .ruler-row { display: flex; align-items: center; gap: 4px; height: 42px; }
+  .seg {
+    height: 34px; width: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: #FFFFFF;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.14);
+  }
+  .head-face {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; background: #FEF08A; border: 2px solid #CA8A04;
+  }
+  .feedback {
+    height: 44px; display: flex; align-items: center; justify-content: center;
+    border-radius: 14px; font-size: 16px; font-weight: 800; flex-shrink: 0;
+    background: #F1F5F9; color: #334155;
+  }
+  .feedback.ok { background: #DCFCE7; color: #166534; }
+  .feedback.no { background: #FEE2E2; color: #B91C1C; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 380px; background: #FFFFFF; border-radius: 26px;
+    padding: 24px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .modal h2 { font-size: 24px; font-weight: 900; color: #15803D; margin: 8px 0; }
+  .modal p { font-size: 16px; color: #475569; line-height: 1.5; margin-bottom: 18px; word-break: keep-all; }
+  .btn-row { display: flex; gap: 10px; }
+  .btn {
+    flex: 1; border: none; border-radius: 14px; padding: 14px; font-size: 16px;
+    font-weight: 900; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+  }
+  .btn-primary { background: #16A34A; color: #FFFFFF; }
+  .btn-sub { background: #E2E8F0; color: #1E293B; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="title-pill">🐛 애벌레 길이 재기</div>
+    <div class="progress" id="prog">1 / 10</div>
+  </header>
+
+  <section class="prompt-card">
+    <div class="prompt-sub" id="subHint">칸 수를 세어 보고 알맞은 친구를 눌러 보세요!</div>
+    <div class="prompt-main" id="qText">어느 애벌레가 더 길까요?</div>
+  </section>
+
+  <main class="stage" id="stage"></main>
+
+  <div class="feedback" id="fb">위와 아래 중 정답 카드를 톡 눌러 주세요!</div>
+</div>
+
+<div class="overlay" id="endModal">
+  <div class="modal">
+    <div style="font-size:48px;">🏆🐛🌿</div>
+    <h2>길이 재기 박사 완성!</h2>
+    <p id="endMsg">10문제를 모두 풀었어요! 칸을 세어 길이를 비교하는 실력이 쑥쑥 자랐어요.</p>
+    <div class="btn-row">
+      <a class="btn btn-sub" href="../index.html">홈으로</a>
+      <button class="btn btn-primary" onclick="restart()">다시 하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROUNDS = [
+  { mode: "long", q: "어느 애벌레가 더 길까요?", items: [{ name: "초록 애벌레", len: 6, color: "#22C55E", icon: "🐛" }, { name: "노랑 애벌레", len: 4, color: "#EAB308", icon: "🐛" }] },
+  { mode: "short", q: "어느 애벌레가 더 짧을까요?", items: [{ name: "파랑 애벌레", len: 7, color: "#3B82F6", icon: "🐛" }, { name: "분홍 애벌레", len: 3, color: "#EC4899", icon: "🐛" }] },
+  { mode: "long", q: "어느 색연필이 더 길까요?", items: [{ name: "빨강 색연필", len: 5, color: "#EF4444", icon: "✏️" }, { name: "보라 색연필", len: 8, color: "#8B5CF6", icon: "✏️" }] },
+  { mode: "short", q: "어느 기차가 더 짧을까요?", items: [{ name: "하늘 기차", len: 4, color: "#0EA5E9", icon: "🚂" }, { name: "주황 기차", len: 6, color: "#F97316", icon: "🚂" }] },
+  { mode: "long", q: "어느 블록 막대가 더 길까요?", items: [{ name: "민트 막대", len: 9, color: "#14B8A6", icon: "🧱" }, { name: "연두 막대", len: 6, color: "#84CC16", icon: "🧱" }] },
+  { mode: "short", q: "어느 애벌레가 더 짧을까요?", items: [{ name: "구름 애벌레", len: 5, color: "#6366F1", icon: "🐛" }, { name: "딸기 애벌레", len: 2, color: "#F43F5E", icon: "🐛" }] },
+  { mode: "long", q: "어느 리본이 더 길까요?", items: [{ name: "햇살 리본", len: 4, color: "#F59E0B", icon: "🎀" }, { name: "바다 리본", len: 7, color: "#0284C7", icon: "🎀" }] },
+  { mode: "short", q: "어느 지네가 더 짧을까요?", items: [{ name: "숲속 지네", len: 8, color: "#16A34A", icon: "🐛" }, { name: "꽃밭 지네", len: 5, color: "#D946EF", icon: "🐛" }] },
+  { mode: "long", q: "가장 긴 나뭇가지는 어느 쪽일까요?", items: [{ name: "도토리 가지", len: 6, color: "#A16207", icon: "🌿" }, { name: "솔방울 가지", len: 9, color: "#15803D", icon: "🌿" }] },
+  { mode: "short", q: "마지막 문제! 더 짧은 애벌레를 찾아요", items: [{ name: "무지개 애벌레", len: 7, color: "#8B5CF6", icon: "🐛" }, { name: "새싹 애벌레", len: 4, color: "#10B981", icon: "🐛" }] }
+];
+
+let idx = 0, score = 0, locked = false;
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+function beep(freq, dur, type="sine") {
+  try {
+    if (!actx) actx = new AudioCtx();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  } catch (e) {}
+}
+
+function render() {
+  locked = false;
+  const r = ROUNDS[idx];
+  document.getElementById("prog").textContent = `${idx + 1} / ${ROUNDS.length}`;
+  document.getElementById("qText").textContent = r.q;
+  document.getElementById("subHint").textContent = r.mode === "long" ? "칸 수가 더 많은 쪽을 찾아 보세요!" : "칸 수가 더 적은 쪽을 찾아 보세요!";
+  const fb = document.getElementById("fb");
+  fb.className = "feedback";
+  fb.textContent = "위와 아래 중 정답 카드를 톡 눌러 주세요!";
+
+  const st = document.getElementById("stage");
+  st.innerHTML = "";
+  r.items.forEach((it, i) => {
+    const lane = document.createElement("div");
+    lane.className = "lane";
+    let segs = `<div class="head-face">${it.icon}</div>`;
+    for (let k = 1; k <= it.len; k++) {
+      segs += `<div class="seg" style="background:${it.color}">${k}</div>`;
+    }
+    lane.innerHTML = `
+      <div class="lane-head">
+        <span class="lane-name">${it.name}</span>
+        <span class="lane-badge">몇 칸일까?</span>
+      </div>
+      <div class="ruler-row">${segs}</div>
+    `;
+    lane.onclick = () => choose(i, lane);
+    st.appendChild(lane);
+  });
+}
+
+function choose(choiceIdx, el) {
+  if (locked) return;
+  const r = ROUNDS[idx];
+  const a = r.items[0].len, b = r.items[1].len;
+  const target = r.mode === "long" ? (a > b ? 0 : 1) : (a < b ? 0 : 1);
+  const fb = document.getElementById("fb");
+  if (choiceIdx === target) {
+    locked = true;
+    score++;
+    el.classList.add("correct");
+    el.querySelector(".lane-badge").textContent = `${r.items[choiceIdx].len}칸 정답!`;
+    fb.className = "feedback ok";
+    fb.textContent = `딩동댕! ${r.items[choiceIdx].name}가 ${r.items[choiceIdx].len}칸으로 딱 맞아요!`;
+    beep(587, 0.12); setTimeout(() => beep(880, 0.18), 110);
+    setTimeout(() => {
+      idx++;
+      if (idx >= ROUNDS.length) {
+        document.getElementById("endMsg").textContent = `10문제 모두 완료! 길이와 칸 수를 척척 비교했어요.`;
+        document.getElementById("endModal").classList.add("show");
+      } else {
+        render();
+      }
+    }, 950);
+  } else {
+    el.classList.add("wrong");
+    fb.className = "feedback no";
+    fb.textContent = "조금 아쉬워요! 숫자가 적힌 칸을 다시 세어 볼까요?";
+    beep(240, 0.16, "triangle");
+    setTimeout(() => el.classList.remove("wrong"), 500);
+  }
+}
+
+function restart() {
+  idx = 0; score = 0;
+  document.getElementById("endModal").classList.remove("show");
+  render();
+}
+render();
+</script>
+</body>
+</html>

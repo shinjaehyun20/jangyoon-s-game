@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 398개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 400개.
 
-[![Games](https://img.shields.io/badge/games-398-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-400-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![398개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![400개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -25,7 +25,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 398개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 400개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -427,6 +427,8 @@
 | [🎮 동물 흉내말 톡톡! 초원 소리 찾기 (jangyoon-animal-sound-meadow)](./jangyoon-animal-sound-meadow/index.html) | 폴짝폴짝, 엉금엉금, 짹짹, 어흥 등 초원 친구들의 소리나 움직임을 흉내 내는 우리말(의성어·의태어) 말풍선을 읽고 알맞은 동물 카드를 찾아 짝지어 주는 10라운드 국어 어휘 놀이입니다. | 어린이/아케이드 |
 | [🎮 도형 그림자 쏙! 모양 박물관 (jangyoon-shape-shadow-museum)](./jangyoon-shape-shadow-museum/index.html) | 박물관 전시대의 검은 그림자 모양과 꼭짓점·곧은 선·둥근 부분 특징 힌트를 살펴보고 세모·네모·동그라미·별 등 알맞은 모양 조각을 골라 전시대를 완성하는 10라운드 초등 1학년 도형 감각 놀이입니다. | 어린이/아케이드 |
 | [🎮 날씨 옷장 척척! 계절 옷 입히기 (jangyoon-weather-clothes-closet)](./jangyoon-weather-clothes-closet/index.html) | 창밖의 비·눈·폭염·찬 바람 등 계절과 날씨 카드를 읽고 우비와 장화, 패딩과 목도리, 밀짚모자 등 상황에 꼭 맞는 옷차림과 준비물을 옷장에서 골라 입혀 주는 10라운드 생활 판단 놀이입니다. | 어린이/아케이드 |
+| [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기 (jangyoon-measure-length-worm-garden)](./jangyoon-measure-length-worm-garden/index.html) | 나뭇잎 눈금자 위에 놓인 초록·분홍 애벌레와 연필·크레파스의 단위 눈금 칸 수를 세어 어느 쪽이 몇 칸 더 긴지·짧은지 비교하고 정답 카드를 터치해 맞히는 10라운드 초등 1학년 길이 비교 수학 놀이입니다. | 어린이/아케이드 |
+| [🎮 초성 힌트 팡! 마술 모자 낱말 찾기 (jangyoon-hangul-chosung-magic-hat)](./jangyoon-hangul-chosung-magic-hat/index.html) | 마술 모자에서 튀어나온 초성 자음 카드(예: ㄴㅁ, ㅌㄲ, 우산 ㅇㅅ)와 쉬운 뜻 설명 힌트를 함께 읽고 알맞은 한글 낱말 카드를 골라 별 보상을 모으는 10라운드 초등 1학년 국어 어휘 놀이입니다. | 어린이/아케이드 |
 
 </details>
 
@@ -602,6 +604,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-12)
+- 2026-12-14: [🎮 초성 힌트 팡! 마술 모자 낱말 찾기](jangyoon-hangul-chosung-magic-hat/index.html), [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기](jangyoon-measure-length-worm-garden/index.html) (총 400개)
+
 - 2026-12-13: [🎮 날씨 옷장 척척! 계절 옷 입히기](jangyoon-weather-clothes-closet/index.html), [🎮 도형 그림자 쏙! 모양 박물관](jangyoon-shape-shadow-museum/index.html) (총 398개)
 
 - 2026-12-13: [🎮 동물 흉내말 톡톡! 초원 소리 찾기](jangyoon-animal-sound-meadow/index.html), [🎮 2씩 5씩 폴짝! 개구리 연잎 점프](jangyoon-skip-count-frog-pond/index.html) (총 396개)

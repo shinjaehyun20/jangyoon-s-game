@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>초성 힌트 팡! 마술 모자 낱말 찾기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #EDE9FE 0%, #FFF7ED 100%);
+    color: #1E1B4B; user-select: none;
+  }
+  .app {
+    width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; padding: 12px 16px 14px; gap: 10px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFFFFF; border-radius: 16px; padding: 8px 12px;
+    box-shadow: 0 3px 10px rgba(109, 40, 217, 0.12); flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #EDE9FE; color: #5B21B6;
+    font-weight: 800; font-size: 14px; padding: 8px 12px; border-radius: 12px;
+  }
+  .title-pill { font-size: 15px; font-weight: 800; color: #6D28D9; }
+  .progress { font-size: 14px; font-weight: 800; color: #B45309; background: #FEF3C7; padding: 6px 10px; border-radius: 10px; }
+  .magic-box {
+    flex: 1; min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    border: 3px solid #DDD6FE; box-shadow: 0 8px 20px rgba(91, 33, 182, 0.08);
+  }
+  .clue-emoji { font-size: 62px; line-height: 1; }
+  .chosung-row { display: flex; gap: 12px; margin: 4px 0; }
+  .cho-tile {
+    width: 68px; height: 68px; border-radius: 18px; background: #7C3AED; color: #FFFFFF;
+    font-size: 36px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 0 #5B21B6;
+  }
+  .hint-txt { font-size: 16px; font-weight: 700; color: #4C1D95; text-align: center; word-break: keep-all; }
+  .choices {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; border: 3px solid #C4B5FD; border-radius: 18px;
+    padding: 18px 8px; font-size: 22px; font-weight: 900; color: #1E1B4B;
+    cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .choice-btn:active { transform: scale(0.96); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+  .choice-btn.no { background: #FEE2E2; border-color: #EF4444; color: #B91C1C; }
+  .feedback {
+    height: 44px; display: flex; align-items: center; justify-content: center;
+    border-radius: 14px; font-size: 15px; font-weight: 800; flex-shrink: 0;
+    background: #F5F3FF; color: #5B21B6;
+  }
+  .feedback.ok { background: #DCFCE7; color: #166534; }
+  .feedback.no { background: #FEE2E2; color: #B91C1C; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(30, 27, 75, 0.55);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 380px; background: #FFFFFF; border-radius: 26px;
+    padding: 24px 20px; text-align: center;
+  }
+  .modal h2 { font-size: 24px; font-weight: 900; color: #6D28D9; margin: 8px 0; }
+  .modal p { font-size: 16px; color: #475569; line-height: 1.5; margin-bottom: 18px; word-break: keep-all; }
+  .btn-row { display: flex; gap: 10px; }
+  .btn {
+    flex: 1; border: none; border-radius: 14px; padding: 14px; font-size: 16px;
+    font-weight: 900; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+  }
+  .btn-primary { background: #7C3AED; color: #FFFFFF; }
+  .btn-sub { background: #E2E8F0; color: #1E293B; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="title-pill">🎩 마술 모자 초성 찾기</div>
+    <div class="progress" id="prog">1 / 10</div>
+  </header>
+
+  <main class="magic-box">
+    <div class="clue-emoji" id="emoji">🍎</div>
+    <div class="chosung-row" id="choRow"></div>
+    <div class="hint-txt" id="hint">아삭아삭 빨간 과일이에요!</div>
+  </main>
+
+  <section class="choices" id="choices"></section>
+
+  <div class="feedback" id="fb">초성과 그림에 맞는 낱말 카드를 눌러 보세요!</div>
+</div>
+
+<div class="overlay" id="endModal">
+  <div class="modal">
+    <div style="font-size:48px;">🎩✨🎉</div>
+    <h2>초성 마술사 대성공!</h2>
+    <p>10개의 한글 초성 낱말을 모두 맞혔어요! 자음자를 보는 눈이 정말 정확해요.</p>
+    <div class="btn-row">
+      <a class="btn btn-sub" href="../index.html">홈으로</a>
+      <button class="btn btn-primary" onclick="restart()">다시 하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUIZ = [
+  { emoji: "🍎", cho: ["ㅅ", "ㄱ"], hint: "아삭아삭 빨간 과일이에요!", ans: "사과", opts: ["사과", "수박", "시계"] },
+  { emoji: "🍌", cho: ["ㅂ", "ㄴ", "ㄴ"], hint: "껍질을 까서 먹는 노란 과일!", ans: "바나나", opts: ["바나나", "비누", "보리차"] },
+  { emoji: "🐰", cho: ["ㅌ", "ㄲ"], hint: "귀가 길고 깡충깡충 뛰어요!", ans: "토끼", opts: ["타조", "토끼", "태극기"] },
+  { emoji: "🚌", cho: ["ㅂ", "ㅅ"], hint: "정류장에서 타는 커다란 자동차!", ans: "버스", opts: ["버스", "보석", "비행기"] },
+  { emoji: "🌂", cho: ["ㅇ", "ㅅ"], hint: "비가 올 때 펼치고 써요!", ans: "우산", opts: ["양말", "우산", "연필"] },
+  { emoji: "🐳", cho: ["ㄱ", "ㄹ"], hint: "바다에서 물줄기를 뿜는 큰 동물!", ans: "고래", opts: ["기린", "구름", "고래"] },
+  { emoji: "🍦", cho: ["ㅇ", "ㅇ", "ㅅ"], hint: "시원하고 달콤한 아이스크림의 앞 세 글자?", ans: "아이스", opts: ["아이스", "오징어", "어린이"] },
+  { emoji: "✏️", cho: ["ㅇ", "ㅍ"], hint: "공책에 글씨를 쓸 때 사용해요!", ans: "연필", opts: ["우표", "연필", "양파"] },
+  { emoji: "🍓", cho: ["ㄸ", "ㄱ"], hint: "씨앗이 콕콕 박힌 새콤달콤 과일!", ans: "딸기", opts: ["딸기", "땅콩", "떡국"] },
+  { emoji: "🌈", cho: ["ㅁ", "ㅈ", "ㄱ"], hint: "비가 그친 하늘에 뜨는 일곱 빛깔!", ans: "무지개", opts: ["모래성", "무지개", "민들레"] }
+];
+QUIZ[6] = { emoji: "🦁", cho: ["ㅅ", "ㅈ"], hint: "갈기가 멋진 동물의 왕이에요!", ans: "사자", opts: ["사자", "소라", "수저"] };
+
+let idx = 0, locked = false;
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+function beep(freq, dur, type="sine") {
+  try {
+    if (!actx) actx = new AudioCtx();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  } catch (e) {}
+}
+
+function render() {
+  locked = false;
+  const q = QUIZ[idx];
+  document.getElementById("prog").textContent = `${idx + 1} / ${QUIZ.length}`;
+  document.getElementById("emoji").textContent = q.emoji;
+  document.getElementById("hint").textContent = q.hint;
+  const choRow = document.getElementById("choRow");
+  choRow.innerHTML = q.cho.map(c => `<div class="cho-tile">${c}</div>`).join("");
+  const fb = document.getElementById("fb");
+  fb.className = "feedback";
+  fb.textContent = "초성과 그림에 맞는 낱말 카드를 눌러 보세요!";
+
+  const ch = document.getElementById("choices");
+  ch.innerHTML = "";
+  q.opts.forEach(w => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = w;
+    btn.onclick = () => pick(w, btn);
+    ch.appendChild(btn);
+  });
+}
+
+function pick(word, btn) {
+  if (locked) return;
+  const q = QUIZ[idx];
+  const fb = document.getElementById("fb");
+  if (word === q.ans) {
+    locked = true;
+    btn.classList.add("ok");
+    fb.className = "feedback ok";
+    fb.textContent = `짜잔! '${q.ans}' 정답이에요! 정말 잘 찾았어요!`;
+    beep(523, 0.12); setTimeout(() => beep(784, 0.18), 110);
+    setTimeout(() => {
+      idx++;
+      if (idx >= QUIZ.length) {
+        document.getElementById("endModal").classList.add("show");
+      } else {
+        render();
+      }
+    }, 900);
+  } else {
+    btn.classList.add("no");
+    fb.className = "feedback no";
+    fb.textContent = "초성을 천천히 소리 내어 다시 골라 볼까요?";
+    beep(230, 0.16, "triangle");
+    setTimeout(() => btn.classList.remove("no"), 500);
+  }
+}
+
+function restart() {
+  idx = 0;
+  document.getElementById("endModal").classList.remove("show");
+  render();
+}
+render();
+</script>
+</body>
+</html>
