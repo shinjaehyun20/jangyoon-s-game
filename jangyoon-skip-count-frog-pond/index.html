@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2씩 5씩 폴짝! 개구리 연잎 점프</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; background: linear-gradient(180deg, #E0F7FA 0%, #B2EBF2 55%, #80DEEA 100%); color: #123524; }
+  .app { height: 100dvh; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px 16px; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-btn { text-decoration: none; background: #FFFFFF; color: #0F5132; font-weight: 800; font-size: 15px; padding: 9px 14px; border-radius: 999px; border: 2px solid #86EFAC; box-shadow: 0 3px 0 #86EFAC; }
+  .home-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #86EFAC; }
+  .status-pill { background: #FFFFFF; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; color: #0F5132; border: 2px solid #A7F3D0; display: flex; gap: 10px; }
+  .banner { background: #FFFFFF; border-radius: 22px; padding: 12px 16px; text-align: center; border: 3px solid #34D399; box-shadow: 0 6px 16px rgba(15, 81, 50, 0.12); }
+  .rule-tag { display: inline-block; background: #DCFCE7; color: #166534; font-weight: 900; font-size: 15px; padding: 4px 12px; border-radius: 999px; margin-bottom: 6px; }
+  .prompt { font-size: 20px; font-weight: 900; color: #064E3B; line-height: 1.3; word-break: keep-all; }
+  .pond { flex: 1; min-height: 0; background: radial-gradient(circle at 50% 35%, #A5F3FC 0%, #38BDF8 65%, #0284C7 100%); border-radius: 28px; border: 4px solid #FFFFFF; padding: 14px 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative; box-shadow: inset 0 -10px 24px rgba(3, 105, 161, 0.25); }
+  .frog-stage { font-size: 46px; line-height: 1; transition: transform 0.25s ease; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.18)); }
+  .frog-stage.hop { transform: translateY(-16px) scale(1.12); }
+  .pads { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-items: center; }
+  .pad { aspect-ratio: 1 / 1; background: radial-gradient(circle at 35% 30%, #86EFAC 0%, #22C55E 75%, #15803D 100%); border-radius: 50%; border: 3px solid #DCFCE7; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: #FFFFFF; text-shadow: 0 2px 3px rgba(0,0,0,0.28); box-shadow: 0 5px 0 rgba(21, 128, 61, 0.5); }
+  .pad.blank { background: radial-gradient(circle at 35% 30%, #FEF08A 0%, #FACC15 80%, #CA8A04 100%); border-color: #FEF9C3; color: #713F12; text-shadow: none; animation: pulse 1.2s infinite; }
+  .pad.solved { background: radial-gradient(circle at 35% 30%, #6EE7B7 0%, #10B981 80%, #047857 100%); animation: none; color: #FFFFFF; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  .feedback { min-height: 28px; font-size: 17px; font-weight: 900; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0,0,0,0.28); text-align: center; }
+  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .choice-btn { background: #FFFFFF; border: 3px solid #10B981; border-radius: 20px; padding: 14px 8px; font-size: 28px; font-weight: 900; color: #065F46; box-shadow: 0 5px 0 #10B981; cursor: pointer; }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #10B981; }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .choice-btn.no { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+  .overlay { position: fixed; inset: 0; background: rgba(6, 78, 59, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { background: #FFFFFF; border-radius: 28px; padding: 26px 22px; max-width: 380px; width: 100%; text-align: center; border: 4px solid #34D399; }
+  .modal h2 { font-size: 26px; color: #065F46; margin-bottom: 8px; }
+  .modal p { font-size: 18px; color: #374151; line-height: 1.5; margin-bottom: 18px; word-break: keep-all; }
+  .restart-btn { width: 100%; background: #10B981; color: #FFFFFF; border: none; border-radius: 18px; padding: 14px; font-size: 20px; font-weight: 900; box-shadow: 0 5px 0 #047857; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="status-pill">
+      <span id="roundTxt">1 / 10</span>
+      <span id="scoreTxt">⭐ 0</span>
+    </div>
+  </div>
+  <div class="banner">
+    <div class="rule-tag" id="ruleTag">2씩 뛰어 세기</div>
+    <div class="prompt" id="promptTxt">물음표(?) 연잎에 들어갈 숫자를 골라 주세요!</div>
+  </div>
+  <div class="pond">
+    <div class="frog-stage" id="frogIcon">🐸</div>
+    <div class="pads" id="padsGrid"></div>
+    <div class="feedback" id="feedbackTxt">개구리가 폴짝폴짝 뛰어갈 수 있게 도와줘요!</div>
+  </div>
+  <div class="choices" id="choicesGrid"></div>
+</div>
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <div style="font-size:52px;margin-bottom:8px;">🐸🏆</div>
+    <h2>연못 건너기 대성공!</h2>
+    <p id="endSummary">10문제를 모두 풀었어요! 뛰어 세기 박사님이네요!</p>
+    <button class="restart-btn" id="restartBtn">한 번 더 놀기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  { step: 2, start: 2, blank: 2 },
+  { step: 2, start: 4, blank: 3 },
+  { step: 5, start: 5, blank: 2 },
+  { step: 5, start: 10, blank: 3 },
+  { step: 10, start: 10, blank: 2 },
+  { step: 2, start: 12, blank: 4 },
+  { step: 5, start: 25, blank: 1 },
+  { step: 10, start: 30, blank: 3 },
+  { step: 5, start: 40, blank: 4 },
+  { step: 10, start: 50, blank: 2 }
+];
+let idx = 0, score = 0, locked = false;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function beep(freq, dur, type="sine") {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
+function renderRound() {
+  locked = false;
+  const r = ROUNDS[idx];
+  const seq = [0,1,2,3,4].map(i => r.start + i * r.step);
+  const ans = seq[r.blank];
+  document.getElementById("roundTxt").textContent = `${idx + 1} / ${ROUNDS.length}`;
+  document.getElementById("scoreTxt").textContent = `⭐ ${score}`;
+  document.getElementById("ruleTag").textContent = `${r.step}씩 뛰어 세기`;
+  document.getElementById("promptTxt").textContent = `${r.step}씩 커져요! 물음표(?) 연잎 숫자는 얼마일까요?`;
+  document.getElementById("feedbackTxt").textContent = "알맞은 숫자 버튼을 꾹 눌러 보세요!";
+  const pads = document.getElementById("padsGrid");
+  pads.innerHTML = "";
+  seq.forEach((n, i) => {
+    const d = document.createElement("div");
+    d.className = "pad" + (i === r.blank ? " blank" : "");
+    d.id = "pad-" + i;
+    d.textContent = i === r.blank ? "?" : n;
+    pads.appendChild(d);
+  });
+  const opts = new Set([ans]);
+  const deltas = [-r.step, r.step, -1, 1, 2, -2, r.step * 2, -r.step * 2];
+  for (const d of shuffle(deltas)) {
+    if (opts.size >= 4) break;
+    if (ans + d > 0) opts.add(ans + d);
+  }
+  const choices = document.getElementById("choicesGrid");
+  choices.innerHTML = "";
+  shuffle([...opts]).forEach(val => {
+    const b = document.createElement("button");
+    b.className = "choice-btn";
+    b.textContent = val;
+    b.onclick = () => {
+      if (locked) return;
+      if (val === ans) {
+        locked = true;
+        score += 10;
+        b.classList.add("ok");
+        const targetPad = document.getElementById("pad-" + r.blank);
+        targetPad.textContent = ans;
+        targetPad.className = "pad solved";
+        const frog = document.getElementById("frogIcon");
+        frog.classList.add("hop");
+        setTimeout(() => frog.classList.remove("hop"), 350);
+        document.getElementById("scoreTxt").textContent = `⭐ ${score}`;
+        document.getElementById("feedbackTxt").textContent = `정답이에요! ${ans} 연잎으로 폴짝 뛰었어요!`;
+        beep(587, 0.12); setTimeout(() => beep(880, 0.2), 110);
+        setTimeout(() => {
+          idx++;
+          if (idx < ROUNDS.length) renderRound();
+          else {
+            document.getElementById("endSummary").textContent = `총 ${score}점을 모았어요! 2씩·5씩·10씩 뛰어 세기를 멋지게 해냈어요!`;
+            document.getElementById("endOverlay").classList.add("show");
+          }
+        }, 900);
+      } else {
+        b.classList.add("no");
+        document.getElementById("feedbackTxt").textContent = `아쉬워요! 앞 숫자에서 ${r.step}만큼 더 커진 숫자를 찾아봐요!`;
+        beep(220, 0.18, "triangle");
+        setTimeout(() => b.classList.remove("no"), 500);
+      }
+    };
+    choices.appendChild(b);
+  });
+}
+document.getElementById("restartBtn").onclick = () => {
+  idx = 0; score = 0;
+  document.getElementById("endOverlay").classList.remove("show");
+  renderRound();
+};
+renderRound();
+</script>
+</body>
+</html>

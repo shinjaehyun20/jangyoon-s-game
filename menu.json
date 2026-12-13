@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-skip-count-frog-pond",
+        "title": "🎮 2씩 5씩 폴짝! 개구리 연잎 점프",
+        "path": "jangyoon-skip-count-frog-pond/index.html"
+      },
+      {
+        "id": "jangyoon-animal-sound-meadow",
+        "title": "🎮 동물 흉내말 톡톡! 초원 소리 찾기",
+        "path": "jangyoon-animal-sound-meadow/index.html"
+      },
+      {
         "id": "jangyoon-clock-half-hour-train",
         "title": "🎮 시계 뚝딱! 몇 시 몇 분 기차",
         "path": "jangyoon-clock-half-hour-train/index.html"

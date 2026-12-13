@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg1)"/>
+  <circle cx="130" cy="240" r="46" fill="#22C55E" stroke="#DCFCE7" stroke-width="6"/>
+  <circle cx="255" cy="240" r="46" fill="#22C55E" stroke="#DCFCE7" stroke-width="6"/>
+  <circle cx="380" cy="240" r="48" fill="#FACC15" stroke="#FEF9C3" stroke-width="6"/>
+  <circle cx="505" cy="240" r="46" fill="#22C55E" stroke="#DCFCE7" stroke-width="6"/>
+  <text x="130" y="252" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF" font-family="sans-serif">5</text>
+  <text x="255" y="252" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF" font-family="sans-serif">10</text>
+  <text x="380" y="254" text-anchor="middle" font-size="38" font-weight="900" fill="#713F12" font-family="sans-serif">?</text>
+  <text x="505" y="252" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF" font-family="sans-serif">20</text>
+  <text x="320" y="92" text-anchor="middle" font-size="34" font-weight="900" fill="#064E3B" font-family="sans-serif">2씩 5씩 폴짝! 개구리 연잎 점프</text>
+  <text x="320" y="156" text-anchor="middle" font-size="56">🐸</text>
+</svg>

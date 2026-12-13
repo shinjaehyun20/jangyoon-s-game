@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>동물 흉내말 톡톡! 초원 소리 찾기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 50%, #BBF7D0 100%); color: #422006; }
+  .app { height: 100dvh; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px 16px; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; }
+  .home-btn { text-decoration: none; background: #FFFFFF; color: #92400E; font-weight: 800; font-size: 15px; padding: 9px 14px; border-radius: 999px; border: 2px solid #FCD34D; box-shadow: 0 3px 0 #FCD34D; }
+  .status-pill { background: #FFFFFF; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; color: #92400E; border: 2px solid #FDE68A; display: flex; gap: 10px; }
+  .card { flex: 1; min-height: 0; background: #FFFFFF; border-radius: 28px; border: 4px solid #F59E0B; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: space-around; text-align: center; box-shadow: 0 8px 20px rgba(146, 64, 14, 0.14); }
+  .badge { background: #FEF3C7; color: #B45309; font-weight: 900; font-size: 15px; padding: 5px 14px; border-radius: 999px; }
+  .emoji { font-size: 76px; line-height: 1; transition: transform 0.25s ease; }
+  .emoji.pop { transform: scale(1.18) rotate(-5deg); }
+  .clue { font-size: 23px; font-weight: 900; color: #78350F; line-height: 1.38; word-break: keep-all; }
+  .feedback { min-height: 28px; font-size: 17px; font-weight: 800; color: #047857; word-break: keep-all; }
+  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .choice-btn { background: #FFFFFF; border: 3px solid #F59E0B; border-radius: 20px; padding: 15px 10px; font-size: 22px; font-weight: 900; color: #78350F; box-shadow: 0 5px 0 #D97706; cursor: pointer; word-break: keep-all; }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #D97706; }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+  .choice-btn.no { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+  .overlay { position: fixed; inset: 0; background: rgba(120, 53, 15, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { background: #FFFFFF; border-radius: 28px; padding: 26px 22px; max-width: 380px; width: 100%; text-align: center; border: 4px solid #F59E0B; }
+  .modal h2 { font-size: 26px; color: #92400E; margin-bottom: 8px; }
+  .modal p { font-size: 18px; color: #374151; line-height: 1.5; margin-bottom: 18px; word-break: keep-all; }
+  .restart-btn { width: 100%; background: #F59E0B; color: #FFFFFF; border: none; border-radius: 18px; padding: 14px; font-size: 20px; font-weight: 900; box-shadow: 0 5px 0 #B45309; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="status-pill">
+      <span id="roundTxt">1 / 10</span>
+      <span id="scoreTxt">🌟 0</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="badge" id="kindTag">소리 흉내말</div>
+    <div class="emoji" id="animalEmoji">🐶</div>
+    <div class="clue" id="clueTxt">강아지가 반갑게 짖는 소리는 무엇일까요?</div>
+    <div class="feedback" id="feedbackTxt">알맞은 흉내말 카드를 눌러 보세요!</div>
+  </div>
+  <div class="choices" id="choicesGrid"></div>
+</div>
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <div style="font-size:52px;margin-bottom:8px;">🐾🎉</div>
+    <h2>초원 흉내말 박사!</h2>
+    <p id="endSummary">동물 친구들의 소리와 움직임 흉내말을 모두 맞혔어요!</p>
+    <button class="restart-btn" id="restartBtn">한 번 더 놀기</button>
+  </div>
+</div>
+<script>
+const ITEMS = [
+  { kind: "소리 흉내말", emoji: "🐶", clue: "강아지가 반갑게 짖는 소리는?", ans: "멍멍", wrong: ["야옹", "꿀꿀", "음메"] },
+  { kind: "소리 흉내말", emoji: "🐱", clue: "고양이가 살며시 우는 소리는?", ans: "야옹", wrong: ["멍멍", "삐약삐약", "어흥"] },
+  { kind: "모양 흉내말", emoji: "🐰", clue: "토끼가 풀밭을 뛰어가는 모습은?", ans: "깡충깡충", wrong: ["뒤뚱뒤뚱", "엉금엉금", "팔랑팔랑"] },
+  { kind: "소리 흉내말", emoji: "🐸", clue: "연못에서 개구리가 노래하는 소리는?", ans: "개굴개굴", wrong: ["꼬끼오", "꿀꿀", "찍찍"] },
+  { kind: "모양 흉내말", emoji: "🐢", clue: "거북이가 천천히 기어가는 모습은?", ans: "엉금엉금", wrong: ["깡충깡충", "펄쩍펄쩍", "쌩쌩"] },
+  { kind: "소리 흉내말", emoji: "🐥", clue: "병아리가 엄마를 부르는 소리는?", ans: "삐약삐약", wrong: ["어흥", "야옹", "음메"] },
+  { kind: "모양 흉내말", emoji: "🐧", clue: "펭귄이 눈 위를 걸어가는 모습은?", ans: "뒤뚱뒤뚱", wrong: ["팔랑팔랑", "살금살금", "사뿐사뿐"] },
+  { kind: "소리 흉내말", emoji: "🐄", clue: "목장의 젖소가 길게 우는 소리는?", ans: "음메", wrong: ["멍멍", "개굴개굴", "삐약삐약"] },
+  { kind: "모양 흉내말", emoji: "🦋", clue: "나비가 꽃 위를 날아다니는 모습은?", ans: "팔랑팔랑", wrong: ["엉금엉금", "뒤뚱뒤뚱", "쿵쿵"] },
+  { kind: "소리 흉내말", emoji: "🦁", clue: "초원의 사자가 씩씩하게 우는 소리는?", ans: "어흥", wrong: ["야옹", "꿀꿀", "삐약삐약"] }
+];
+let idx = 0, score = 0, locked = false;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function chime(f1, f2) {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    [f1, f2].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime + i * 0.11);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.11 + 0.18);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + i * 0.11);
+      o.stop(audioCtx.currentTime + i * 0.11 + 0.19);
+    });
+  } catch(e) {}
+}
+function render() {
+  locked = false;
+  const it = ITEMS[idx];
+  document.getElementById("roundTxt").textContent = `${idx + 1} / ${ITEMS.length}`;
+  document.getElementById("scoreTxt").textContent = `🌟 ${score}`;
+  document.getElementById("kindTag").textContent = it.kind;
+  document.getElementById("animalEmoji").textContent = it.emoji;
+  document.getElementById("clueTxt").textContent = it.clue;
+  document.getElementById("feedbackTxt").textContent = "알맞은 흉내말 카드를 골라 보세요!";
+  const opts = [it.ans, ...it.wrong].sort(() => Math.random() - 0.5);
+  const grid = document.getElementById("choicesGrid");
+  grid.innerHTML = "";
+  opts.forEach(w => {
+    const b = document.createElement("button");
+    b.className = "choice-btn";
+    b.textContent = w;
+    b.onclick = () => {
+      if (locked) return;
+      if (w === it.ans) {
+        locked = true;
+        score += 10;
+        b.classList.add("ok");
+        const em = document.getElementById("animalEmoji");
+        em.classList.add("pop");
+        setTimeout(() => em.classList.remove("pop"), 320);
+        document.getElementById("scoreTxt").textContent = `🌟 ${score}`;
+        document.getElementById("feedbackTxt").textContent = `맞았어요! "${it.ans}" 아주 잘 찾았어요!`;
+        chime(523, 784);
+        setTimeout(() => {
+          idx++;
+          if (idx < ITEMS.length) render();
+          else {
+            document.getElementById("endSummary").textContent = `총 ${score}점을 모았어요! 소리·모양 흉내말을 모두 마스터했어요!`;
+            document.getElementById("endOverlay").classList.add("show");
+          }
+        }, 900);
+      } else {
+        b.classList.add("no");
+        document.getElementById("feedbackTxt").textContent = "조금 달라요! 동물 친구를 보고 다시 골라 볼까요?";
+        chime(240, 190);
+        setTimeout(() => b.classList.remove("no"), 500);
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+document.getElementById("restartBtn").onclick = () => {
+  idx = 0; score = 0;
+  document.getElementById("endOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

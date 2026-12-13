@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg2)"/>
+  <rect x="60" y="160" width="240" height="110" rx="24" fill="#FFFFFF" stroke="#F59E0B" stroke-width="6"/>
+  <rect x="340" y="160" width="240" height="110" rx="24" fill="#FFFFFF" stroke="#10B981" stroke-width="6"/>
+  <text x="180" y="228" text-anchor="middle" font-size="36" font-weight="900" fill="#92400E" font-family="sans-serif">🐶 멍멍</text>
+  <text x="460" y="228" text-anchor="middle" font-size="36" font-weight="900" fill="#065F46" font-family="sans-serif">🐰 깡충깡충</text>
+  <text x="320" y="96" text-anchor="middle" font-size="34" font-weight="900" fill="#78350F" font-family="sans-serif">동물 흉내말 톡톡! 초원 소리 찾기</text>
+</svg>
