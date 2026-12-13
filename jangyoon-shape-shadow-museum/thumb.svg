@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF9E7"/><stop offset="100%" stop-color="#FDEBD0"/></linearGradient></defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg1)"/>
+  <rect x="26" y="34" width="76" height="76" rx="14" fill="#FFF" stroke="#E8B968" stroke-width="3"/>
+  <polygon points="64,48 90,96 38,96" fill="#E67E22"/>
+  <rect x="122" y="34" width="76" height="76" rx="14" fill="#FFF" stroke="#E8B968" stroke-width="3"/>
+  <circle cx="160" cy="72" r="24" fill="#2E86C1"/>
+  <rect x="218" y="34" width="76" height="76" rx="14" fill="#FFF" stroke="#E8B968" stroke-width="3"/>
+  <rect x="236" y="52" width="40" height="40" rx="4" fill="#27AE60"/>
+  <text x="160" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#7E4E1B">도형 그림자 쏙! 모양 박물관</text>
+</svg>

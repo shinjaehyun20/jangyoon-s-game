@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8F6FF"/><stop offset="100%" stop-color="#D4EEFF"/></linearGradient></defs>
+  <rect width="320" height="180" rx="18" fill="url(#bg2)"/>
+  <circle cx="88" cy="68" r="26" fill="#F4D03F"/>
+  <rect x="136" y="38" width="144" height="68" rx="14" fill="#FFF" stroke="#85C1E9" stroke-width="3"/>
+  <circle cx="174" cy="72" r="16" fill="#5DADE2"/>
+  <rect x="206" y="56" width="24" height="32" rx="6" fill="#EC7063"/>
+  <rect x="242" y="56" width="24" height="32" rx="6" fill="#58D68D"/>
+  <text x="160" y="148" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#154360">날씨 옷장 척척! 계절 옷 입히기</text>
+</svg>

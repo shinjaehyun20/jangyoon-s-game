@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>도형 그림자 쏙! 모양 박물관</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; background: linear-gradient(180deg, #FEF9E7 0%, #FDEBD0 100%); color: #2C2A29; }
+  .app { display: flex; flex-direction: column; width: 100%; height: 100dvh; max-width: 520px; margin: 0 auto; padding: 12px 14px 16px; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-btn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; background: #FFF; color: #5D4037; border: 2px solid #E6C79C; border-radius: 14px; padding: 8px 12px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #E6C79C; }
+  .home-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E6C79C; }
+  .stats { display: flex; gap: 8px; align-items: center; }
+  .pill { background: #FFF; border: 2px solid #F3C677; border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 800; color: #7E4E1B; }
+  .title-banner { text-align: center; background: #FFFDF7; border: 2px solid #F5D08A; border-radius: 18px; padding: 10px 12px; }
+  .title-banner h1 { font-size: 20px; color: #8A4B08; letter-spacing: -0.02em; }
+  .title-banner p { font-size: 13px; color: #6D5B4B; margin-top: 3px; font-weight: 600; }
+  .stage { flex: 1; min-height: 0; background: #FFF; border: 3px solid #F2C97D; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; box-shadow: 0 6px 16px rgba(138, 75, 8, 0.08); }
+  .clue-box { width: 100%; text-align: center; background: #FFF8E7; border-radius: 14px; padding: 10px 12px; border: 2px dashed #E8B968; }
+  .clue-label { font-size: 13px; font-weight: 800; color: #B8651B; }
+  .clue-text { font-size: 18px; font-weight: 900; color: #3E2723; margin-top: 4px; word-break: keep-all; }
+  .shadow-frame { width: 150px; height: 150px; border-radius: 24px; background: radial-gradient(circle at 50% 40%, #FFFDF8 0%, #F3EFE6 100%); border: 3px solid #E5D7C3; display: flex; align-items: center; justify-content: center; position: relative; }
+  .shadow-frame.correct { border-color: #2E7D32; background: #E8F5E9; animation: pop 0.35s ease; }
+  .shadow-frame.wrong { border-color: #C62828; background: #FFEBEE; animation: shake 0.35s ease; }
+  @keyframes pop { 0% { transform: scale(0.92); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .feedback { min-height: 24px; font-size: 15px; font-weight: 800; color: #2E7D32; text-align: center; }
+  .feedback.err { color: #C62828; }
+  .choices { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choice-btn { background: #FFFDF9; border: 3px solid #E3C79A; border-radius: 18px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 4px 0 #DFC08F; transition: transform 0.1s; }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #DFC08F; }
+  .choice-icon { font-size: 34px; line-height: 1; }
+  .choice-name { font-size: 14px; font-weight: 800; color: #4E342E; word-break: keep-all; text-align: center; }
+  .overlay { position: fixed; inset: 0; background: rgba(44, 42, 41, 0.56); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { width: 100%; max-width: 380px; background: #FFFDF7; border: 4px solid #F0B85A; border-radius: 26px; padding: 24px 20px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+  .modal h2 { font-size: 24px; color: #8A4B08; margin-bottom: 10px; }
+  .modal p { font-size: 16px; color: #5D4037; line-height: 1.5; margin-bottom: 18px; font-weight: 700; }
+  .retry-btn { width: 100%; background: #E67E22; color: #FFF; border: none; border-radius: 16px; padding: 14px; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #BA6012; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="stats">
+      <div class="pill" id="roundPill">문제 1 / 10</div>
+      <div class="pill" id="scorePill">별 0개</div>
+    </div>
+  </div>
+  <div class="title-banner">
+    <h1>도형 그림자 쏙! 모양 박물관</h1>
+    <p>그림자와 힌트를 보고 알맞은 모양 친구를 찾아 눌러 주세요</p>
+  </div>
+  <div class="stage">
+    <div class="clue-box">
+      <div class="clue-label" id="clueTag">박물관 전시 힌트</div>
+      <div class="clue-text" id="clueText">뾰족한 꼭짓점이 3개 있는 세모 모양이에요!</div>
+    </div>
+    <div class="shadow-frame" id="shadowFrame"></div>
+    <div class="feedback" id="feedback">알맞은 모양 카드를 골라 보세요!</div>
+    <div class="choices" id="choices"></div>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>모양 박물관 탐험 완료!</h2>
+    <p id="endMsg">10문제를 모두 풀었어요! 정말 멋져요!</p>
+    <button class="retry-btn" id="retryBtn">처음부터 다시 놀이하기</button>
+  </div>
+</div>
+
+<script>
+const SHAPES = {
+  triangle: '<svg width="96" height="96" viewBox="0 0 100 100"><polygon points="50,14 88,84 12,84" fill="#3B3532"/></svg>',
+  square: '<svg width="96" height="96" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="4" fill="#3B3532"/></svg>',
+  circle: '<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="#3B3532"/></svg>',
+  rect: '<svg width="96" height="96" viewBox="0 0 100 100"><rect x="10" y="28" width="80" height="44" rx="4" fill="#3B3532"/></svg>',
+  cylinder: '<svg width="96" height="96" viewBox="0 0 100 100"><ellipse cx="50" cy="24" rx="28" ry="11" fill="#4D4744"/><rect x="22" y="24" width="56" height="52" fill="#3B3532"/><ellipse cx="50" cy="76" rx="28" ry="11" fill="#3B3532"/></svg>',
+  star: '<svg width="96" height="96" viewBox="0 0 100 100"><polygon points="50,10 61,38 91,38 67,56 76,85 50,68 24,85 33,56 9,38 39,38" fill="#3B3532"/></svg>'
+};
+
+const QUESTIONS = [
+  { shape: "triangle", tag: "평면 도형 · 세모", clue: "뾰족한 모서리가 3개인 삼각김밥 모양이에요!", answer: "세모 조각", opts: [{icon:"🔺", name:"세모 조각"}, {icon:"⚽", name:"동그란 공"}, {icon:"📦", name:"네모 상자"}] },
+  { shape: "circle", tag: "평면 도형 · 동그라미", clue: "뾰족한 곳 없이 둥글게 굴러가는 모양이에요!", answer: "동그란 시계", opts: [{icon:"🕒", name:"동그란 시계"}, {icon:"📐", name:"세모 자"}, {icon:"🧱", name:"네모 벽돌"}] },
+  { shape: "square", tag: "평면 도형 · 네모", clue: "네 변의 길이가 똑같은 반듯한 모양이에요!", answer: "네모 주사위", opts: [{icon:"🎲", name:"네모 주사위"}, {icon:"🍕", name:"세모 피자"}, {icon:"🥫", name:"둥근 통조림"}] },
+  { shape: "cylinder", tag: "입체 모양 · 둥근기둥", clue: "위아래는 동그랗고 옆으로 떼굴떼굴 굴러가요!", answer: "둥근 텀블러", opts: [{icon:"🥤", name:"둥근 텀블러"}, {icon:"🎁", name:"네모 선물"}, {icon:"🔺", name:"세모 표지판"}] },
+  { shape: "rect", tag: "평면 도형 · 긴 네모", clue: "가로가 세로보다 긴 스케치북 모양이에요!", answer: "긴 네모 공책", opts: [{icon:"📒", name:"긴 네모 공책"}, {icon:"🌕", name:"동그란 달"}, {icon:"⛺", name:"세모 텐트"}] },
+  { shape: "triangle", tag: "생활 속 모양 찾기", clue: "바삭바삭 삼각형 모양의 조각 피자예요!", answer: "세모 피자", opts: [{icon:"🍕", name:"세모 피자"}, {icon:"🍩", name:"동그란 도넛"}, {icon:"📺", name:"네모 화면"}] },
+  { shape: "circle", tag: "생활 속 모양 찾기", clue: "어느 쪽으로 밀어도 잘 굴러가는 공 모양이에요!", answer: "동그란 축구공", opts: [{icon:"⚽", name:"동그란 축구공"}, {icon:"📦", name:"네모 택배함"}, {icon:"📐", name:"세모 자"}] },
+  { shape: "cylinder", tag: "입체 모양 · 둥근기둥", clue: "세워 놓으면 튼튼하고 눕히면 굴러가는 통이에요!", answer: "둥근 물통", opts: [{icon:"🥫", name:"둥근 물통"}, {icon:"🎲", name:"네모 블록"}, {icon:"⭐", name:"반짝 별"}] },
+  { shape: "square", tag: "생활 속 모양 찾기", clue: "평평한 면이 6개 있어서 높이 쌓기 좋아요!", answer: "네모 선물상자", opts: [{icon:"🎁", name:"네모 선물상자"}, {icon:"🏀", name:"동그란 농구공"}, {icon:"🔺", name:"세모 깃발"}] },
+  { shape: "star", tag: "특별 전시관 · 별 모양", clue: "밤하늘에서 다섯 갈래로 반짝이는 모양이에요!", answer: "반짝 별", opts: [{icon:"⭐", name:"반짝 별"}, {icon:"🕒", name:"동그란 시계"}, {icon:"🧱", name:"네모 벽돌"}] }
+];
+
+let idx = 0, score = 0, locked = false;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, dur, type="sine") {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+
+function shuffle(arr) { return arr.slice().sort(() => Math.random() - 0.5); }
+
+function render() {
+  locked = false;
+  const q = QUESTIONS[idx];
+  document.getElementById("roundPill").textContent = `문제 ${idx + 1} / ${QUESTIONS.length}`;
+  document.getElementById("scorePill").textContent = `별 ${score}개`;
+  document.getElementById("clueTag").textContent = q.tag;
+  document.getElementById("clueText").textContent = q.clue;
+  const sf = document.getElementById("shadowFrame");
+  sf.className = "shadow-frame";
+  sf.innerHTML = SHAPES[q.shape];
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "그림자에 쏙 맞는 모양 친구를 골라 주세요!";
+
+  const wrap = document.getElementById("choices");
+  wrap.innerHTML = "";
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.innerHTML = `<div class="choice-icon">${opt.icon}</div><div class="choice-name">${opt.name}</div>`;
+    btn.onclick = () => check(opt.name, q.answer);
+    wrap.appendChild(btn);
+  });
+}
+
+function check(picked, answer) {
+  if (locked) return;
+  const sf = document.getElementById("shadowFrame");
+  const fb = document.getElementById("feedback");
+  if (picked === answer) {
+    locked = true;
+    score++;
+    sf.classList.add("correct");
+    fb.className = "feedback";
+    fb.textContent = `정답! ${answer} 모양이 쏙 맞았어요!`;
+    playTone(523, 0.12); setTimeout(() => playTone(659, 0.16), 110);
+    setTimeout(() => {
+      idx++;
+      if (idx >= QUESTIONS.length) {
+        document.getElementById("scorePill").textContent = `별 ${score}개`;
+        document.getElementById("endMsg").textContent = `모양 박물관 10문제 중 별 ${score}개를 모았어요! 장윤이 최고예요!`;
+        document.getElementById("endOverlay").classList.add("show");
+      } else {
+        render();
+      }
+    }, 850);
+  } else {
+    sf.classList.remove("wrong");
+    void sf.offsetWidth;
+    sf.classList.add("wrong");
+    fb.className = "feedback err";
+    fb.textContent = "조금 달라요! 그림자 테두리를 다시 살펴볼까요?";
+    playTone(220, 0.18, "triangle");
+  }
+}
+
+document.getElementById("retryBtn").onclick = () => {
+  idx = 0; score = 0;
+  document.getElementById("endOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

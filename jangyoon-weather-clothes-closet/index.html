@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>날씨 옷장 척척! 계절 옷 입히기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body { width: 100%; height: 100dvh; overflow: hidden; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; background: linear-gradient(180deg, #E8F6FF 0%, #D4EEFF 100%); color: #1E3246; }
+  .app { display: flex; flex-direction: column; width: 100%; height: 100dvh; max-width: 520px; margin: 0 auto; padding: 12px 14px 16px; gap: 10px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-btn { display: inline-flex; align-items: center; text-decoration: none; background: #FFF; color: #1B4F72; border: 2px solid #95C8EB; border-radius: 14px; padding: 8px 12px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #95C8EB; }
+  .home-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #95C8EB; }
+  .stats { display: flex; gap: 8px; }
+  .pill { background: #FFF; border: 2px solid #85C1E9; border-radius: 14px; padding: 6px 12px; font-size: 14px; font-weight: 800; color: #1B4F72; }
+  .header-card { text-align: center; background: #FFFFFF; border: 2px solid #A9D6F5; border-radius: 18px; padding: 10px 12px; }
+  .header-card h1 { font-size: 20px; color: #154360; }
+  .header-card p { font-size: 13px; color: #4A6A82; margin-top: 3px; font-weight: 600; }
+  .stage { flex: 1; min-height: 0; background: #FFF; border: 3px solid #96CCF0; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+  .weather-window { width: 100%; background: linear-gradient(180deg, #F0F9FF 0%, #E1F2FE 100%); border: 2px solid #B5DCF7; border-radius: 18px; padding: 14px 12px; text-align: center; }
+  .weather-emoji { font-size: 52px; line-height: 1.1; }
+  .weather-season { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 800; color: #1F618D; background: #FFF; padding: 3px 10px; border-radius: 10px; border: 1px solid #AED6F1; }
+  .weather-desc { font-size: 18px; font-weight: 900; color: #1B3A52; margin-top: 8px; word-break: keep-all; }
+  .feedback { min-height: 24px; font-size: 15px; font-weight: 800; color: #1E8449; text-align: center; }
+  .feedback.err { color: #C0392B; }
+  .closet { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .item-btn { background: #F8FCFF; border: 3px solid #A9D6F5; border-radius: 18px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 4px 0 #95C8EB; }
+  .item-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #95C8EB; }
+  .item-btn.ok { border-color: #27AE60; background: #EAFAF1; }
+  .item-btn.no { border-color: #E74C3C; background: #FDEDEC; }
+  .item-emoji { font-size: 36px; line-height: 1; }
+  .item-label { font-size: 14px; font-weight: 800; color: #1B4F72; text-align: center; word-break: keep-all; }
+  .overlay { position: fixed; inset: 0; background: rgba(21, 67, 96, 0.56); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+  .overlay.show { display: flex; }
+  .modal { width: 100%; max-width: 380px; background: #FFF; border: 4px solid #5DADE2; border-radius: 26px; padding: 24px 20px; text-align: center; }
+  .modal h2 { font-size: 24px; color: #154360; margin-bottom: 10px; }
+  .modal p { font-size: 16px; color: #2E4053; line-height: 1.5; margin-bottom: 18px; font-weight: 700; }
+  .retry-btn { width: 100%; background: #2E86C1; color: #FFF; border: none; border-radius: 16px; padding: 14px; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #1B4F72; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="stats">
+      <div class="pill" id="roundPill">문제 1 / 10</div>
+      <div class="pill" id="scorePill">별 0개</div>
+    </div>
+  </div>
+  <div class="header-card">
+    <h1>날씨 옷장 척척! 계절 옷 입히기</h1>
+    <p>창밖 날씨를 보고 꼭 맞는 옷이나 준비물을 골라 주세요</p>
+  </div>
+  <div class="stage">
+    <div class="weather-window">
+      <div class="weather-emoji" id="wEmoji">🌧️</div>
+      <div class="weather-season" id="wSeason">비 오는 날</div>
+      <div class="weather-desc" id="wDesc">밖에서 빗방울이 주룩주룩 내려요!</div>
+    </div>
+    <div class="feedback" id="feedback">옷장에서 알맞은 준비물을 찾아 눌러 보세요!</div>
+    <div class="closet" id="closet"></div>
+  </div>
+</div>
+
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>날씨 옷장 정리 완료!</h2>
+    <p id="endMsg">계절에 딱 맞는 옷차림을 모두 찾았어요!</p>
+    <button class="retry-btn" id="retryBtn">다시 옷 고르기</button>
+  </div>
+</div>
+
+<script>
+const ROUNDS = [
+  { emoji: "🌧️", season: "비 오는 날", desc: "빗방울이 주룩주룩 내려서 옷이 젖을 수 있어요!", answer: "우산", opts: [{e:"☂️", n:"우산"}, {e:"🕶️", n:"선글라스"}, {e:"🧤", n:"털장갑"}] },
+  { emoji: "⛄", season: "눈 오는 겨울", desc: "하얀 눈이 펑펑 내려서 손이 꽁꽁 시려워요!", answer: "털장갑", opts: [{e:"🧤", n:"털장갑"}, {e:"🩳", n:"반바지"}, {e:"🩴", n:"샌들"}] },
+  { emoji: "☀️", season: "무더운 여름", desc: "햇볕이 쨍쨍하고 땀이 송골송골 맺혀요!", answer: "반팔 티셔츠", opts: [{e:"👕", n:"반팔 티셔츠"}, {e:"🧥", n:"두꺼운 코트"}, {e:"🧣", n:"목도리"}] },
+  { emoji: "🌬️", season: "쌀쌀한 겨울바람", desc: "찬 바람이 쌩쌩 불어서 목이 추워요!", answer: "따뜻한 목도리", opts: [{e:"🧣", n:"따뜻한 목도리"}, {e:"🩱", n:"수영복"}, {e:"🧢", n:"얇은 모자"}] },
+  { emoji: "🏖️", season: "여름 물놀이", desc: "시원한 바닷가에서 첨벙첨벙 물놀이를 해요!", answer: "수영복", opts: [{e:"🩱", n:"수영복"}, {e:"🥾", n:"겨울 부츠"}, {e:"🧥", n:"패딩 점퍼"}] },
+  { emoji: "🌸", season: "따뜻한 봄 나들이", desc: "꽃향기가 솔솔 나는 봄날에 공원을 걸어요!", answer: "가벼운 운동화", opts: [{e:"👟", n:"가벼운 운동화"}, {e:"🧤", n:"방한 장갑"}, {e:"🧣", n:"털목도리"}] },
+  { emoji: "☔", season: "물웅덩이 길", desc: "비가 많이 와서 길에 물웅덩이가 생겼어요!", answer: "장화", opts: [{e:"🥾", n:"장화"}, {e:"🩴", n:"슬리퍼"}, {e:"🕶️", n:"선글라스"}] },
+  { emoji: "🍁", season: "선선한 가을", desc: "단풍이 물들고 아침저녁으로 공기가 서늘해요!", answer: "긴팔 겉옷", opts: [{e:"🧥", n:"긴팔 겉옷"}, {e:"🩳", n:"반바지"}, {e:"🩱", n:"수영복"}] },
+  { emoji: "🌞", season: "눈부신 한낮", desc: "햇빛이 너무 강해서 얼굴과 눈이 부셔요!", answer: "챙 넓은 모자", opts: [{e:"🧢", n:"챙 넓은 모자"}, {e:"🧤", n:"털장갑"}, {e:"🧣", n:"목도리"}] },
+  { emoji: "❄️", season: "영하 추위", desc: "입김이 하얗게 나오는 아주 추운 겨울 아침이에요!", answer: "두꺼운 패딩", opts: [{e:"🧥", n:"두꺼운 패딩"}, {e:"👕", n:"반팔 티"}, {e:"🩳", n:"반바지"}] }
+];
+
+let idx = 0, score = 0, locked = false;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function beep(f, d, t="sine") {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = t; o.frequency.value = f;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + d);
+  } catch(e) {}
+}
+
+function render() {
+  locked = false;
+  const r = ROUNDS[idx];
+  document.getElementById("roundPill").textContent = `문제 ${idx + 1} / ${ROUNDS.length}`;
+  document.getElementById("scorePill").textContent = `별 ${score}개`;
+  document.getElementById("wEmoji").textContent = r.emoji;
+  document.getElementById("wSeason").textContent = r.season;
+  document.getElementById("wDesc").textContent = r.desc;
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "이 날씨에 꼭 필요한 옷이나 준비물을 골라 주세요!";
+
+  const closet = document.getElementById("closet");
+  closet.innerHTML = "";
+  r.opts.slice().sort(() => Math.random() - 0.5).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "item-btn";
+    btn.innerHTML = `<div class="item-emoji">${opt.e}</div><div class="item-label">${opt.n}</div>`;
+    btn.onclick = () => pick(btn, opt.n, r.answer);
+    closet.appendChild(btn);
+  });
+}
+
+function pick(btn, name, answer) {
+  if (locked) return;
+  const fb = document.getElementById("feedback");
+  if (name === answer) {
+    locked = true;
+    score++;
+    btn.classList.add("ok");
+    fb.className = "feedback";
+    fb.textContent = `딩동댕! '${answer}'을(를) 챙기면 딱 좋아요!`;
+    beep(587, 0.12); setTimeout(() => beep(784, 0.16), 110);
+    setTimeout(() => {
+      idx++;
+      if (idx >= ROUNDS.length) {
+        document.getElementById("scorePill").textContent = `별 ${score}개`;
+        document.getElementById("endMsg").textContent = `10가지 날씨를 모두 맞춰 별 ${score}개를 모았어요!`;
+        document.getElementById("endOverlay").classList.add("show");
+      } else {
+        render();
+      }
+    }, 850);
+  } else {
+    btn.classList.add("no");
+    fb.className = "feedback err";
+    fb.textContent = "이 날씨에는 조금 불편할 것 같아요. 다시 골라 볼까요?";
+    beep(210, 0.18, "triangle");
+  }
+}
+
+document.getElementById("retryBtn").onclick = () => {
+  idx = 0; score = 0;
+  document.getElementById("endOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

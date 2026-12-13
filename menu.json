@@ -4,6 +4,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-shape-shadow-museum",
+        "title": "🎮 도형 그림자 쏙! 모양 박물관",
+        "path": "jangyoon-shape-shadow-museum/index.html"
+      },
+      {
+        "id": "jangyoon-weather-clothes-closet",
+        "title": "🎮 날씨 옷장 척척! 계절 옷 입히기",
+        "path": "jangyoon-weather-clothes-closet/index.html"
+      },
+      {
         "id": "jangyoon-skip-count-frog-pond",
         "title": "🎮 2씩 5씩 폴짝! 개구리 연잎 점프",
         "path": "jangyoon-skip-count-frog-pond/index.html"
