@@ -2084,6 +2084,16 @@
     "label": "퍼즐",
     "items": [
       {
+        "id": "picture-difference",
+        "title": "그림 탐정단 · 틀린그림찾기",
+        "path": "picture-difference/index.html"
+      },
+      {
+        "id": "picture-hidden",
+        "title": "그림 탐정단 · 숨은그림찾기",
+        "path": "picture-hidden/index.html"
+      },
+      {
         "id": "ubongo",
         "label": "🔶 우봉고",
         "path": "ubongo/index.html"

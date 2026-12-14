@@ -1,5 +1,29 @@
 [
   {
+    "id": "picture-difference",
+    "title": "Picture Detectives · Spot the Difference",
+    "title_ko": "그림 탐정단 · 틀린그림찾기",
+    "description": "두 그림에서 달라진 곳을 찾아보세요. 시간이 다 되면 동전을 넣고 이어가요.",
+    "category": "그림 퍼즐",
+    "collections": [],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "picture-difference/thumb.svg",
+    "path": "picture-difference/index.html"
+  },
+  {
+    "id": "picture-hidden",
+    "title": "Picture Detectives · Hidden Objects",
+    "title_ko": "그림 탐정단 · 숨은그림찾기",
+    "description": "작은 단서 그림을 보고 물건을 찾아보세요. 돋보기로 확대하면 더 잘 보여요.",
+    "category": "그림 퍼즐",
+    "collections": [],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "picture-hidden/thumb.svg",
+    "path": "picture-hidden/index.html"
+  },
+  {
     "id": "apex-drive",
     "title": "APEX DRIVE",
     "title_ko": "에이펙스 드라이브",

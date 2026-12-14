@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>그림 탐정단 · 숨은그림찾기</title>
+<meta name="description" content="작은 단서 그림을 보고 물건을 찾아보세요. 돋보기로 확대하면 더 잘 보여요.">
+<meta property="og:title" content="그림 탐정단 · 숨은그림찾기">
+<meta property="og:description" content="작은 단서 그림을 보고 물건을 찾아보세요. 돋보기로 확대하면 더 잘 보여요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shinjaehyun20.github.io/jangyoon-s-game/picture-hidden/cover.jpg">
+<meta property="og:url" content="https://shinjaehyun20.github.io/jangyoon-s-game/picture-hidden/">
+<link rel="icon" href="thumb.svg">
+<link rel="stylesheet" href="../picture-difference/shared/style.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="cat" viewBox="0 0 92 82">
+<g stroke="#292533" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#ffa555" d="M9 48Q2 0 24 19L39 28 59 15Q72 8 70 40C87 71 59 76 41 76S1 72 9 48"/>
+<path fill="#fff3da" stroke="none" d="M27 73Q17 52 34 50Q42 40 48 50Q66 47 59 72Q44 77 27 73"/>
+<path fill="#e28d41" d="M24 12Q20 3 30 4T36 12"/>
+<path fill="#ffc34d" d="M12 40Q9 10 34 9T67 29L39 35Z"/>
+<path fill="#ed8248" d="M24 37Q23 16 34 9Q45 10 50 31Z"/>
+<path fill="#ffe18c" d="M15 39Q61 17 73 30Q81 41 15 39Z"/>
+<path d="M23 47v5m12 6q4 6 8 0m-6-3h4M6 54l9 2M5 63l10-2" fill="none"/>
+<path stroke-width="11" d="M70 62 84 77"/><path stroke="#ff8055" stroke-width="5" d="M70 62 84 77"/>
+<circle cx="59" cy="50" r="19" fill="#64b3ab"/><circle cx="59" cy="50" r="14" fill="#dcfffb" stroke-width="2.7"/><ellipse cx="56" cy="50" rx="3" ry="5"/><path d="M62 42 66 46" stroke="white" stroke-width="4"/>
+</g></symbol>
+<symbol id="bomb" viewBox="0 0 60 60">
+<path d="M37 23Q32 4 49 11" fill="none" stroke="#fcaf54" stroke-width="4"/>
+<path fill="#ff6550" stroke="#ffd66a" stroke-width="2" d="m49 7 5-5-1 7 6 3-7 1-1 7-4-6-6 1 4-6-3-5Z"/>
+<g stroke="#201f30" stroke-width="2"><path fill="#818198" d="m27 21 2-9 14 5-3 8"/><circle fill="#454359" cx="26" cy="36" r="21"/></g>
+<path stroke="#aaa8c2" stroke-width="4" stroke-linecap="round" fill="none" d="M11 34q1-7 8-9"/>
+<path d="m19 35 5 3m13-3-5 3m-7 8q3-4 6 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="coin" viewBox="0 0 32 32"><circle fill="#f79c21" cx="16" cy="16" r="14.5" stroke-width="2.5"/><circle fill="#ffdc4d" cx="15" cy="15" r="11.2" stroke-width="1.2"/><path d="m15 6 2.5 5.6 6 .7-4.4 4.3 1.2 6-5.3-3-5.3 3 1.2-6-4.4-4.3 6-.7Z" fill="#ba6318" stroke="none"/><path d="m7 11 3-3" stroke="#fff"/></symbol>
+<symbol id="hint" viewBox="0 0 24 24"><path fill="#fffacc" d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9Z"/><path d="M10 20h4m-3 3h2M9 9q0-3 3-4"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.8"/><path d="m16 16 6 6m-12-16v8m-4-4h8"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.8"/><path d="m16 16 6 6M6 10q0-4 4-4"/></symbol>
+<symbol id="diff" viewBox="0 0 24 24"><rect x="2" y="2" width="14" height="15" rx="3"/><rect fill="var(--face)" x="8" y="7" width="14" height="15" rx="3"/><path d="m11 17 3-3 2 2 3-4"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Zm14 1 5 5m0-5-5 5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" stroke-width="4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</defs></svg>
+<main>
+<header>
+<h1><a href="../index.html" aria-label="놀이터 홈으로" style="display:contents;color:inherit;text-decoration:none"><svg><use href="#cat"/></svg><span>그림 탐정단</span></a></h1>
+<nav><button id="difference" data-i="diff">틀린그림찾기</button><button id="hidden" data-i="search">숨은그림찾기</button></nav>
+<div class="tools"><button id="credit" title="동전 넣기 (5)" data-i="coin"><span id="coins">3</span><b>+</b></button><button id="sound" title="소리" data-i="audio"></button><button id="menuBtn" title="게임 메뉴" data-i="menu"></button></div>
+</header>
+<section class="hud">
+<div class="stage"><small id="stageNum"></small><h2 id="stageName"></h2></div>
+<div class="timer"><svg><use href="#bomb"/></svg><time>01:30</time><div class="track"><div id="gauge"></div></div></div>
+<div class="count"><div id="pips"></div><span id="found"></span></div>
+<button id="hintBtn" class="gold" data-i="hint">힌트 <span id="hints">3</span></button>
+<button id="zoomBtn" title="그림 확대 (Z)" data-i="zoom"></button><button data-i="menu" id="mini" title="메뉴"></button>
+</section>
+<section class="playfield">
+<div class="board" id="left"><canvas width="1536" height="1024" aria-label="원본 그림"></canvas></div>
+<div class="board" id="right"><canvas width="1536" height="1024" aria-label="달라진 그림"></canvas></div>
+<aside><h3 data-i="search">찾을 물건</h3><div id="items"></div></aside>
+</section>
+<footer><div class="scores"><div><small>SCORE</small><strong id="score"></strong></div><div><small>BEST</small><strong id="best"></strong></div></div>
+<div id="guide" aria-live="polite"></div><button class="primary" id="start"></button></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog><div id="content"></div></dialog>
+<script>window.firstHidden=true</script>
+<script src="../picture-difference/shared/scenes.js"></script><script src="../picture-difference/shared/game.js"></script><script src="../picture-difference/shared/controls.js"></script>
+</body></html>
