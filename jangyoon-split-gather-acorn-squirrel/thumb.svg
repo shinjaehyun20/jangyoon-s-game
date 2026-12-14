@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg113" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg113)"/>
+  <rect x="48" y="64" width="236" height="232" rx="28" fill="#FFFFFF" stroke="#22C55E" stroke-width="7"/>
+  <rect x="116" y="88" width="100" height="58" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="4"/>
+  <text x="166" y="127" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="900" fill="#78350F">9</text>
+  <line x1="166" y1="150" x2="110" y2="196" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+  <line x1="166" y1="150" x2="222" y2="196" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+  <rect x="68" y="198" width="84" height="62" rx="16" fill="#F0FDF4" stroke="#22C55E" stroke-width="4"/>
+  <text x="110" y="239" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="#166534">4</text>
+  <rect x="180" y="198" width="84" height="62" rx="16" fill="#FFF1F2" stroke="#F43F5E" stroke-width="4"/>
+  <text x="222" y="239" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="#E11D48">5</text>
+  <rect x="314" y="84" width="278" height="192" rx="28" fill="#FFFFFF" stroke="#D97706" stroke-width="6"/>
+  <text x="453" y="146" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="900" fill="#14532D">다람쥐 도토리</text>
+  <text x="453" y="188" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="900" fill="#D97706">가르기·모으기 숲</text>
+  <rect x="358" y="212" width="190" height="38" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+  <text x="453" y="238" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="900" fill="#166534">초1 수학 수의 분해·합성</text>
+</svg>

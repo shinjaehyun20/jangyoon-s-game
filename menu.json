@@ -35,6 +35,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-split-gather-acorn-squirrel",
+        "title": "🎮 다람쥐 도토리 가르기·모으기 숲",
+        "path": "jangyoon-split-gather-acorn-squirrel/index.html"
+      },
+      {
+        "id": "jangyoon-mimetic-word-forest-band",
+        "title": "🎮 폴짝폴짝 숲속 흉내말 음악대",
+        "path": "jangyoon-mimetic-word-forest-band/index.html"
+      },
+      {
         "id": "jangyoon-starlight-rpg",
         "title": "별빛 도토리 숲의 꼬마 용사",
         "path": "jangyoon-starlight-rpg/index.html"

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>폴짝폴짝 숲속 흉내말 음악대</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #EDE9FE 0%, #FCE7F3 52%, #FEF3C7 100%);
+    color: #1E1B4B;
+  }
+  .app {
+    width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px 16px;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 12px; border-radius: 14px; background: #FFFFFF;
+    border: 2px solid #C4B5FD; color: #5B21B6; font-weight: 800; font-size: 14px;
+    text-decoration: none; box-shadow: 0 3px 0 #DDD6FE;
+  }
+  .home-btn:active { transform: translateY(2px); box-shadow: none; }
+  .pill {
+    background: #FFFFFF; border: 2px solid #F9A8D4; border-radius: 14px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px; color: #9D174D;
+    box-shadow: 0 3px 0 #FBCFE8;
+  }
+  .header-title { text-align: center; margin-top: 2px; }
+  .header-title h1 { font-size: 21px; font-weight: 900; color: #312E81; letter-spacing: -0.02em; }
+  .header-title p { font-size: 13.5px; font-weight: 700; color: #6B21A8; margin-top: 2px; }
+  .stage {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; min-height: 0;
+  }
+  .scene-card {
+    background: #FFFFFF; border: 4px solid #A78BFA; border-radius: 28px;
+    padding: 18px 18px; width: 100%; max-width: 370px;
+    box-shadow: 0 10px 24px rgba(109, 40, 217, 0.14);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .type-chip {
+    padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 900;
+    background: #F3E8FF; color: #6B21A8; border: 2px solid #C084FC;
+  }
+  .emoji-stage {
+    width: 112px; height: 112px; border-radius: 26px;
+    background: #FAF5FF; border: 3px dashed #D8B4FE;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; animation: floaty 1.8s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .sentence-box {
+    font-size: 19px; font-weight: 900; line-height: 1.55; text-align: center;
+    color: #1E1B4B; word-break: keep-all;
+  }
+  .blank-slot {
+    display: inline-block; min-width: 96px; padding: 2px 10px; margin: 0 3px;
+    border-radius: 12px; background: #FFF1F2; border: 2.5px dashed #F43F5E;
+    color: #E11D48;
+  }
+  .blank-slot.filled {
+    background: #DCFCE7; border: 2.5px solid #16A34A; color: #166534;
+  }
+  .feedback { height: 26px; font-size: 16px; font-weight: 900; color: #6D28D9; text-align: center; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  .word-btn {
+    background: #FFFFFF; border: 3px solid #8B5CF6; border-radius: 20px;
+    padding: 16px 6px; font-size: 20px; font-weight: 900; color: #4C1D95;
+    box-shadow: 0 5px 0 #7C3AED; cursor: pointer; font-family: inherit;
+  }
+  .word-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #7C3AED; }
+  .word-btn.correct { background: #DCFCE7; border-color: #16A34A; color: #166534; box-shadow: 0 5px 0 #15803D; }
+  .word-btn.wrong { background: #FEE2E2; border-color: #EF4444; color: #991B1B; box-shadow: 0 5px 0 #DC2626; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(30, 27, 75, 0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: #FFFFFF; border-radius: 28px; border: 4px solid #A78BFA;
+    padding: 26px 22px; text-align: center; width: 100%; max-width: 340px;
+  }
+  .modal h2 { font-size: 25px; font-weight: 900; color: #312E81; margin-bottom: 8px; }
+  .modal p { font-size: 16px; font-weight: 700; color: #374151; margin-bottom: 18px; line-height: 1.5; }
+  .restart-btn {
+    width: 100%; padding: 14px; border-radius: 18px; border: none;
+    background: #7C3AED; color: #FFFFFF; font-size: 18px; font-weight: 900;
+    box-shadow: 0 5px 0 #5B21B6; cursor: pointer; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="pill" id="roundPill">연주 1 / 10</div>
+    <div class="pill" id="scorePill">🎵 0점</div>
+  </div>
+  <div class="header-title">
+    <h1>🎺 폴짝폴짝 숲속 흉내말 음악대</h1>
+    <p>문장에 꼭 어울리는 소리·모양 흉내말을 골라요!</p>
+  </div>
+  <div class="stage">
+    <div class="scene-card">
+      <div class="type-chip" id="typeChip">모양을 흉내 내는 말</div>
+      <div class="emoji-stage" id="emojiStage">🐸</div>
+      <div class="sentence-box" id="sentenceBox"></div>
+    </div>
+    <div class="feedback" id="feedback">빈칸에 들어갈 알맞은 흉내말을 눌러 주세요!</div>
+  </div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🎶 숲속 음악회 대성공!</h2>
+    <p id="finalText"></p>
+    <button class="restart-btn" id="restartBtn">한 번 더 연주하기</button>
+  </div>
+</div>
+<script>
+(() => {
+  const QUESTIONS = [
+    { kind: "모양을 흉내 내는 말", icon: "🐸", pre: "청개구리가 연못잎 위를", post: "뛰어올라요.", ans: "폴짝폴짝", opts: ["폴짝폴짝", "칙칙폭폭", "주룩주룩"] },
+    { kind: "모양을 흉내 내는 말", icon: "⭐", pre: "까만 밤하늘에 작은 별이", post: "빛나요.", ans: "반짝반짝", opts: ["반짝반짝", "엉금엉금", "보글보글"] },
+    { kind: "소리를 흉내 내는 말", icon: "🐥", pre: "노란 병아리가 엄마 닭을 따라", post: "울어요.", ans: "삐약삐약", opts: ["삐약삐약", "데구르르", "성큼성큼"] },
+    { kind: "모양을 흉내 내는 말", icon: "🐢", pre: "느림보 거북이가 모래 위를", post: "걸어가요.", ans: "엉금엉금", opts: ["엉금엉금", "깡충깡충", "쨍그랑"] },
+    { kind: "소리를 흉내 내는 말", icon: "🌧️", pre: "소나기가 창문 밖으로", post: "시원하게 내려요.", ans: "주룩주룩", opts: ["주룩주룩", "살금살금", "방긋방긋"] },
+    { kind: "모양을 흉내 내는 말", icon: "🐰", pre: "아기 토끼가 귀를", post: "세우고 소리를 들어요.", ans: "쫑긋쫑긋", opts: ["쫑긋쫑긋", "부릉부릉", "출렁출렁"] },
+    { kind: "소리를 흉내 내는 말", icon: "🥁", pre: "큰 북을 치면 숲속 가득", post: "울려 퍼져요.", ans: "둥둥둥", opts: ["둥둥둥", "사뿐사뿐", "반들반들"] },
+    { kind: "모양을 흉내 내는 말", icon: "🦋", pre: "노란 나비가 꽃밭 위를", post: "춤추듯 날아요.", ans: "훨훨", opts: ["훨훨", "우르르쾅", "보글보글"] },
+    { kind: "소리를 흉내 내는 말", icon: "🏞️", pre: "맑은 시냇물이 돌멩이 사이로", post: "흘러가요.", ans: "졸졸졸", opts: ["졸졸졸", "기우뚱", "동글동글"] },
+    { kind: "모양을 흉내 내는 말", icon: "😊", pre: "친구가 반갑게 손을 흔들며", post: "웃어요.", ans: "방긋방긋", opts: ["방긋방긋", "우당탕탕", "보슬보슬"] }
+  ];
+  let idx = 0, score = 0, locked = false;
+  const typeChip = document.getElementById("typeChip");
+  const emojiStage = document.getElementById("emojiStage");
+  const sentenceBox = document.getElementById("sentenceBox");
+  const choicesEl = document.getElementById("choices");
+  const feedbackEl = document.getElementById("feedback");
+  const roundPill = document.getElementById("roundPill");
+  const scorePill = document.getElementById("scorePill");
+  const overlay = document.getElementById("overlay");
+  const finalText = document.getElementById("finalText");
+
+  function beep(freqs, dur = 0.11) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime + i * dur);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i + 1) * dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * dur);
+        osc.stop(ctx.currentTime + (i + 1) * dur);
+      });
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function render() {
+    locked = false;
+    const q = QUESTIONS[idx];
+    roundPill.textContent = `연주 ${idx + 1} / ${QUESTIONS.length}`;
+    scorePill.textContent = `🎵 ${score}점`;
+    typeChip.textContent = q.kind;
+    emojiStage.textContent = q.icon;
+    sentenceBox.innerHTML = `${q.pre}<br><span class="blank-slot" id="blankSlot">? ? ?</span> ${q.post}`;
+    feedbackEl.textContent = "문장을 소리 내어 읽고 어울리는 말을 골라요!";
+    feedbackEl.style.color = "#6D28D9";
+    choicesEl.innerHTML = "";
+    shuffle(q.opts).forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "word-btn";
+      btn.textContent = opt;
+      btn.onclick = () => pick(btn, opt, q);
+      choicesEl.appendChild(btn);
+    });
+  }
+
+  function pick(btn, opt, q) {
+    if (locked) return;
+    if (opt === q.ans) {
+      locked = true;
+      score += 10;
+      scorePill.textContent = `🎵 ${score}점`;
+      btn.classList.add("correct");
+      const slot = document.getElementById("blankSlot");
+      slot.classList.add("filled");
+      slot.textContent = q.ans;
+      feedbackEl.textContent = `참 잘했어요! '${q.ans}' 넣으니 문장이 생생해졌어요!`;
+      feedbackEl.style.color = "#15803D";
+      beep([523, 659, 784, 1046], 0.09);
+      setTimeout(() => {
+        idx++;
+        if (idx >= QUESTIONS.length) {
+          finalText.textContent = `10곡 연주를 모두 마치고 ${score}점을 받았어요! 국어 표현력이 반짝반짝 빛나요!`;
+          overlay.classList.add("show");
+        } else {
+          render();
+        }
+      }, 920);
+    } else {
+      btn.classList.add("wrong");
+      feedbackEl.textContent = "그림 속 모습을 떠올리며 다른 말을 골라 볼까요?";
+      feedbackEl.style.color = "#DC2626";
+      beep([250, 190], 0.11);
+    }
+  }
+
+  function start() {
+    overlay.classList.remove("show");
+    idx = 0; score = 0;
+    render();
+  }
+  document.getElementById("restartBtn").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

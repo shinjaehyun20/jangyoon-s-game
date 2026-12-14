@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 408개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 410개.
 
-[![Games](https://img.shields.io/badge/games-408-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-410-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![408개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![410개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -27,7 +27,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 408개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 410개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -439,6 +439,8 @@
 | [에이펙스 드라이브 (apex-drive)](./apex-drive/index.html) | 한강의 노을과 강원 산길을 달려 보세요. 완주 포인트로 차를 꾸미고 PC 한 대에서 둘이 겨뤄요. | 3D 레이싱 |
 | [그림 탐정단 · 숨은그림찾기 (picture-hidden)](./picture-hidden/index.html) | 작은 단서 그림을 보고 물건을 찾아보세요. 돋보기로 확대하면 더 잘 보여요. | 그림 퍼즐 |
 | [그림 탐정단 · 틀린그림찾기 (picture-difference)](./picture-difference/index.html) | 두 그림에서 달라진 곳을 찾아보세요. 시간이 다 되면 동전을 넣고 이어가요. | 그림 퍼즐 |
+| [🎮 다람쥐 도토리 가르기·모으기 숲 (jangyoon-split-gather-acorn-squirrel)](./jangyoon-split-gather-acorn-squirrel/index.html) | 다람쥐의 도토리 창고에서 6부터 10까지의 도토리를 두 바구니로 가르기(분해)하거나 두 바구니의 도토리를 한 바구니로 모으기(합성)하며 빈칸에 알맞은 숫자를 골라 겨울 창고를 채우는 10라운드 초등 1학년 연산 기초 놀이입니다. | 어린이/아케이드 |
+| [🎮 폴짝폴짝 숲속 흉내말 음악대 (jangyoon-mimetic-word-forest-band)](./jangyoon-mimetic-word-forest-band/index.html) | 개구리가 연못잎 위를 '폴짝폴짝', 밤하늘 작은 별이 '반짝반짝', 맑은 시냇물이 '졸졸졸' 흐르는 등 숲속 장면 문장의 빈칸에 꼭 어울리는 소리·모양 흉내 내는 말을 골라 음악회를 완성하는 10라운드 초등 1학년 국어 표현 놀이입니다. | 어린이/아케이드 |
 
 </details>
 
@@ -614,6 +616,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-12)
+- 2026-12-15: [🎮 폴짝폴짝 숲속 흉내말 음악대](jangyoon-mimetic-word-forest-band/index.html), [🎮 다람쥐 도토리 가르기·모으기 숲](jangyoon-split-gather-acorn-squirrel/index.html) (총 410개)
+
 - 2026-12-14: [그림 탐정단 · 틀린그림찾기](picture-difference/index.html), [그림 탐정단 · 숨은그림찾기](picture-hidden/index.html), [에이펙스 드라이브](apex-drive/index.html), [무지개 구름섬 공방](jangyoon-cloud-island-3d/index.html), [별빛 도토리 숲의 꼬마 용사](jangyoon-starlight-rpg/index.html), [에테르 바스티온 3D](codex-aether-bastion/index.html), [에이펙스 라인 3D](apex-line-3d-drift/index.html), [밸러스트 파운드리](ballast-foundry/index.html), [🎮 초성 힌트 팡! 마술 모자 낱말 찾기](jangyoon-hangul-chosung-magic-hat/index.html), [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기](jangyoon-measure-length-worm-garden/index.html) (총 408개)
 
 - 2026-12-14: [에이펙스 드라이브](apex-drive/index.html), [무지개 구름섬 공방](jangyoon-cloud-island-3d/index.html), [별빛 도토리 숲의 꼬마 용사](jangyoon-starlight-rpg/index.html), [에테르 바스티온 3D](codex-aether-bastion/index.html), [에이펙스 라인 3D](apex-line-3d-drift/index.html), [밸러스트 파운드리](ballast-foundry/index.html), [🎮 초성 힌트 팡! 마술 모자 낱말 찾기](jangyoon-hangul-chosung-magic-hat/index.html), [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기](jangyoon-measure-length-worm-garden/index.html) (총 406개)

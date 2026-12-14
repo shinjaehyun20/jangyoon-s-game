@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>다람쥐 도토리 가르기·모으기 숲</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #FEF9C3 0%, #ECFDF5 58%, #DCFCE7 100%);
+    color: #1E293B;
+  }
+  .app {
+    width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px 16px;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .home-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 12px; border-radius: 14px; background: #FFFFFF;
+    border: 2px solid #86EFAC; color: #15803D; font-weight: 800; font-size: 14px;
+    text-decoration: none; box-shadow: 0 3px 0 #BBF7D0;
+  }
+  .home-btn:active { transform: translateY(2px); box-shadow: none; }
+  .pill {
+    background: #FFFFFF; border: 2px solid #FDE047; border-radius: 14px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px; color: #854D0E;
+    box-shadow: 0 3px 0 #FEF08A;
+  }
+  .header-title { text-align: center; margin-top: 2px; }
+  .header-title h1 { font-size: 21px; font-weight: 900; color: #14532D; letter-spacing: -0.02em; }
+  .header-title p { font-size: 13.5px; font-weight: 700; color: #3F6212; margin-top: 2px; }
+  .stage {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; min-height: 0;
+  }
+  .tree-card {
+    background: #FFFFFF; border: 4px solid #4ADE80; border-radius: 26px;
+    padding: 14px 16px; width: 100%; max-width: 360px;
+    box-shadow: 0 10px 22px rgba(22, 163, 74, 0.14);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .mode-badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 900;
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+  }
+  .bond-diagram {
+    width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .whole-box {
+    min-width: 120px; padding: 8px 16px; border-radius: 20px;
+    background: #FFFBEB; border: 3px solid #D97706; text-align: center;
+  }
+  .num-big { font-size: 28px; font-weight: 900; color: #78350F; line-height: 1.1; }
+  .acorn-dots { font-size: 15px; letter-spacing: 1px; min-height: 20px; margin-top: 2px; }
+  .branch-svg { width: 180px; height: 28px; }
+  .parts-row { display: flex; justify-content: center; gap: 22px; width: 100%; }
+  .part-box {
+    flex: 1; max-width: 132px; padding: 8px 10px; border-radius: 20px;
+    background: #F0FDF4; border: 3px solid #22C55E; text-align: center;
+  }
+  .target-box {
+    background: #FFF1F2 !important; border: 3px dashed #F43F5E !important;
+  }
+  .target-box .num-big { color: #E11D48; }
+  .target-box.solved {
+    background: #DCFCE7 !important; border: 3px solid #16A34A !important;
+  }
+  .target-box.solved .num-big { color: #166534; }
+  .feedback { height: 26px; font-size: 16px; font-weight: 900; color: #15803D; text-align: center; }
+  .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+  .choice-btn {
+    background: #FFFBEB; border: 3px solid #D97706; border-radius: 20px;
+    padding: 15px 4px; font-size: 26px; font-weight: 900; color: #78350F;
+    box-shadow: 0 5px 0 #B45309; cursor: pointer; font-family: inherit;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #B45309; }
+  .choice-btn.correct { background: #DCFCE7; border-color: #16A34A; color: #166534; box-shadow: 0 5px 0 #15803D; }
+  .choice-btn.wrong { background: #FEE2E2; border-color: #EF4444; color: #991B1B; box-shadow: 0 5px 0 #DC2626; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(20, 83, 45, 0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: #FFFFFF; border-radius: 28px; border: 4px solid #4ADE80;
+    padding: 26px 22px; text-align: center; width: 100%; max-width: 340px;
+  }
+  .modal h2 { font-size: 25px; font-weight: 900; color: #14532D; margin-bottom: 8px; }
+  .modal p { font-size: 16px; font-weight: 700; color: #374151; margin-bottom: 18px; line-height: 1.5; }
+  .restart-btn {
+    width: 100%; padding: 14px; border-radius: 18px; border: none;
+    background: #16A34A; color: #FFFFFF; font-size: 18px; font-weight: 900;
+    box-shadow: 0 5px 0 #15803D; cursor: pointer; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="pill" id="roundPill">단계 1 / 10</div>
+    <div class="pill" id="scorePill">🌰 0점</div>
+  </div>
+  <div class="header-title">
+    <h1>🐿️ 다람쥐 도토리 가르기·모으기 숲</h1>
+    <p>빈 바구니에 들어갈 도토리 개수를 골라 주세요!</p>
+  </div>
+  <div class="stage">
+    <div class="tree-card">
+      <div class="mode-badge" id="modeBadge">도토리 가르기</div>
+      <div class="bond-diagram" id="diagram"></div>
+    </div>
+    <div class="feedback" id="feedback">도토리를 세어 알맞은 숫자를 눌러요!</div>
+  </div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🐿️ 겨울 도토리 창고 완성!</h2>
+    <p id="finalText"></p>
+    <button class="restart-btn" id="restartBtn">다시 도토리 모으기</button>
+  </div>
+</div>
+<script>
+(() => {
+  const ROUNDS = [
+    { mode: "split", whole: 6, left: 2, right: 4, hide: "right" },
+    { mode: "gather", whole: 7, left: 3, right: 4, hide: "whole" },
+    { mode: "split", whole: 8, left: 5, right: 3, hide: "right" },
+    { mode: "gather", whole: 9, left: 4, right: 5, hide: "whole" },
+    { mode: "split", whole: 7, left: 2, right: 5, hide: "left" },
+    { mode: "gather", whole: 10, left: 6, right: 4, hide: "whole" },
+    { mode: "split", whole: 9, left: 7, right: 2, hide: "right" },
+    { mode: "gather", whole: 8, left: 2, right: 6, hide: "whole" },
+    { mode: "split", whole: 10, left: 3, right: 7, hide: "left" },
+    { mode: "split", whole: 10, left: 5, right: 5, hide: "right" }
+  ];
+  let idx = 0, score = 0, locked = false;
+  const diagram = document.getElementById("diagram");
+  const modeBadge = document.getElementById("modeBadge");
+  const choicesEl = document.getElementById("choices");
+  const feedbackEl = document.getElementById("feedback");
+  const roundPill = document.getElementById("roundPill");
+  const scorePill = document.getElementById("scorePill");
+  const overlay = document.getElementById("overlay");
+  const finalText = document.getElementById("finalText");
+
+  function beep(freqs, dur = 0.11) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime + i * dur);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (i + 1) * dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * dur);
+        osc.stop(ctx.currentTime + (i + 1) * dur);
+      });
+    } catch (e) {}
+  }
+
+  function acorns(n) { return "🌰".repeat(n); }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function makeChoices(ans) {
+    const s = new Set([ans]);
+    [ans - 2, ans - 1, ans + 1, ans + 2, 10 - ans].forEach(v => {
+      if (v >= 1 && v <= 10 && s.size < 4) s.add(v);
+    });
+    let fill = 2;
+    while (s.size < 4) { s.add(fill++); }
+    return shuffle(Array.from(s));
+  }
+
+  function render() {
+    locked = false;
+    const q = ROUNDS[idx];
+    const ans = q[q.hide];
+    roundPill.textContent = `단계 ${idx + 1} / ${ROUNDS.length}`;
+    scorePill.textContent = `🌰 ${score}점`;
+    modeBadge.textContent = q.mode === "split" ? `✂️ ${q.whole}을 둘로 가르기` : `🧺 두 바구니를 하나로 모으기`;
+    feedbackEl.textContent = q.mode === "split"
+      ? `${q.whole}개 중에서 남은 바구니에는 몇 개가 들어갈까요?`
+      : `${q.left}개와 ${q.right}개를 모으면 모두 몇 개일까요?`;
+    feedbackEl.style.color = "#15803D";
+
+    const wBox = `<div class="whole-box ${q.hide === 'whole' ? 'target-box' : ''}" id="box-whole">
+      <div class="num-big">${q.hide === 'whole' ? '?' : q.whole}</div>
+      <div class="acorn-dots">${q.hide === 'whole' ? '🐿️ 몇 개?' : acorns(q.whole)}</div>
+    </div>`;
+    const lBox = `<div class="part-box ${q.hide === 'left' ? 'target-box' : ''}" id="box-left">
+      <div class="num-big">${q.hide === 'left' ? '?' : q.left}</div>
+      <div class="acorn-dots">${q.hide === 'left' ? '🐿️ 몇 개?' : acorns(q.left)}</div>
+    </div>`;
+    const rBox = `<div class="part-box ${q.hide === 'right' ? 'target-box' : ''}" id="box-right">
+      <div class="num-big">${q.hide === 'right' ? '?' : q.right}</div>
+      <div class="acorn-dots">${q.hide === 'right' ? '🐿️ 몇 개?' : acorns(q.right)}</div>
+    </div>`;
+    const svg = `<svg class="branch-svg" viewBox="0 0 180 28">
+      <line x1="90" y1="2" x2="36" y2="26" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+      <line x1="90" y1="2" x2="144" y2="26" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+    </svg>`;
+
+    diagram.innerHTML = q.mode === "split"
+      ? `${wBox}${svg}<div class="parts-row">${lBox}${rBox}</div>`
+      : `<div class="parts-row">${lBox}${rBox}</div><svg class="branch-svg" viewBox="0 0 180 28"><line x1="36" y1="2" x2="90" y2="26" stroke="#D97706" stroke-width="4" stroke-linecap="round"/><line x1="144" y1="2" x2="90" y2="26" stroke="#D97706" stroke-width="4" stroke-linecap="round"/></svg>${wBox}`;
+
+    choicesEl.innerHTML = "";
+    makeChoices(ans).forEach(num => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.textContent = num;
+      btn.onclick = () => pick(btn, num, ans, q);
+      choicesEl.appendChild(btn);
+    });
+  }
+
+  function pick(btn, num, ans, q) {
+    if (locked) return;
+    if (num === ans) {
+      locked = true;
+      score += 10;
+      scorePill.textContent = `🌰 ${score}점`;
+      btn.classList.add("correct");
+      const targetBox = document.getElementById(`box-${q.hide}`);
+      targetBox.classList.add("solved");
+      targetBox.innerHTML = `<div class="num-big">${ans}</div><div class="acorn-dots">${acorns(ans)}</div>`;
+      feedbackEl.textContent = `정답이에요! ${q.left}와 ${q.right}가 만나 ${q.whole}이 되었어요!`;
+      feedbackEl.style.color = "#15803D";
+      beep([523, 659, 784], 0.11);
+      setTimeout(() => {
+        idx++;
+        if (idx >= ROUNDS.length) {
+          finalText.textContent = `10문제를 모두 맞혀 총 ${score}점을 모았어요! 가르기와 모으기 대장 다람쥐예요!`;
+          overlay.classList.add("show");
+        } else {
+          render();
+        }
+      }, 900);
+    } else {
+      btn.classList.add("wrong");
+      feedbackEl.textContent = "도토리 알갱이 개수를 다시 천천히 세어 볼까요?";
+      feedbackEl.style.color = "#DC2626";
+      beep([250, 195], 0.11);
+    }
+  }
+
+  function start() {
+    overlay.classList.remove("show");
+    idx = 0; score = 0;
+    render();
+  }
+  document.getElementById("restartBtn").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>
