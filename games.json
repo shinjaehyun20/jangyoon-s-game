@@ -1,5 +1,83 @@
 [
   {
+    "id": "apex-drive",
+    "title": "APEX DRIVE",
+    "title_ko": "에이펙스 드라이브",
+    "description": "한강의 노을과 강원 산길을 달려 보세요. 완주 포인트로 차를 꾸미고 PC 한 대에서 둘이 겨뤄요.",
+    "category": "3D 레이싱",
+    "collections": [
+      "family"
+    ],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "apex-drive/thumb.svg",
+    "path": "apex-drive/index.html"
+  },
+  {
+    "id": "jangyoon-cloud-island-3d",
+    "title": "Rainbow Cloud Island",
+    "title_ko": "무지개 구름섬 공방",
+    "description": "구름 위에 나만의 마을을 만들고 동물 친구들과 숨은 보물을 찾아보세요.",
+    "category": "3D 만들기",
+    "collections": [],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "jangyoon-cloud-island-3d/thumb.svg",
+    "path": "jangyoon-cloud-island-3d/index.html"
+  },
+  {
+    "id": "jangyoon-starlight-rpg",
+    "title": "Starlight Acorn Forest",
+    "title_ko": "별빛 도토리 숲의 꼬마 용사",
+    "description": "다람쥐와 떠나는 숲속 모험! 낱말과 덧셈 퍼즐을 풀어 먹구름을 걷어 주세요.",
+    "category": "동화 모험",
+    "collections": [
+      "study"
+    ],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "jangyoon-starlight-rpg/thumb.svg",
+    "path": "jangyoon-starlight-rpg/index.html"
+  },
+  {
+    "id": "codex-aether-bastion",
+    "title": "Aether Bastion 3D",
+    "title_ko": "에테르 바스티온 3D",
+    "description": "세 전장 중 하나를 골라 일곱 종류의 방어탑을 세우고 에테르 코어를 지켜요.",
+    "category": "3D 전략",
+    "collections": [],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "codex-aether-bastion/thumb.svg",
+    "path": "codex-aether-bastion/index.html"
+  },
+  {
+    "id": "apex-line-3d-drift",
+    "title": "Apex Line 3D",
+    "title_ko": "에이펙스 라인 3D",
+    "description": "코너에서 미끄러지듯 방향을 바꿔 보세요. 지난번 내 차와 달리며 기록을 단축해요.",
+    "category": "3D 타임어택",
+    "collections": [],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "apex-line-3d-drift/thumb.svg",
+    "path": "apex-line-3d-drift/index.html"
+  },
+  {
+    "id": "ballast-foundry",
+    "title": "Ballast Foundry",
+    "title_ko": "밸러스트 파운드리",
+    "description": "판을 기울여 무게가 다른 구슬을 옮겨요. 마찰과 자석의 힘으로 길을 열어 보세요.",
+    "category": "3D 물리 퍼즐",
+    "collections": [
+      "puzzle"
+    ],
+    "spotlight": true,
+    "created": "2026-12-14",
+    "thumbnail": "ballast-foundry/thumb.svg",
+    "path": "ballast-foundry/index.html"
+  },
+  {
     "id": "jangyoon-hangul-chosung-magic-hat",
     "number": "#112",
     "title": "초성 힌트 팡! 마술 모자 낱말 찾기",

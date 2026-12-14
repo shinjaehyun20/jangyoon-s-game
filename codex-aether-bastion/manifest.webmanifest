@@ -1,0 +1,32 @@
+{
+  "id": "/jangyoon-s-game/codex-aether-bastion/",
+  "name": "Aether Bastion 3D",
+  "short_name": "Aether Bastion",
+  "description": "세 전장의 균열을 봉쇄하는 3D 타워 디펜스.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1e1b",
+  "theme_color": "#172821",
+  "icons": [
+    {
+      "src": "./icons/aether-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/aether-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/aether-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

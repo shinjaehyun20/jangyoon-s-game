@@ -309,3 +309,75 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+:root{--game-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='44' viewBox='0 0 54 44'%3E%3Cpath fill='%2379f0cc' d='M11 6Q4 9 2 29Q1 43 11 39L20 31H34L43 39Q54 43 52 29Q50 9 43 6Q37 3 27 6Q17 3 11 6'/%3E%3Cpath stroke='%23091c2a' stroke-linecap='round' stroke-width='4' d='M12 19H22M17 14V24'/%3E%3Ccircle cx='34' cy='21' r='3' fill='%23091c2a'/%3E%3Ccircle cx='41' cy='15' r='3' fill='%23091c2a'/%3E%3C/svg%3E")}
+
+/* 장윤이 게임 놀이터 */
+:root {--text-muted:#bac4d9;--text-dim:#b8c6dc;--accent:#83d9ff;--card:#151e33;--border:#ffffff17}
+body {background:radial-gradient(ellipse at 58% 0,#19254a 0,transparent 700px),#0a1020}
+.container {max-width:1460px;grid-template-columns:228px minmax(0,1fr);padding:28px 3.4vw;gap:2.2vw}
+.sidebar {max-height:calc(100dvh - 46px);overflow:auto;scrollbar-color:#364467 transparent;scrollbar-width:thin;padding:18px 15px;background:#10182a;border-radius:18px}
+.menu-section{margin:0 0 12px}.menu-section-title{cursor:pointer;color:#e6edf9;font-size:15px;padding:7px 2px}
+.menu-items a{line-height:1.5;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;color:#aebed9}
+.sidebar-title{font-size:16px;letter-spacing:0;color:#92e9cc}
+.content-header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 20px}
+.content-title{font-size:clamp(21px,2vw,32px);letter-spacing:-.055em;color:#fff;margin:0;display:flex;align-items:center;gap:10px}
+.content-title:before{content:'';background:var(--game-mark) center/contain no-repeat;width:1.6em;height:1.5em;transform:rotate(-7deg)}
+.content-sub{font-size:14px;font-weight:700;color:#91a6cd}
+.arcade-search{margin-left:auto;max-width:240px;width:27%;height:44px;border:1px solid #ffffff26;background:#080e2199;color:white;font-size:15px;border-radius:24px;padding:0 17px;box-sizing:border-box}
+.arcade-search::placeholder{color:#a5b4cd}
+.feature{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:#11142b;box-shadow:0 8px 36px #0002;display:flex;align-items:center;min-height:clamp(286px,25vw,375px)}
+.feature[hidden]{display:none}
+.feature-art{position:absolute;inset:0 0 0 28%;background-size:cover;background-position:center;z-index:-2}
+.feature-art.drive{background-image:url('apex-drive/drive-sky.webp');background-position:center 56%}
+.drive:after{content:'';position:absolute;background:url('apex-drive/drive-car.webp') no-repeat center/contain;width:84%;height:88%;right:3%;bottom:-4%;filter:drop-shadow(0 15px 8px #06040acc)}
+.feature:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#11142b 0%,#11142b 28%,#13152cee 31%,transparent 61%),linear-gradient(transparent 70%,#04081c55)}
+.feature-body{padding:3% 0 3.6% 4%;width:44%}
+.feature-label{color:#79f0cc;font-weight:800;font-size:14px;white-space:pre}
+.feature h2{font-size:clamp(25px,2.7vw,43px);letter-spacing:-.055em;margin:.25em 0 .36em;word-break:keep-all;line-height:1.21}
+.feature p{font-size:clamp(14px,1.1vw,17px);line-height:1.62;color:#d8e2f4;max-width:23em;width:91%;word-break:keep-all;margin:0 0 1.5em}
+.feature-play{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:14px;color:#041c25;background:#79f0cc;text-decoration:none;font-weight:850;gap:11px;box-shadow:0 4px 12px #08123144}
+.feature-play:before{content:'';width:0;height:0;border-width:7px 0 7px 11px;border-style:solid;border-color:transparent transparent transparent currentColor}
+.feature-pager{position:absolute;bottom:13px;right:16px;border-radius:40px;display:flex;align-items:center;gap:4px;background:#0a1125cf;color:white;font:700 13px system-ui}
+.feature-pager button{background:transparent;border:0;min-height:44px;width:44px;font:24px/1 Arial;color:white;cursor:pointer;border-radius:50%}
+.feature-pager button:hover{background:#ffffff25}
+.arcade-filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 24px}
+.arcade-filters button{background:#172239;color:#d9e2f3;font:inherit;font-size:14px;font-weight:700;padding:0 17px;min-height:44px;border:1px solid #ffffff12;border-radius:30px;cursor:pointer;white-space:nowrap}
+.arcade-filters button[aria-pressed=true]{color:#0a172d;background:#fff}
+.arcade-filters button:hover,.feature-play:hover{filter:brightness(1.22)}
+.results-title{font-size:20px;letter-spacing:-.035em;margin:0 0 15px}
+.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.game-tile{border-radius:17px}
+.game-description{font-size:14px;line-height:1.55;word-break:keep-all}
+.game-title{line-height:1.4;letter-spacing:-.025em;word-break:keep-all}
+.game-thumbnail img{width:100%;height:100%;object-fit:cover;display:block}
+.highlight .game-description{display:block;overflow:visible}
+.type-label{display:inline-block;color:#92e9dc;font-weight:750;font-size:12px;margin-bottom:6px}
+:focus-visible{outline:3px solid #ffd274;outline-offset:2px}
+@media(max-width:1150px){.game-grid{gap:12px}.container{grid-template-columns:200px minmax(0,1fr);padding:22px 2vw}.game-info{padding:13px}.feature p{font-size:14px}.feature-body{width:48%}.arcade-filters button{padding:0 12px}}
+@media(max-width:900px){
+ .container{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px 3vw}
+ .menu-toggle{position:absolute;top:16px;right:3vw;font-size:0;width:44px;min-height:44px;padding:0;text-align:center;z-index:3;border-radius:12px}
+ .menu-toggle:after{content:'☰';font-size:19px}.menu-toggle[aria-expanded=true]:after{content:'×'}
+ .sidebar.is-open{position:absolute;top:67px;right:3vw;width:min(370px,94vw);z-index:10;box-shadow:0 18px 40px #050918a8}
+ .content-header{min-height:44px;padding-right:56px;margin-bottom:13px;gap:8px}
+ .feature-body{width:49%}.feature h2{font-size:25px}.game-title{font-size:16px}
+}
+@media(max-width:720px){
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .content-header{padding:0}.content-title{margin-right:3px;min-height:44px;font-size:21px}.content-sub{font-size:12px}
+ .arcade-search{width:100%;max-width:none;margin:3px 0 0}
+ .feature{display:block;border-radius:18px;min-height:0;padding-top:41%}
+ .feature-art{inset:0 0 auto 0;height:auto;aspect-ratio:1.96}
+ .drive:after{width:88%;right:5.5%;bottom:-7%}
+ .feature:before{background:linear-gradient(transparent 32%,#11142b 48%);height:105%;top:0}
+ .feature-body{padding:2.5% 5% 5%;width:100%;text-shadow:0 1px 4px #080922}
+ .feature h2{font-size:24px}.feature-label{font-size:12px}
+ .feature p{margin:0 0 .9em;max-width:none;width:100%;line-height:1.48;font-size:14px}
+ .feature-play{font-size:14px;text-shadow:none;min-height:44px;padding:0 16px}
+ .feature-pager{bottom:4.8%;right:4%;background:#212944}
+ .arcade-filters{gap:6px;margin:16px 0 18px}.arcade-filters button{flex:1;padding:0 10px;font-size:13px}
+ .game-info{padding:11px}.game-title{font-size:15px}.game-description{line-height:1.52;font-size:13px}
+ .game-tile{border-radius:12px}.results-title{font-size:17px}
+}
+@media(max-width:360px){.content-title{font-size:18px}.game-grid{grid-template-columns:1fr}.feature-pager button{width:36px}}

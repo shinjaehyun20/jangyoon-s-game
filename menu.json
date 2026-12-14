@@ -1,8 +1,44 @@
 [
   {
+    "id": "3d",
+    "label": "3D 게임",
+    "items": [
+      {
+        "id": "apex-drive",
+        "title": "에이펙스 드라이브",
+        "path": "apex-drive/index.html"
+      },
+      {
+        "id": "jangyoon-cloud-island-3d",
+        "title": "무지개 구름섬 공방",
+        "path": "jangyoon-cloud-island-3d/index.html"
+      },
+      {
+        "id": "codex-aether-bastion",
+        "title": "에테르 바스티온 3D",
+        "path": "codex-aether-bastion/index.html"
+      },
+      {
+        "id": "apex-line-3d-drift",
+        "title": "에이펙스 라인 3D",
+        "path": "apex-line-3d-drift/index.html"
+      },
+      {
+        "id": "ballast-foundry",
+        "title": "밸러스트 파운드리",
+        "path": "ballast-foundry/index.html"
+      }
+    ]
+  },
+  {
     "id": "kids",
     "label": "어린이 추천",
     "items": [
+      {
+        "id": "jangyoon-starlight-rpg",
+        "title": "별빛 도토리 숲의 꼬마 용사",
+        "path": "jangyoon-starlight-rpg/index.html"
+      },
       {
         "id": "jangyoon-measure-length-worm-garden",
         "title": "🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기",

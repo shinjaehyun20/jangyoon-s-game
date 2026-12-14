@@ -152,7 +152,7 @@ def sync_all():
                 # 총 N개 카운터만 최신화
                 def replace_count(m):
                     block = m.group(0)
-                    return re.sub(r'\(총 \d+개\)', f'(총 {count_str}개)', block)
+                    return re.sub(r'\(총 \d+개\)', f'(총 {count_str}개)', block, count=1)
                 readme = re.sub(r'## 최근 변경사항 \(\d{4}-\d{2}\).*?(?=\n## |\Z)', replace_count, readme, count=1, flags=re.DOTALL)
 
         # 전체 게임 목록 표 (<details>) 1:1 동기화
@@ -166,7 +166,7 @@ def sync_all():
             gid = g.get("id", "")
             path = g.get("path", "")
             desc = g.get("description", "")
-            cat = "어린이/아케이드"
+            cat = g["category"] if g.get("spotlight") else "어린이/아케이드"
             table_rows.append(f"| [{t_ko} ({gid})](./{path}) | {desc} | {cat} |\n")
         
         table_rows.append("\n</details>")

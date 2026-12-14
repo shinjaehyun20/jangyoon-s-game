@@ -1,18 +1,20 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 400개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 406개.
 
-[![Games](https://img.shields.io/badge/games-400-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-406-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![400개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![406개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
 | 골라 시작하기 | 대표 경험 | 입력 방식 |
 | --- | --- | --- |
+| [3D 게임](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d) | 한강 레이싱, 구름섬 만들기, 에테르 요새 방어 | 터치 · 키보드 |
+| [아빠랑 함께](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family) | 에이펙스 드라이브 화면 분할 대전 | PC 한 대에서 WASD와 방향키 |
 | 모험·액션 | 터널 달리기, 종이비행기, 미니골프 | 탭 · 스와이프 |
 | 학습·인지 | 한글, 숫자, 기억, 순서 | 키보드 · 선택 |
 | 만들기·창의 | 케이크, 레일, 색칠 | 드래그 · 그리기 |
@@ -25,7 +27,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 400개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 406개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -429,6 +431,12 @@
 | [🎮 날씨 옷장 척척! 계절 옷 입히기 (jangyoon-weather-clothes-closet)](./jangyoon-weather-clothes-closet/index.html) | 창밖의 비·눈·폭염·찬 바람 등 계절과 날씨 카드를 읽고 우비와 장화, 패딩과 목도리, 밀짚모자 등 상황에 꼭 맞는 옷차림과 준비물을 옷장에서 골라 입혀 주는 10라운드 생활 판단 놀이입니다. | 어린이/아케이드 |
 | [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기 (jangyoon-measure-length-worm-garden)](./jangyoon-measure-length-worm-garden/index.html) | 나뭇잎 눈금자 위에 놓인 초록·분홍 애벌레와 연필·크레파스의 단위 눈금 칸 수를 세어 어느 쪽이 몇 칸 더 긴지·짧은지 비교하고 정답 카드를 터치해 맞히는 10라운드 초등 1학년 길이 비교 수학 놀이입니다. | 어린이/아케이드 |
 | [🎮 초성 힌트 팡! 마술 모자 낱말 찾기 (jangyoon-hangul-chosung-magic-hat)](./jangyoon-hangul-chosung-magic-hat/index.html) | 마술 모자에서 튀어나온 초성 자음 카드(예: ㄴㅁ, ㅌㄲ, 우산 ㅇㅅ)와 쉬운 뜻 설명 힌트를 함께 읽고 알맞은 한글 낱말 카드를 골라 별 보상을 모으는 10라운드 초등 1학년 국어 어휘 놀이입니다. | 어린이/아케이드 |
+| [밸러스트 파운드리 (ballast-foundry)](./ballast-foundry/index.html) | 판을 기울여 무게가 다른 구슬을 옮겨요. 마찰과 자석의 힘으로 길을 열어 보세요. | 3D 물리 퍼즐 |
+| [에이펙스 라인 3D (apex-line-3d-drift)](./apex-line-3d-drift/index.html) | 코너에서 미끄러지듯 방향을 바꿔 보세요. 지난번 내 차와 달리며 기록을 단축해요. | 3D 타임어택 |
+| [에테르 바스티온 3D (codex-aether-bastion)](./codex-aether-bastion/index.html) | 세 전장 중 하나를 골라 일곱 종류의 방어탑을 세우고 에테르 코어를 지켜요. | 3D 전략 |
+| [별빛 도토리 숲의 꼬마 용사 (jangyoon-starlight-rpg)](./jangyoon-starlight-rpg/index.html) | 다람쥐와 떠나는 숲속 모험! 낱말과 덧셈 퍼즐을 풀어 먹구름을 걷어 주세요. | 동화 모험 |
+| [무지개 구름섬 공방 (jangyoon-cloud-island-3d)](./jangyoon-cloud-island-3d/index.html) | 구름 위에 나만의 마을을 만들고 동물 친구들과 숨은 보물을 찾아보세요. | 3D 만들기 |
+| [에이펙스 드라이브 (apex-drive)](./apex-drive/index.html) | 한강의 노을과 강원 산길을 달려 보세요. 완주 포인트로 차를 꾸미고 PC 한 대에서 둘이 겨뤄요. | 3D 레이싱 |
 
 </details>
 
@@ -604,7 +612,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-12)
-- 2026-12-14: [🎮 초성 힌트 팡! 마술 모자 낱말 찾기](jangyoon-hangul-chosung-magic-hat/index.html), [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기](jangyoon-measure-length-worm-garden/index.html) (총 400개)
+- 2026-12-14: [에이펙스 드라이브](apex-drive/index.html), [무지개 구름섬 공방](jangyoon-cloud-island-3d/index.html), [별빛 도토리 숲의 꼬마 용사](jangyoon-starlight-rpg/index.html), [에테르 바스티온 3D](codex-aether-bastion/index.html), [에이펙스 라인 3D](apex-line-3d-drift/index.html), [밸러스트 파운드리](ballast-foundry/index.html), [🎮 초성 힌트 팡! 마술 모자 낱말 찾기](jangyoon-hangul-chosung-magic-hat/index.html), [🎮 어느 쪽이 더 길까? 꼬물꼬물 애벌레 길이 재기](jangyoon-measure-length-worm-garden/index.html) (총 406개)
+
 
 - 2026-12-13: [🎮 날씨 옷장 척척! 계절 옷 입히기](jangyoon-weather-clothes-closet/index.html), [🎮 도형 그림자 쏙! 모양 박물관](jangyoon-shape-shadow-museum/index.html) (총 398개)
 

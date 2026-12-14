@@ -67,7 +67,11 @@
     const thumb = document.createElement('div');
     thumb.className = 'game-thumbnail';
     if (game.thumbnail) {
-      thumb.style.backgroundImage = `url('${encodeURI(game.thumbnail)}')`;
+      const picture = element('img');
+      picture.src = game.thumbnail;
+      picture.loading = game.spotlight ? 'eager' : 'lazy';
+      picture.alt = '';
+      thumb.append(picture);
     } else {
       thumb.classList.add('no-thumb');
       thumb.textContent = (game.title_ko || game.title || '?').charAt(0);
@@ -84,6 +88,10 @@
     desc.className = 'game-description';
     desc.textContent = game.description || '';
 
+    if (game.spotlight) {
+      tile.classList.add('highlight');
+      info.append(element('span','type-label',game.category + (game.collections.includes('family') ? ' · PC 2인' : '')));
+    }
     info.appendChild(title);
     info.appendChild(desc);
     tile.appendChild(thumb);
@@ -130,12 +138,13 @@
     if (!Array.isArray(menu) || menu.length === 0) return;
 
     menu.forEach(section => {
-      const wrap = document.createElement('div');
+      const wrap = document.createElement('details');
+      wrap.open = section.id === '3d';
       wrap.className = 'menu-section';
       if (section.label) {
-        const h = document.createElement('h4');
+        const h = document.createElement('summary');
         h.className = 'menu-section-title';
-        h.textContent = section.label;
+        h.textContent = section.label + ' · ' + section.items.length;
         wrap.appendChild(h);
       }
       const ul = document.createElement('ul');
@@ -157,14 +166,108 @@
     });
   }
 
+  const element = (tag, cls, label) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (label) el.textContent = label;
+    return el;
+  };
+
+  function showArcade(games, menu) {
+    const sections = new Map((menu || []).map(s => [s.id, new Set(s.items.map(g => g.id))]));
+    const title = document.querySelector('.content-title');
+    title.textContent = '장윤이 게임 놀이터';
+    const header = title.parentElement;
+    const search = element('input', 'arcade-search');
+    search.type = 'search';
+    search.placeholder = '게임 이름 찾기';
+    search.setAttribute('aria-label', search.placeholder);
+    header.append(search);
+    const picks = games.filter(g => g.spotlight);
+    const feature = element('section','feature');
+    feature.setAttribute('aria-label', '추천 게임');
+    const art = element('div','feature-art');
+    const detail = element('div','feature-body');
+    const eyebrow = element('span','feature-label');
+    const name = element('h2');
+    const desc = element('p');
+    const play = element('a','feature-play','바로 플레이');
+    detail.append(eyebrow,name,desc,play);
+    const pager = element('div','feature-pager');
+    const current = element('span');
+    const prev = element('button',null,'‹');
+    const next = element('button',null,'›');
+    prev.setAttribute('aria-label','이전 추천 게임');
+    next.setAttribute('aria-label','다음 추천 게임');
+    pager.append(prev,current,next);
+    feature.append(art,detail,pager);
+    let index = 0;
+    function spotlight(n) {
+      if (!picks.length) return;
+      index = (n+picks.length)%picks.length;
+      const g = picks[index];
+      art.classList.toggle('drive', g.id === 'apex-drive');
+      art.style.backgroundImage = g.id === 'apex-drive' ? '' : 'url("'+encodeURI(g.thumbnail)+'")';
+      eyebrow.textContent = g.category + (g.collections?.includes('family')?'    /    PC 2인 가능':'');
+      name.textContent = g.title_ko;
+      desc.textContent = g.description;
+      play.href = g.path;
+      play.setAttribute('aria-label',g.title_ko+' 바로 플레이');
+      current.textContent = (index+1)+' / '+picks.length;
+    }
+    prev.onclick=()=>spotlight(index-1);
+    next.onclick=()=>spotlight(index+1);
+    spotlight(0);
+    const filters = element('nav','arcade-filters');
+    filters.setAttribute('aria-label','게임 분류');
+    const listTitle = element('h2','results-title');
+    const groups = {all:'전체', '3d':'3D 게임',family:'아빠랑 함께',kids:'어린이 추천',study:'공부 놀이터',puzzle:'퍼즐',typing:'타이핑'};
+    const has = (g,id) => id==='all' || sections.get(id)?.has(g.id) || g.collections?.includes(id)
+      || (id==='study' && (g.grade==='초1'||g.learning_goal));
+    ROOT.grid.before(feature,filters,listTitle);
+    // Build overlapping collections here so menu.json keeps one canonical row per game.
+    renderSidebar(Object.entries(groups).filter(([id]) => id !== 'all').map(([id,label]) => ({
+      id,label,items:games.filter(g => has(g,id)).map(g=>({path:g.path,title:g.title_ko}))
+    })));
+    const view = new URL(location).searchParams.get('group');
+    let selected = Object.hasOwn(groups,view) ? view : 'all';
+    function refresh() {
+      const keyword = search.value.toLowerCase().replace(/\s+/g,'');
+      const results = games.filter(g => has(g,selected) && [g.title_ko,g.title,g.id].join(' ').toLowerCase().replace(/\s+/g,'').includes(keyword));
+      filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===selected)));
+      feature.hidden = selected!=='all'||!!keyword||!picks.length;
+      listTitle.textContent = (keyword?'검색 결과':selected==='all'?'전체 게임':groups[selected])+' · '+results.length;
+      renderGames(results);
+      ROOT.count.textContent = '총 '+games.length+'개';
+      if (!results.length) renderEmpty(ROOT.grid,'맞는 게임이 없어요. 다른 이름이나 분류로 찾아보세요.');
+    }
+    Object.entries(groups).forEach(([id,label])=>{
+      const b=element('button',null,label);
+      b.dataset.group=id;
+      b.onclick=()=>{
+        selected=id;
+        const url=new URL(location);
+        if(id==='all')url.searchParams.delete('group');
+        else url.searchParams.set('group',id);
+        history.replaceState(null,'',url);
+        refresh();
+      };
+      filters.append(b);
+    });
+    search.addEventListener('input',refresh);
+    refresh();
+  }
+
+
   /** 부팅 */
   async function boot() {
     const [games, menu] = await Promise.all([
       loadJSON('games.json'),
       loadJSON('menu.json')
     ]);
-    renderGames(games);
-    renderSidebar(menu);
+    if (games?.length) showArcade(games,menu);
+    else renderGames(games);
+    if (!games?.length) renderSidebar(menu);
   }
 
   // 페이지 로드 시 실행
