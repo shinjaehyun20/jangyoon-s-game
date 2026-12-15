@@ -1,5 +1,19 @@
 [
   {
+    "id": "mole-royale-3d",
+    "title": "MOLE ROYALE 3D",
+    "title_ko": "골든 두더지 킹덤 3D",
+    "description": "마호가니 3D 아케이드 테이블에서 황금 왕관·안전모·크로노 두더지를 망치로 잡으세요. 피버 타임과 망치 스킨 상점도 즐길 수 있어요.",
+    "category": "3D 아케이드",
+    "collections": [
+      "family"
+    ],
+    "spotlight": true,
+    "created": "2026-12-15",
+    "thumbnail": "mole-royale-3d/thumb.svg",
+    "path": "mole-royale-3d/index.html"
+  },
+  {
     "id": "jangyoon-mimetic-word-forest-band",
     "number": "#114",
     "title": "폴짝폴짝 숲속 흉내말 음악대",
