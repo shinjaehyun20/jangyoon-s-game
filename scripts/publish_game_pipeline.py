@@ -399,24 +399,27 @@ def run_playwright_qa(
 
 
 def generate_thumb_svg(png_path: Path, out_svg: Path, *, badge: str, title_ko: str) -> int:
-    """Create a validated 960x540 SVG thumbnail embedding a cropped WebP screenshot."""
-    from PIL import Image
+    """Create a validated 960x540 SVG thumbnail embedding a cropped WebP (or stdlib PNG fallback)."""
+    try:
+        from PIL import Image
 
-    img = Image.open(png_path).convert("RGB")
-    w, h = img.size
-    target_aspect = 960 / 540
-    crop_h = h
-    crop_w = int(round(crop_h * target_aspect))
-    if crop_w > w:
-        crop_w = w
-        crop_h = int(round(crop_w / target_aspect))
-    left = max(0, (w - crop_w) // 2)
-    top = max(0, (h - crop_h) // 2)
-    cropped = img.crop((left, top, left + crop_w, top + crop_h)).resize((960, 540), Image.Resampling.LANCZOS)
+        img = Image.open(png_path).convert("RGB")
+        w, h = img.size
+        target_aspect = 960 / 540
+        crop_h = h
+        crop_w = int(round(crop_h * target_aspect))
+        if crop_w > w:
+            crop_w = w
+            crop_h = int(round(crop_w / target_aspect))
+        left = max(0, (w - crop_w) // 2)
+        top = max(0, (h - crop_h) // 2)
+        cropped = img.crop((left, top, left + crop_w, top + crop_h)).resize((960, 540), Image.Resampling.LANCZOS)
 
-    buf = io.BytesIO()
-    cropped.save(buf, format="WEBP", quality=88)
-    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        buf = io.BytesIO()
+        cropped.save(buf, format="WEBP", quality=88)
+        mime, b64 = "image/webp", base64.b64encode(buf.getvalue()).decode("ascii")
+    except ImportError:
+        mime, b64 = "image/png", base64.b64encode(png_path.read_bytes()).decode("ascii")
 
     safe_badge = (
         badge.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -438,7 +441,7 @@ def generate_thumb_svg(png_path: Path, out_svg: Path, *, badge: str, title_ko: s
         '      <stop offset="100%" stop-color="#f59e0b"/>\n'
         '    </linearGradient>\n'
         '  </defs>\n'
-        f'  <image href="data:image/webp;base64,{b64}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid slice"/>\n'
+        f'  <image href="data:{mime};base64,{b64}" x="0" y="0" width="960" height="540" preserveAspectRatio="xMidYMid slice"/>\n'
         '  <rect x="0" y="0" width="960" height="540" fill="url(#vignette)"/>\n'
         '  <rect x="28" y="26" width="144" height="44" rx="22" fill="url(#goldBadge)"/>\n'
         f'  <text x="100" y="55" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="900" fill="#111827">{safe_badge}</text>\n'
