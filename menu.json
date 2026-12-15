@@ -4,6 +4,11 @@
     "label": "3D 게임",
     "items": [
       {
+        "id": "neon-brick-breaker-3d",
+        "title": "네온 벽돌깨기 3D",
+        "path": "neon-brick-breaker-3d/index.html"
+      },
+      {
         "id": "mole-royale-3d",
         "title": "골든 두더지 킹덤 3D",
         "path": "mole-royale-3d/index.html"

@@ -1,5 +1,19 @@
 [
   {
+    "id": "neon-brick-breaker-3d",
+    "title": "Synthbreaker 3D",
+    "title_ko": "네온 벽돌깨기 3D",
+    "description": "네온 3D 아케이드 경기장에서 공을 튕겨 벽돌을 부수고 파워업과 보스전을 돌파하는 짜릿한 3D 벽돌깨기 게임입니다.",
+    "category": "3D 아케이드",
+    "collections": [
+      "family"
+    ],
+    "spotlight": true,
+    "created": "2026-12-16",
+    "thumbnail": "neon-brick-breaker-3d/thumb.svg",
+    "path": "neon-brick-breaker-3d/index.html"
+  },
+  {
     "id": "jangyoon-sentence-mark-postoffice",
     "number": "#116",
     "title": "물음표·느낌표·마침표 숲속 우체국",

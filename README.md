@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 413개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 414개.
 
-[![Games](https://img.shields.io/badge/games-413-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-414-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![413개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![414개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -27,7 +27,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 413개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 414개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -444,6 +444,7 @@
 | [골든 두더지 킹덤 3D (mole-royale-3d)](./mole-royale-3d/index.html) | 마호가니 3D 아케이드 테이블에서 황금 왕관·안전모·크로노 두더지를 망치로 잡으세요. 피버 타임과 망치 스킨 상점도 즐길 수 있어요. | 3D 아케이드 |
 | [🎮 십의 자리·일의 자리 구슬 공방 (jangyoon-place-value-bead-shop)](./jangyoon-place-value-bead-shop/index.html) | 숲속 동물 손님들이 주문한 목걸이·팔찌 재료에서 10개씩 묶은 막대 구슬(십의 자리)과 낱개 구슬(일의 자리)을 각각 세어 14부터 50까지 알맞은 두 자리 숫자를 완성하는 10라운드 초등 1학년 자릿값 감각 놀이입니다. | 어린이/아케이드 |
 | [🎮 물음표·느낌표·마침표 숲속 우체국 (jangyoon-sentence-mark-postoffice)](./jangyoon-sentence-mark-postoffice/index.html) | 다람쥐·아기 곰·부엉이가 보낸 10통의 숲속 편지를 읽고, 차분히 설명하는 문장에는 마침표(.), 궁금해서 물어보는 문장에는 물음표(?), 기쁘거나 놀라 외치는 문장에는 느낌표(!) 우체국 도장을 찍어 배달을 마치는 초등 1학년 한글 문장부호 놀이입니다. | 어린이/아케이드 |
+| [네온 벽돌깨기 3D (neon-brick-breaker-3d)](./neon-brick-breaker-3d/index.html) | 네온 3D 아케이드 경기장에서 공을 튕겨 벽돌을 부수고 파워업과 보스전을 돌파하는 짜릿한 3D 벽돌깨기 게임입니다. | 3D 아케이드 |
 
 </details>
 
@@ -619,6 +620,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-12)
+- 2026-12-16: [네온 벽돌깨기 3D](neon-brick-breaker-3d/index.html), [🎮 물음표·느낌표·마침표 숲속 우체국](jangyoon-sentence-mark-postoffice/index.html), [🎮 십의 자리·일의 자리 구슬 공방](jangyoon-place-value-bead-shop/index.html) (총 414개)
+
 - 2026-12-16: [🎮 물음표·느낌표·마침표 숲속 우체국](jangyoon-sentence-mark-postoffice/index.html), [🎮 십의 자리·일의 자리 구슬 공방](jangyoon-place-value-bead-shop/index.html) (총 413개)
 
 - 2026-12-15: [골든 두더지 킹덤 3D](mole-royale-3d/index.html), [🎮 폴짝폴짝 숲속 흉내말 음악대](jangyoon-mimetic-word-forest-band/index.html), [🎮 다람쥐 도토리 가르기·모으기 숲](jangyoon-split-gather-acorn-squirrel/index.html) (총 411개)
