@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="28" fill="#F3FAF5"/>
+  <rect x="34" y="34" width="572" height="292" rx="24" fill="#FFFFFF" stroke="#CFE4D6" stroke-width="5"/>
+  <rect x="82" y="64" width="476" height="168" rx="18" fill="#FFFDF7" stroke="#E9DEC9" stroke-width="4"/>
+  <path d="M84 72 L320 162 L556 72" fill="none" stroke="#E3D4B7" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="190" cy="182" r="36" fill="#DBEAFE" stroke="#2563EB" stroke-width="4"/>
+  <text x="190" y="196" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#2563EB">.</text>
+  <circle cx="320" cy="182" r="36" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+  <text x="320" y="198" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#D97706">?</text>
+  <circle cx="450" cy="182" r="36" fill="#FEE2E2" stroke="#DC2626" stroke-width="4"/>
+  <text x="450" y="198" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="900" fill="#DC2626">!</text>
+  <text x="320" y="294" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="900" fill="#1F352B">물음표 · 느낌표 · 마침표 숲속 우체국</text>
+</svg>

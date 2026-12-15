@@ -40,6 +40,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-place-value-bead-shop",
+        "title": "🎮 십의 자리·일의 자리 구슬 공방",
+        "path": "jangyoon-place-value-bead-shop/index.html"
+      },
+      {
+        "id": "jangyoon-sentence-mark-postoffice",
+        "title": "🎮 물음표·느낌표·마침표 숲속 우체국",
+        "path": "jangyoon-sentence-mark-postoffice/index.html"
+      },
+      {
         "id": "jangyoon-split-gather-acorn-squirrel",
         "title": "🎮 다람쥐 도토리 가르기·모으기 숲",
         "path": "jangyoon-split-gather-acorn-squirrel/index.html"
