@@ -50,6 +50,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-opposite-hotair-balloon",
+        "title": "🎮 반대말 열기구 탐험",
+        "path": "jangyoon-opposite-hotair-balloon/index.html"
+      },
+      {
+        "id": "jangyoon-clock-halfhour-bakery",
+        "title": "🎮 시계 빵집 30분 오븐",
+        "path": "jangyoon-clock-halfhour-bakery/index.html"
+      },
+      {
         "id": "jangyoon-place-value-bead-shop",
         "title": "🎮 십의 자리·일의 자리 구슬 공방",
         "path": "jangyoon-place-value-bead-shop/index.html"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF4DC"/><stop offset="100%" stop-color="#FFD8A8"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#bg1)" rx="24"/>
+  <circle cx="200" cy="180" r="108" fill="#F59F00" stroke="#A65300" stroke-width="8"/>
+  <circle cx="200" cy="180" r="92" fill="#FFFDF7"/>
+  <text x="200" y="112" text-anchor="middle" font-size="24" font-weight="900" fill="#D9480F">12</text>
+  <text x="200" y="262" text-anchor="middle" font-size="24" font-weight="900" fill="#D9480F">6</text>
+  <text x="272" y="188" text-anchor="middle" font-size="24" font-weight="900" fill="#5C2D0C">3</text>
+  <text x="128" y="188" text-anchor="middle" font-size="24" font-weight="900" fill="#5C2D0C">9</text>
+  <line x1="200" y1="180" x2="200" y2="244" stroke="#1C7ED6" stroke-width="10" stroke-linecap="round"/>
+  <line x1="200" y1="180" x2="246" y2="194" stroke="#E03131" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="200" cy="180" r="11" fill="#5C2D0C"/>
+  <rect x="344" y="88" width="252" height="184" rx="24" fill="#FFFFFF" stroke="#F0B360" stroke-width="5"/>
+  <text x="470" y="156" text-anchor="middle" font-size="34" font-weight="900" fill="#5C2D0C">3시 30분</text>
+  <text x="470" y="210" text-anchor="middle" font-size="22" font-weight="800" fill="#D9480F">시계 빵집 오븐</text>
+  <text x="470" y="248" text-anchor="middle" font-size="18" font-weight="700" fill="#8A5226">정시 · 30분 읽기</text>
+</svg>

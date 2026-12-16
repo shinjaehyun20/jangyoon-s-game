@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>반대말 열기구 탐험</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#BCE6FF 0%,#EAF7FF 62%,#D3F5C8 100%);color:#1B3554}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:480px;margin:0 auto;padding:12px 14px 16px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;background:#FFFFFF;border-radius:16px;padding:8px 12px;box-shadow:0 3px 10px rgba(27,53,84,0.1)}
+.home-btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;background:#E7F5FF;color:#1864AB;font-weight:800;font-size:14px;padding:6px 12px;border-radius:12px;border:2px solid #A5D8FF}
+.title{font-size:16px;font-weight:900;color:#1B3554}
+.score-pill{background:#FFE066;color:#5C3D00;font-weight:900;font-size:14px;padding:6px 12px;border-radius:12px}
+.sky-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.78);border-radius:24px;padding:14px;border:3px solid #A5D8FF;box-shadow:0 6px 20px rgba(27,53,84,0.1);min-height:0}
+.guide{width:100%;background:#E7F5FF;border-radius:16px;padding:10px 12px;text-align:center}
+.guide-main{font-size:18px;font-weight:900;color:#12395B;word-break:keep-all}
+.guide-sub{font-size:13px;font-weight:700;color:#3B6E99;margin-top:2px}
+.balloon-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:0}
+.balloon-card{display:flex;flex-direction:column;align-items:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.balloon-card.lift{transform:translateY(-28px) scale(1.06)}
+.envelope{width:154px;height:154px;border-radius:50% 50% 44% 44%;background:linear-gradient(135deg,#FF6B6B 0%,#FFA94D 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(232,89,12,0.24);border:4px solid #FFFFFF}
+.b-icon{font-size:40px;line-height:1}
+.b-word{font-size:28px;font-weight:900;color:#FFFFFF;margin-top:4px;text-shadow:0 2px 4px rgba(0,0,0,0.2)}
+.basket{width:46px;height:24px;background:#B0723C;border-radius:6px 6px 10px 10px;margin-top:6px;border:2px solid #7A4B21}
+.feedback{font-size:15px;font-weight:800;color:#1864AB;min-height:24px;margin-top:6px;text-align:center}
+.clouds{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cloud-btn{background:#FFFFFF;border:3px solid #74C0FC;border-radius:20px;padding:14px 8px;font-size:20px;font-weight:900;color:#1B3554;cursor:pointer;box-shadow:0 4px 0 #4DABF7;transition:transform .1s,background .15s}
+.cloud-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4DABF7}
+.cloud-btn.ok{background:#D3F9D8;border-color:#2F9E44;color:#1B6E2D;box-shadow:0 4px 0 #2F9E44}
+.cloud-btn.no{background:#FFE3E3;border-color:#E03131;color:#A51D1D;box-shadow:0 4px 0 #E03131}
+.progress{display:flex;gap:6px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#C5E2F6}
+.dot.done{background:#228BE6}
+.dot.now{background:#FF6B6B;transform:scale(1.2)}
+.overlay{position:fixed;inset:0;background:rgba(18,57,91,0.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFFFF;border-radius:26px;padding:24px 20px;width:100%;max-width:340px;text-align:center;border:4px solid #74C0FC;box-shadow:0 14px 34px rgba(0,0,0,0.25)}
+.modal h2{font-size:24px;font-weight:900;color:#1B3554;margin-bottom:8px}
+.modal p{font-size:16px;font-weight:700;color:#3B6E99;margin-bottom:18px;line-height:1.45}
+.restart-btn{width:100%;background:#228BE6;color:#FFFFFF;border:none;border-radius:16px;padding:14px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #1864AB}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">🏠 홈</a>
+    <div class="title">반대말 열기구 탐험</div>
+    <div class="score-pill" id="scorePill">구름 0/8</div>
+  </div>
+  <div class="sky-stage">
+    <div class="guide">
+      <div class="guide-main">열기구 낱말의 반대말을 골라요!</div>
+      <div class="guide-sub" id="guideSub">알맞은 구름을 누르면 열기구가 하늘로 둥실 떠요</div>
+    </div>
+    <div class="balloon-area">
+      <div class="balloon-card" id="balloonCard">
+        <div class="envelope" id="envelope">
+          <div class="b-icon" id="bIcon">🐘</div>
+          <div class="b-word" id="bWord">크다</div>
+        </div>
+        <div class="basket"></div>
+      </div>
+      <div class="feedback" id="feedback">어떤 구름이 반대말일까요?</div>
+    </div>
+    <div class="clouds" id="clouds"></div>
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div style="font-size:54px;margin-bottom:6px">🎈☁️🌈</div>
+    <h2>반대말 탐험 완료!</h2>
+    <p id="finalMsg">8개 열기구를 모두 구름 위로 띄웠어요!</p>
+    <button class="restart-btn" id="restartBtn">다시 탐험하기</button>
+  </div>
+</div>
+<script>
+const PAIRS=[
+  {q:'크다',a:'작다',icon:'🐘',hint:'코끼리는 크고, 개미는?'},
+  {q:'길다',a:'짧다',icon:'🦒',hint:'기린 목은 길고, 토끼 꼬리는?'},
+  {q:'뜨겁다',a:'차갑다',icon:'🔥',hint:'불은 뜨겁고, 얼음은?'},
+  {q:'높다',a:'낮다',icon:'⛰️',hint:'산은 높고, 언덕은?'},
+  {q:'무겁다',a:'가볍다',icon:'🪨',hint:'바위는 무겁고, 깃털은?'},
+  {q:'빠르다',a:'느리다',icon:'🐇',hint:'토끼는 빠르고, 거북이는?'},
+  {q:'밝다',a:'어둡다',icon:'☀️',hint:'낮은 밝고, 밤은?'},
+  {q:'많다',a:'적다',icon:'🍎',hint:'바구니가 가득하면 많고, 한 개면?'},
+  {q:'넓다',a:'좁다',icon:'🌊',hint:'운동장은 넓고, 골목길은?'},
+  {q:'굵다',a:'가늘다',icon:'🌳',hint:'나무 기둥은 굵고, 실은?'},
+  {q:'열다',a:'닫다',icon:'🚪',hint:'문을 열었으면 반대로?'},
+  {q:'웃다',a:'울다',icon:'😊',hint:'기쁘면 웃고, 슬프면?'}
+];
+const COLORS=[
+  'linear-gradient(135deg,#FF6B6B,#FFA94D)',
+  'linear-gradient(135deg,#339AF0,#66D9E8)',
+  'linear-gradient(135deg,#51CF66,#94D82D)',
+  'linear-gradient(135deg,#CC5DE8,#FF8787)'
+];
+const TOTAL=8;
+let round=0,score=0,locked=false,deck=[];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function beep(ok){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=ok?'sine':'triangle';
+    o.frequency.value=ok?659:220;
+    g.gain.setValueAtTime(0.14,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.22);
+    o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(ctx.currentTime+0.23);
+  }catch(e){}
+}
+
+function startGame(){
+  deck=shuffle([...PAIRS]).slice(0,TOTAL);
+  round=0;score=0;locked=false;
+  document.getElementById('overlay').classList.remove('show');
+  renderRound();
+}
+
+function renderRound(){
+  locked=false;
+  const item=deck[round];
+  document.getElementById('scorePill').textContent=`구름 ${score}/${TOTAL}`;
+  document.getElementById('bIcon').textContent=item.icon;
+  document.getElementById('bWord').textContent=item.q;
+  document.getElementById('envelope').style.background=COLORS[round%COLORS.length];
+  document.getElementById('balloonCard').classList.remove('lift');
+  document.getElementById('feedback').textContent=`'${item.q}'의 반대말을 찾아보세요`;
+  document.getElementById('guideSub').textContent='알맞은 구름을 누르면 열기구가 하늘로 둥실 떠요';
+
+  const distractors=shuffle(PAIRS.filter(p=>p.a!==item.a&&p.a!==item.q)).slice(0,3).map(p=>p.a);
+  const opts=shuffle([item.a,...distractors]);
+  const box=document.getElementById('clouds');
+  box.innerHTML='';
+  opts.forEach(w=>{
+    const b=document.createElement('button');
+    b.className='cloud-btn';
+    b.textContent=`☁️ ${w}`;
+    b.onclick=()=>pick(b,w===item.a,item);
+    box.appendChild(b);
+  });
+
+  const prog=document.getElementById('progress');
+  prog.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i<round?' done':i===round?' now':'');
+    prog.appendChild(d);
+  }
+}
+
+function pick(btn,ok,item){
+  if(locked)return;
+  if(ok){
+    locked=true;
+    btn.classList.add('ok');
+    score++;
+    beep(true);
+    document.getElementById('scorePill').textContent=`구름 ${score}/${TOTAL}`;
+    document.getElementById('balloonCard').classList.add('lift');
+    document.getElementById('feedback').textContent=`🎉 딩동댕! '${item.q}' ↔ '${item.a}'`;
+    setTimeout(()=>{
+      round++;
+      if(round>=TOTAL){
+        document.getElementById('finalMsg').textContent=`${TOTAL}개 반대말 열기구를 모두 구름 위로 띄웠어요!`;
+        document.getElementById('overlay').classList.add('show');
+      }else renderRound();
+    },950);
+  }else{
+    btn.classList.add('no');
+    beep(false);
+    document.getElementById('guideSub').textContent=`힌트: ${item.hint}`;
+    setTimeout(()=>btn.classList.remove('no'),550);
+  }
+}
+document.getElementById('restartBtn').onclick=startGame;
+startGame();
+</script>
+</body>
+</html>
