@@ -1,5 +1,17 @@
 [
   {
+    "id": "starweave",
+    "title": "Starweave",
+    "title_ko": "별길 요새",
+    "description": "탑 카드 8장을 고르고 길을 꺾어 드론을 막아 보세요. 같은 탑을 합치고 루미를 움직여 10번째 파도에서 고리왕을 물리치세요!",
+    "category": "3D 전략",
+    "collections": [],
+    "spotlight": true,
+    "created": "2026-12-16",
+    "thumbnail": "starweave/thumb.svg",
+    "path": "starweave/index.html"
+  },
+  {
     "id": "neon-brick-breaker-3d",
     "title": "Synthbreaker 3D",
     "title_ko": "네온 벽돌깨기 3D",
