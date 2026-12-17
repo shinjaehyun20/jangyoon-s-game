@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>요일 기차 달력 여행</title>
+<style>
+  :root {
+    --bg: #eef7ff;
+    --card: #ffffff;
+    --ink: #17263c;
+    --sub: #536880;
+    --accent: #2563eb;
+    --accent2: #f59e0b;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --track: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #dff0ff 0%, #f7fbff 60%, #e7f6ea 100%);
+    color: var(--ink);
+    user-select: none;
+  }
+  .app {
+    width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; padding: 10px 14px 14px; gap: 8px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 0 0 auto;
+  }
+  .home-btn {
+    text-decoration: none; background: #ffffff; color: var(--ink);
+    border: 2px solid #cbd5e1; border-radius: 14px; padding: 7px 12px;
+    font-size: 14px; font-weight: 800; box-shadow: 0 2px 0 #cbd5e1;
+  }
+  .stats {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .pill {
+    background: #ffffff; border: 2px solid #dbeafe; border-radius: 999px;
+    padding: 5px 11px; font-size: 13px; font-weight: 800; color: var(--accent);
+  }
+  .pill.star { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+  .header-card {
+    background: var(--card); border-radius: 20px; padding: 12px 14px;
+    border: 2px solid #dbeafe; box-shadow: 0 6px 16px rgba(37,99,235,0.08);
+    text-align: center; flex: 0 0 auto;
+  }
+  .title { font-size: 18px; font-weight: 900; color: #1e3a8a; margin-bottom: 3px; }
+  .subtitle { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .train-stage {
+    background: #ffffff; border-radius: 22px; padding: 12px 10px 14px;
+    border: 2px solid #bfdbfe; box-shadow: 0 8px 20px rgba(37,99,235,0.08);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    flex: 1 1 auto; min-height: 0;
+  }
+  .week-strip {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  }
+  .day-car {
+    border-radius: 12px; padding: 8px 2px; text-align: center;
+    background: #f1f5f9; border: 2px solid #cbd5e1;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .day-car.today { background: #dbeafe; border-color: #2563eb; transform: translateY(-2px); }
+  .day-car.target { background: #fef3c7; border-color: #f59e0b; border-style: dashed; }
+  .day-car.solved { background: #dcfce7; border-color: #16a34a; border-style: solid; }
+  .day-name { font-size: 15px; font-weight: 900; }
+  .day-tag { font-size: 10px; font-weight: 800; color: var(--sub); min-height: 13px; }
+  .day-car.today .day-tag { color: #1d4ed8; }
+  .day-car.target .day-tag { color: #b45309; }
+  .prompt-box {
+    background: #f8fafc; border-radius: 16px; padding: 14px 12px;
+    border: 2px solid #e2e8f0; text-align: center;
+  }
+  .prompt-badge {
+    display: inline-block; background: #eff6ff; color: #1d4ed8;
+    font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .prompt-text {
+    font-size: 20px; font-weight: 900; line-height: 1.35; color: var(--ink);
+    word-break: keep-all;
+  }
+  .prompt-text em { font-style: normal; color: #2563eb; }
+  .prompt-text strong { color: #d97706; }
+  .feedback {
+    text-align: center; font-size: 15px; font-weight: 900; min-height: 22px;
+    color: var(--sub);
+  }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+  .choices {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; flex: 0 0 auto;
+  }
+  .choice-btn {
+    background: #ffffff; border: 3px solid #93c5fd; border-radius: 18px;
+    padding: 15px 8px; font-size: 20px; font-weight: 900; color: var(--ink);
+    box-shadow: 0 4px 0 #93c5fd; cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #93c5fd; }
+  .choice-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 4px 0 #16a34a; }
+  .choice-btn.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; box-shadow: 0 4px 0 #dc2626; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 380px; background: #ffffff; border-radius: 24px;
+    padding: 24px 20px; text-align: center; border: 3px solid #93c5fd;
+  }
+  .modal h2 { font-size: 24px; font-weight: 900; color: #1e3a8a; margin-bottom: 8px; }
+  .modal p { font-size: 15px; font-weight: 700; color: var(--sub); margin-bottom: 16px; line-height: 1.5; }
+  .big-btn {
+    width: 100%; border: none; border-radius: 16px; padding: 14px;
+    background: #2563eb; color: #ffffff; font-size: 18px; font-weight: 900;
+    box-shadow: 0 4px 0 #1d4ed8; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="stats">
+      <div class="pill" id="progPill">1 / 10</div>
+      <div class="pill star" id="starPill">⭐ 0</div>
+    </div>
+  </div>
+  <div class="header-card">
+    <div class="title">🚂 요일 기차 달력 여행</div>
+    <div class="subtitle">어제·오늘·내일·모레! 알맞은 요일 기차 칸을 찾아보아요</div>
+  </div>
+  <div class="train-stage">
+    <div class="week-strip" id="weekStrip"></div>
+    <div class="prompt-box">
+      <div class="prompt-badge" id="qType">내일 찾기</div>
+      <div class="prompt-text" id="qText">오늘이 <em>수요일</em>이면 <strong>내일</strong>은 무슨 요일일까요?</div>
+    </div>
+    <div class="feedback" id="feedback">기차 칸 순서를 보며 천천히 골라보아요!</div>
+  </div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>🎉 요일 기차 완주!</h2>
+    <p id="endMsg">10문제를 모두 풀었어요!</p>
+    <button class="big-btn" id="restartBtn">다시 여행하기 🚂</button>
+  </div>
+</div>
+<script>
+const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+const FULL = DAYS.map(d => d + "요일");
+const TOTAL = 10;
+let idx = 0, stars = 0, locked = false, questions = [];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuestions() {
+  const patterns = [
+    { delta: 1, label: "내일 찾기", word: "내일" },
+    { delta: -1, label: "어제 찾기", word: "어제" },
+    { delta: 2, label: "모레 찾기", word: "모레(이틀 뒤)" },
+    { delta: -2, label: "그저께 찾기", word: "그저께(이틀 전)" },
+    { delta: 1, label: "다음 요일", word: "바로 다음 날" }
+  ];
+  const qs = [];
+  for (let i = 0; i < TOTAL; i++) {
+    const p = patterns[i % patterns.length];
+    const base = Math.floor(Math.random() * 7);
+    const ans = (base + p.delta + 7) % 7;
+    const opts = new Set([ans]);
+    while (opts.size < 4) opts.add(Math.floor(Math.random() * 7));
+    qs.push({ base, ans, label: p.label, word: p.word, options: shuffle([...opts]) });
+  }
+  return qs;
+}
+
+function renderStrip(base, targetIdx, solved) {
+  const strip = document.getElementById("weekStrip");
+  strip.innerHTML = "";
+  DAYS.forEach((d, i) => {
+    const el = document.createElement("div");
+    el.className = "day-car";
+    let tag = "";
+    if (i === base) { el.classList.add("today"); tag = "오늘"; }
+    if (i === targetIdx) {
+      el.classList.add(solved ? "solved" : "target");
+      tag = solved ? "정답!" : "물음표";
+    }
+    el.innerHTML = `<div class="day-name">${solved || i !== targetIdx ? d : "?"}</div><div class="day-tag">${tag}</div>`;
+    strip.appendChild(el);
+  });
+}
+
+function renderQuestion() {
+  locked = false;
+  const q = questions[idx];
+  document.getElementById("progPill").textContent = `${idx + 1} / ${TOTAL}`;
+  document.getElementById("starPill").textContent = `⭐ ${stars}`;
+  document.getElementById("qType").textContent = q.label;
+  document.getElementById("qText").innerHTML = `오늘이 <em>${FULL[q.base]}</em>이면<br><strong>${q.word}</strong>은 무슨 요일일까요?`;
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "기차 칸 순서를 보며 알맞은 요일을 눌러주세요!";
+  renderStrip(q.base, q.ans, false);
+
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = FULL[opt];
+    btn.onclick = () => pick(btn, opt, q);
+    box.appendChild(btn);
+  });
+}
+
+function pick(btn, opt, q) {
+  if (locked) return;
+  const fb = document.getElementById("feedback");
+  if (opt === q.ans) {
+    locked = true;
+    stars += 1;
+    btn.classList.add("ok");
+    fb.className = "feedback ok";
+    fb.textContent = `정답! ${FULL[q.ans]}이에요! 참 잘했어요!`;
+    renderStrip(q.base, q.ans, true);
+    document.getElementById("starPill").textContent = `⭐ ${stars}`;
+    setTimeout(() => {
+      idx += 1;
+      if (idx >= TOTAL) {
+        document.getElementById("endMsg").textContent = `별 ${stars}개를 모으며 요일 기차 여행을 멋지게 마쳤어요!`;
+        document.getElementById("endOverlay").classList.add("show");
+      } else {
+        renderQuestion();
+      }
+    }, 900);
+  } else {
+    btn.classList.add("bad");
+    fb.className = "feedback bad";
+    fb.textContent = "앗, 다시 한 번 요일 기차 순서를 세어볼까요?";
+    setTimeout(() => btn.classList.remove("bad"), 450);
+  }
+}
+
+document.getElementById("restartBtn").onclick = () => {
+  document.getElementById("endOverlay").classList.remove("show");
+  idx = 0; stars = 0;
+  questions = buildQuestions();
+  renderQuestion();
+};
+
+questions = buildQuestions();
+renderQuestion();
+</script>
+</body>
+</html>

@@ -55,6 +55,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-calendar-week-train",
+        "title": "🎮 요일 기차 달력 여행",
+        "path": "jangyoon-calendar-week-train/index.html"
+      },
+      {
+        "id": "jangyoon-initial-sound-market",
+        "title": "🎮 초성 퀴즈 과일·동물 시장",
+        "path": "jangyoon-initial-sound-market/index.html"
+      },
+      {
         "id": "jangyoon-opposite-hotair-balloon",
         "title": "🎮 반대말 열기구 탐험",
         "path": "jangyoon-opposite-hotair-balloon/index.html"

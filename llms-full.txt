@@ -1,4 +1,4 @@
-# Jangyoon's Game Arcade — Complete 418-Game Index
+# Jangyoon's Game Arcade — Complete 420-Game Index
 > Root Hub: https://shinjaehyun20.github.io/jangyoon-s-game/
 
 1. 🐢 아기 바다거북의 산호초 바다 지킴이 (Sea Turtle Coral Cleaner) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/sea-turtle-coral-cleaner/ : 푸르고 아름다운 산호초 바다를 헤엄치며 물 위에 떠다니는 플라스틱과 캔 쓰레기를 톡톡 터치해 바다 친구들과 산호를 지켜주는 친환경 바다 정화 터치 놀이입니다.
@@ -419,3 +419,5 @@
 416. 🎮 반대말 열기구 탐험 (반대말 열기구 탐험) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-opposite-hotair-balloon/ : 파란 하늘에 떠오른 그림·낱말 열기구를 보고 네 개의 구름 보기 중 뜻이 반대인 낱말 구름을 터치해 8개의 열기구를 무지개 구름 위로 높이 띄우는 초등 1학년 국어 어휘 탐험 놀이입니다.
 417. 🎮 시계 빵집 30분 오븐 (시계 빵집 30분 오븐) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-clock-halfhour-bakery/ : 빵집 오븐 아날로그 시계의 빨간 짧은 바늘(시)과 파란 긴 바늘(12 정각·6 삼십 분)을 관찰해 알맞은 시각 버튼을 눌러 크루아상·식빵·딸기 머핀 8가지를 제시간에 구워 내는 초등 1학년 시계 읽기 놀이입니다.
 418. 솔라 코스트 그랑프리 3D (SOLAR COAST GP 3D) [3D 레이싱] — https://shinjaehyun20.github.io/jangyoon-s-game/solar-coast-gp-3d/ : Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다.
+419. 🎮 요일 기차 달력 여행 (요일 기차 달력 여행) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-calendar-week-train/ : 월요일부터 일요일까지 7칸으로 이어진 요일 기차를 보면서 기준 요일을 중심으로 어제·오늘·내일·모레·그저께에 해당하는 물음표 기차 칸을 찾아 10문제를 완주하는 초등 1학년 달력·요일 학습 놀이입니다.
+420. 🎮 초성 퀴즈 과일·동물 시장 (초성 퀴즈 과일·동물 시장) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-initial-sound-market/ : 과일 가게와 동물 친구 시장에서 그림 이모지, 초성 자음 타일(ㅅㄱ, ㅌㄲ, ㅋㄲㄹ 등), 쉬운 특징 힌트를 함께 읽고 알맞은 2~3글자 한글 낱말을 골라 장바구니 별 10개를 모으는 초등 1학년 국어 어휘 놀이입니다.

@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (418개)
+# 📚 장윤이 게임 놀이터 전체 도감 (420개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **418개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **420개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -424,3 +424,5 @@
 | 416 | [🎮 반대말 열기구 탐험 (`jangyoon-opposite-hotair-balloon`)](./jangyoon-opposite-hotair-balloon/index.html) | 파란 하늘에 떠오른 그림·낱말 열기구를 보고 네 개의 구름 보기 중 뜻이 반대인 낱말 구름을 터치해 8개의 열기구를 무지개 구름 위로 높이 띄우는 초등 1학년 국어 어휘 탐험 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-opposite-hotair-balloon/) |
 | 417 | [🎮 시계 빵집 30분 오븐 (`jangyoon-clock-halfhour-bakery`)](./jangyoon-clock-halfhour-bakery/index.html) | 빵집 오븐 아날로그 시계의 빨간 짧은 바늘(시)과 파란 긴 바늘(12 정각·6 삼십 분)을 관찰해 알맞은 시각 버튼을 눌러 크루아상·식빵·딸기 머핀 8가지를 제시간에 구워 내는 초등 1학년 시계 읽기 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-clock-halfhour-bakery/) |
 | 418 | [솔라 코스트 그랑프리 3D (`solar-coast-gp-3d`)](./solar-coast-gp-3d/index.html) | Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다. | 3D 레이싱 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/solar-coast-gp-3d/) |
+| 419 | [🎮 요일 기차 달력 여행 (`jangyoon-calendar-week-train`)](./jangyoon-calendar-week-train/index.html) | 월요일부터 일요일까지 7칸으로 이어진 요일 기차를 보면서 기준 요일을 중심으로 어제·오늘·내일·모레·그저께에 해당하는 물음표 기차 칸을 찾아 10문제를 완주하는 초등 1학년 달력·요일 학습 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-calendar-week-train/) |
+| 420 | [🎮 초성 퀴즈 과일·동물 시장 (`jangyoon-initial-sound-market`)](./jangyoon-initial-sound-market/index.html) | 과일 가게와 동물 친구 시장에서 그림 이모지, 초성 자음 타일(ㅅㄱ, ㅌㄲ, ㅋㄲㄹ 등), 쉬운 특징 힌트를 함께 읽고 알맞은 2~3글자 한글 낱말을 골라 장바구니 별 10개를 모으는 초등 1학년 국어 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-initial-sound-market/) |

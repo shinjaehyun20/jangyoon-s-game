@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1442"/>
+      <stop offset="52%" stop-color="#7c2d52"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d49553"/>
+      <stop offset="100%" stop-color="#8c4c27"/>
+    </linearGradient>
+    <linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#5c0f16"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <radialGradient id="qi" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sunset Sky & Sea of Clouds -->
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <circle cx="760" cy="140" r="88" fill="#fde68a" opacity="0.32" filter="url(#glow)"/>
+  <path d="M0 430 Q140 375 280 415 T580 400 T960 410 L960 540 L0 540 Z" fill="#f97316" opacity="0.45"/>
+  <path d="M0 465 Q180 415 360 455 T720 440 T960 458 L960 540 L0 540 Z" fill="#ffedd5" opacity="0.55"/>
+
+  <!-- Floating Hanok Pinball Cabinet (3/4 perspective) -->
+  <g transform="translate(480,290)">
+    <!-- Outer Crimson Lacquer Frame -->
+    <polygon points="-190,-225 190,-225 255,195 -255,195" fill="url(#lacquer)" stroke="#fbbf24" stroke-width="5"/>
+    <!-- Cedar Playfield -->
+    <polygon points="-162,-200 162,-200 218,172 -218,172" fill="url(#deck)" stroke="#451a03" stroke-width="3"/>
+    <!-- Dancheong Circle -->
+    <circle cx="-12" cy="18" r="66" fill="none" stroke="#2ec4b6" stroke-width="6" opacity="0.55"/>
+    <circle cx="-12" cy="18" r="44" fill="none" stroke="#ef4444" stroke-width="5" opacity="0.55"/>
+
+    <!-- Dragon Drum Gate at Top -->
+    <g transform="translate(-10,-152)">
+      <rect x="-58" y="-12" width="116" height="18" rx="6" fill="#2ec4b6" stroke="#fef08a" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-34" rx="34" ry="26" fill="#991b1b" stroke="#fbbf24" stroke-width="3"/>
+      <circle cx="0" cy="-34" r="18" fill="#fef3c7"/>
+      <path d="M0,-49 A15,15 0 0,1 0,-19 A7.5,7.5 0 0,1 0,-34 A7.5,7.5 0 0,0 0,-49 Z" fill="#ef4444"/>
+      <path d="M0,-19 A15,15 0 0,1 0,-49 A7.5,7.5 0 0,1 0,-34 A7.5,7.5 0 0,0 0,-19 Z" fill="#2563eb"/>
+    </g>
+
+    <!-- Splitting Pine Board Target -->
+    <g transform="translate(-10,-72)">
+      <g transform="translate(-26,0) rotate(-18)">
+        <rect x="-32" y="-22" width="34" height="44" rx="4" fill="#deb887" stroke="#92400e" stroke-width="2"/>
+        <path d="M-2,-12 A12,12 0 0,0 -2,12 Z" fill="#e63946"/>
+      </g>
+      <g transform="translate(26,0) rotate(18)">
+        <rect x="-2" y="-22" width="34" height="44" rx="4" fill="#deb887" stroke="#92400e" stroke-width="2"/>
+        <path d="M2,-12 A12,12 0 0,1 2,12 Z" fill="#e63946"/>
+      </g>
+      <!-- Impact Starburst -->
+      <polygon points="0,-24 6,-6 24,-6 10,6 15,24 0,12 -15,24 -10,6 -24,-6 -6,-6" fill="#fef08a" filter="url(#glow)"/>
+    </g>
+
+    <!-- 3 Brass Temple Bell Bumpers -->
+    <g transform="translate(-76,-8)">
+      <ellipse cx="0" cy="12" rx="28" ry="12" fill="#2ec4b6" filter="url(#glow)"/>
+      <path d="M-22,10 C-20,-18 20,-18 22,10 Z" fill="url(#brass)" stroke="#78350f" stroke-width="2"/>
+    </g>
+    <g transform="translate(56,-8)">
+      <ellipse cx="0" cy="12" rx="28" ry="12" fill="#2ec4b6" filter="url(#glow)"/>
+      <path d="M-22,10 C-20,-18 20,-18 22,10 Z" fill="url(#brass)" stroke="#78350f" stroke-width="2"/>
+    </g>
+    <g transform="translate(-10,48)">
+      <ellipse cx="0" cy="12" rx="28" ry="12" fill="#2ec4b6" filter="url(#glow)"/>
+      <path d="M-22,10 C-20,-18 20,-18 22,10 Z" fill="url(#brass)" stroke="#78350f" stroke-width="2"/>
+    </g>
+
+    <!-- Glowing Qi-Sphere -->
+    <g transform="translate(34,26)">
+      <ellipse cx="0" cy="0" rx="28" ry="11" transform="rotate(-24)" fill="none" stroke="#5eead4" stroke-width="3.5" filter="url(#glow)"/>
+      <circle cx="0" cy="0" r="16" fill="url(#qi)" filter="url(#glow)"/>
+    </g>
+
+    <!-- Pagoda Flippers -->
+    <g transform="translate(-96,132) rotate(22)">
+      <rect x="0" y="-10" width="76" height="20" rx="10" fill="#dc2626" stroke="#fbbf24" stroke-width="3"/>
+    </g>
+    <g transform="translate(76,132) rotate(-22)">
+      <rect x="-76" y="-10" width="76" height="20" rx="10" fill="#dc2626" stroke="#fbbf24" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Title Ribbon -->
+  <g transform="translate(480,72)">
+    <rect x="-280" y="-34" width="560" height="68" rx="34" fill="#1e1033" fill-opacity="0.86" stroke="#fbbf24" stroke-width="3"/>
+    <text x="0" y="10" text-anchor="middle" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" font-size="34" font-weight="900" fill="#fffbeb">하늘 도장 송판 핀볼 3D</text>
+  </g>
+</svg>

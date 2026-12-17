@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>초성 퀴즈 과일·동물 시장</title>
+<style>
+  :root {
+    --bg: #fff9ed;
+    --card: #ffffff;
+    --ink: #292524;
+    --sub: #78716c;
+    --accent: #ea580c;
+    --ok: #16a34a;
+    --bad: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #ffedd5 0%, #fffbeb 55%, #fef3c7 100%);
+    color: var(--ink);
+    user-select: none;
+  }
+  .app {
+    width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; padding: 10px 14px 14px; gap: 8px;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; flex: 0 0 auto; }
+  .home-btn {
+    text-decoration: none; background: #ffffff; color: var(--ink);
+    border: 2px solid #fed7aa; border-radius: 14px; padding: 7px 12px;
+    font-size: 14px; font-weight: 800; box-shadow: 0 2px 0 #fed7aa;
+  }
+  .stats { display: flex; gap: 6px; }
+  .pill {
+    background: #ffffff; border: 2px solid #fed7aa; border-radius: 999px;
+    padding: 5px 11px; font-size: 13px; font-weight: 800; color: var(--accent);
+  }
+  .header-card {
+    background: #ffffff; border-radius: 20px; padding: 11px 14px; text-align: center;
+    border: 2px solid #fdba74; box-shadow: 0 5px 14px rgba(234,88,12,0.08); flex: 0 0 auto;
+  }
+  .title { font-size: 18px; font-weight: 900; color: #9a3412; margin-bottom: 2px; }
+  .subtitle { font-size: 13px; font-weight: 700; color: var(--sub); }
+  .stage {
+    background: #ffffff; border-radius: 22px; padding: 14px 12px;
+    border: 2px solid #fed7aa; box-shadow: 0 8px 20px rgba(234,88,12,0.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    flex: 1 1 auto; min-height: 0; gap: 8px;
+  }
+  .cat-tag {
+    background: #ffedd5; color: #c2410c; font-size: 12px; font-weight: 900;
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .emoji-box {
+    font-size: 64px; line-height: 1; padding: 6px;
+  }
+  .chosung-row {
+    display: flex; gap: 10px; justify-content: center;
+  }
+  .cho-tile {
+    width: 62px; height: 62px; border-radius: 16px;
+    background: #fff7ed; border: 3px solid #fb923c;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900; color: #c2410c;
+    box-shadow: 0 4px 0 #fdba74;
+  }
+  .hint { font-size: 14px; font-weight: 800; color: var(--sub); text-align: center; }
+  .feedback { font-size: 15px; font-weight: 900; min-height: 22px; text-align: center; color: var(--sub); }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+  .choices {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; flex: 0 0 auto;
+  }
+  .choice-btn {
+    background: #ffffff; border: 3px solid #fdba74; border-radius: 18px;
+    padding: 15px 8px; font-size: 21px; font-weight: 900; color: var(--ink);
+    box-shadow: 0 4px 0 #fdba74; cursor: pointer;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #fdba74; }
+  .choice-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 4px 0 #16a34a; }
+  .choice-btn.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; box-shadow: 0 4px 0 #dc2626; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 20;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 380px; background: #ffffff; border-radius: 24px;
+    padding: 24px 20px; text-align: center; border: 3px solid #fb923c;
+  }
+  .modal h2 { font-size: 24px; font-weight: 900; color: #9a3412; margin-bottom: 8px; }
+  .modal p { font-size: 15px; font-weight: 700; color: var(--sub); margin-bottom: 16px; line-height: 1.5; }
+  .big-btn {
+    width: 100%; border: none; border-radius: 16px; padding: 14px;
+    background: #ea580c; color: #ffffff; font-size: 18px; font-weight: 900;
+    box-shadow: 0 4px 0 #c2410c; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="stats">
+      <div class="pill" id="progPill">1 / 10</div>
+      <div class="pill" id="starPill">⭐ 0</div>
+    </div>
+  </div>
+  <div class="header-card">
+    <div class="title">🧺 초성 퀴즈 과일·동물 시장</div>
+    <div class="subtitle">그림과 초성 글자를 보고 알맞은 낱말을 찾아보아요</div>
+  </div>
+  <div class="stage">
+    <div class="cat-tag" id="catTag">과일 가게</div>
+    <div class="emoji-box" id="emojiBox">🍎</div>
+    <div class="chosung-row" id="choRow"></div>
+    <div class="hint" id="hintText">빨갛고 아삭아삭 달콤한 과일이에요</div>
+    <div class="feedback" id="feedback">초성 힌트를 보고 알맞은 낱말을 눌러요!</div>
+  </div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="endOverlay">
+  <div class="modal">
+    <h2>🎉 초성 박사 완성!</h2>
+    <p id="endMsg">시장의 모든 낱말을 맞혔어요!</p>
+    <button class="big-btn" id="restartBtn">다시 장보기 🧺</button>
+  </div>
+</div>
+<script>
+const ITEMS = [
+  { cat: "과일 가게", emoji: "🍎", cho: ["ㅅ", "ㄱ"], word: "사과", hint: "빨갛고 아삭아삭 달콤한 과일이에요", decoys: ["수박", "사자", "소금"] },
+  { cat: "동물 친구", emoji: "🐰", cho: ["ㅌ", "ㄲ"], word: "토끼", hint: "귀가 길고 깡충깡충 뛰는 동물이에요", decoys: ["타조", "도끼", "토마토"] },
+  { cat: "과일 가게", emoji: "🍌", cho: ["ㅂ", "ㄴ", "ㄴ"], word: "바나나", hint: "노랗고 길쭉하게 껍질을 까서 먹어요", decoys: ["비누", "보라색", "버섯"] },
+  { cat: "동물 친구", emoji: "🐘", cho: ["ㅋ", "ㄲ", "ㄹ"], word: "코끼리", hint: "코가 길고 귀가 아주 큰 동물이에요", decoys: ["기린", "캥거루", "개구리"] },
+  { cat: "과일 가게", emoji: "🍓", cho: ["ㄸ", "ㄱ"], word: "딸기", hint: "새콤달콤 빨갛고 작은 씨가 콕콕 있어요", decoys: ["당근", "땅콩", "두꺼비"] },
+  { cat: "동물 친구", emoji: "🐢", cho: ["ㄱ", "ㅂ", "ㅇ"], word: "거북이", hint: "단단한 등껍질을 메고 느리게 걸어요", decoys: ["개미", "고래", "강아지"] },
+  { cat: "과일 가게", emoji: "🍉", cho: ["ㅅ", "ㅂ"], word: "수박", hint: "초록 껍질 속에 빨간 과육이 가득해요", decoys: ["사과", "새우", "소나무"] },
+  { cat: "동물 친구", emoji: "🐧", cho: ["ㅍ", "ㄱ"], word: "펭귄", hint: "추운 남극에서 뒤뚱뒤뚱 걷는 새예요", decoys: ["포도", "파리", "판다"] },
+  { cat: "과일 가게", emoji: "🍇", cho: ["ㅍ", "ㄷ"], word: "포도", hint: "보라색 알맹이가 송이송이 달려 있어요", decoys: ["파도", "펭귄", "피자"] },
+  { cat: "동물 친구", emoji: "🦒", cho: ["ㄱ", "ㄹ"], word: "기린", hint: "목이 아주 길어서 높은 나뭇잎을 먹어요", decoys: ["고래", "구름", "개구리"] }
+];
+
+let deck = [], idx = 0, stars = 0, locked = false;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function render() {
+  locked = false;
+  const item = deck[idx];
+  document.getElementById("progPill").textContent = `${idx + 1} / ${deck.length}`;
+  document.getElementById("starPill").textContent = `⭐ ${stars}`;
+  document.getElementById("catTag").textContent = item.cat;
+  document.getElementById("emojiBox").textContent = item.emoji;
+  document.getElementById("hintText").textContent = item.hint;
+  const choRow = document.getElementById("choRow");
+  choRow.innerHTML = item.cho.map(c => `<div class="cho-tile">${c}</div>`).join("");
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "초성 힌트를 보고 알맞은 낱말을 눌러요!";
+
+  const opts = shuffle([item.word, ...item.decoys]);
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  opts.forEach(w => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = w;
+    btn.onclick = () => pick(btn, w, item);
+    box.appendChild(btn);
+  });
+}
+
+function pick(btn, w, item) {
+  if (locked) return;
+  const fb = document.getElementById("feedback");
+  if (w === item.word) {
+    locked = true;
+    stars += 1;
+    btn.classList.add("ok");
+    fb.className = "feedback ok";
+    fb.textContent = `딩동댕! '${item.word}' 정답이에요!`;
+    document.getElementById("starPill").textContent = `⭐ ${stars}`;
+    setTimeout(() => {
+      idx += 1;
+      if (idx >= deck.length) {
+        document.getElementById("endMsg").textContent = `별 ${stars}개를 모으고 10개 초성 낱말을 모두 맞혔어요!`;
+        document.getElementById("endOverlay").classList.add("show");
+      } else {
+        render();
+      }
+    }, 850);
+  } else {
+    btn.classList.add("bad");
+    fb.className = "feedback bad";
+    fb.textContent = "초성 자음을 천천히 다시 살펴볼까요?";
+    setTimeout(() => btn.classList.remove("bad"), 450);
+  }
+}
+
+document.getElementById("restartBtn").onclick = () => {
+  document.getElementById("endOverlay").classList.remove("show");
+  idx = 0; stars = 0;
+  deck = shuffle(ITEMS);
+  render();
+};
+
+deck = shuffle(ITEMS);
+render();
+</script>
+</body>
+</html>

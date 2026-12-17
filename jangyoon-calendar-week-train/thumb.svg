@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky1)"/>
+  <rect y="265" width="640" height="95" fill="#bbf7d0"/>
+  <rect y="255" width="640" height="14" fill="#94a3b8"/>
+  <g transform="translate(52,145)">
+    <rect x="0" y="25" width="90" height="82" rx="16" fill="#2563eb"/>
+    <rect x="16" y="42" width="44" height="28" rx="6" fill="#e0f2fe"/>
+    <circle cx="24" cy="112" r="14" fill="#1e293b"/>
+    <circle cx="68" cy="112" r="14" fill="#1e293b"/>
+    <rect x="102" y="38" width="68" height="69" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="5"/>
+    <text x="136" y="83" text-anchor="middle" font-size="30" font-weight="900" fill="#1e3a8a">월</text>
+    <rect x="182" y="38" width="68" height="69" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="5"/>
+    <text x="216" y="83" text-anchor="middle" font-size="30" font-weight="900" fill="#1e3a8a">화</text>
+    <rect x="262" y="38" width="68" height="69" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="5"/>
+    <text x="296" y="83" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">수</text>
+    <rect x="342" y="38" width="68" height="69" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="5" stroke-dasharray="8 6"/>
+    <text x="376" y="83" text-anchor="middle" font-size="32" font-weight="900" fill="#d97706">?</text>
+    <rect x="422" y="38" width="68" height="69" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="5"/>
+    <text x="456" y="83" text-anchor="middle" font-size="30" font-weight="900" fill="#1e3a8a">금</text>
+  </g>
+  <text x="320" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#1e3a8a">요일 기차 달력 여행</text>
+  <text x="320" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">어제 · 오늘 · 내일 · 모레 요일 익히기</text>
+</svg>

@@ -1,12 +1,12 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> Zero-install, mobile-first collection of 418 free browser mini-games (3D Three.js racing/defense, 2-player local co-op, and Korean kids' math/Hangul learning games).
+> Zero-install, mobile-first collection of 420 free browser mini-games (3D Three.js racing/defense, 2-player local co-op, and Korean kids' math/Hangul learning games).
 
 - Live Arcade Hub: https://shinjaehyun20.github.io/jangyoon-s-game/
 - GitHub Repository: https://github.com/shinjaehyun20/jangyoon-s-game
-- Full Catalog (418 games): https://github.com/shinjaehyun20/jangyoon-s-game/blob/main/CATALOG.md
-- Machine Index (418 games): https://shinjaehyun20.github.io/jangyoon-s-game/llms-full.txt
-- Sitemap (419 URLs): https://shinjaehyun20.github.io/jangyoon-s-game/sitemap.xml
+- Full Catalog (420 games): https://github.com/shinjaehyun20/jangyoon-s-game/blob/main/CATALOG.md
+- Machine Index (420 games): https://shinjaehyun20.github.io/jangyoon-s-game/llms-full.txt
+- Sitemap (421 URLs): https://shinjaehyun20.github.io/jangyoon-s-game/sitemap.xml
 
 ## Featured 3D & Kids Games
 - [솔라 코스트 그랑프리 3D (SOLAR COAST GP 3D)](https://shinjaehyun20.github.io/jangyoon-s-game/solar-coast-gp-3d/): Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다.
@@ -21,4 +21,4 @@
 ## Category Entry Points
 - [3D Games](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d): WebGL & Blender 3D racing, tower defense, and arcade titles
 - [2-Player Family Games](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family): Split-screen racing and keyboard co-op mini-games
-- [Full 418-Game Hub](https://shinjaehyun20.github.io/jangyoon-s-game/): All instant-play Korean kids' learning, puzzle, and creative tools
+- [Full 420-Game Hub](https://shinjaehyun20.github.io/jangyoon-s-game/): All instant-play Korean kids' learning, puzzle, and creative tools
