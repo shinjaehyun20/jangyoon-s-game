@@ -31,6 +31,8 @@ CATALOG_MD = REPO_ROOT / "CATALOG.md"
 STATUS_MD = REPO_ROOT / "STATUS.md"
 INDEX_HTML = REPO_ROOT / "index.html"
 SITEMAP_XML = REPO_ROOT / "sitemap.xml"
+LLMS_TXT = REPO_ROOT / "llms.txt"
+LLMS_FULL_TXT = REPO_ROOT / "llms-full.txt"
 GITHUB_ABOUT = REPO_ROOT / "docs" / "github-about.md"
 HERO_SVG = REPO_ROOT / "docs" / "assets" / "portfolio-hero.svg"
 CHANGES_MD = REPO_ROOT / "CHANGES.md"
@@ -200,9 +202,11 @@ def sync_all():
         html = re.sub(r'총 \d+개의', f'총 {count_str}개의', html)
         html = re.sub(r'\d+개 무료 브라우저', f'{count_str}개 무료 브라우저', html)
         html = re.sub(r'미니게임 \d+개', f'미니게임 {count_str}개', html)
+        html = re.sub(r'\d+개 모든 게임', f'{count_str}개 모든 게임', html)
+        html = re.sub(r'총 \d+종을', f'총 {count_str}종을', html)
         html = re.sub(r'"numberOfItems":\s*\d+', f'"numberOfItems": {count_str}', html)
         INDEX_HTML.write_text(html, encoding="utf-8")
-        print(f"[OK] index.html 메타·SEO 카운터 동기화 완료 ({count_str}개)")
+        print(f"[OK] index.html 메타·SEO·AEO 카운터 동기화 완료 ({count_str}개)")
 
     # 4b. sitemap.xml (검색엔진 유입용 루트 + 전체 게임 URL)
     sm_lines = [
@@ -217,6 +221,56 @@ def sync_all():
     sm_lines.append('</urlset>\n')
     SITEMAP_XML.write_text("".join(sm_lines), encoding="utf-8")
     print(f"[OK] sitemap.xml 동기화 완료 ({len(games) + 1} URLs)")
+
+    # 4c. llms.txt & llms-full.txt (GEO AI 검색엔진 추천용 구조화 인덱스)
+    by_id = {g.get("id"): g for g in games if g.get("id")}
+    featured_ids = [
+        "solar-coast-gp-3d",
+        "mole-royale-3d",
+        "neon-brick-breaker-3d",
+        "starweave",
+        "apex-drive",
+        "jangyoon-cloud-island-3d",
+        "monster-park",
+        "moon-rocket-math",
+    ]
+    featured_lines = []
+    for fid in featured_ids:
+        fg = by_id.get(fid)
+        if fg:
+            featured_lines.append(
+                f"- [{fg.get('title_ko', fg.get('title', fid))} ({fg.get('title', fid)})]({PAGES_BASE_URL}/{fid}/): {fg.get('description', '')}\n"
+            )
+    llms_txt = "".join([
+        f"# 장윤이 게임 놀이터 · Jangyoon's Game Arcade\n\n",
+        f"> Zero-install, mobile-first collection of {count_str} free browser mini-games (3D Three.js racing/defense, 2-player local co-op, and Korean kids' math/Hangul learning games).\n\n",
+        f"- Live Arcade Hub: {PAGES_BASE_URL}/\n",
+        f"- GitHub Repository: https://github.com/shinjaehyun20/jangyoon-s-game\n",
+        f"- Full Catalog ({count_str} games): https://github.com/shinjaehyun20/jangyoon-s-game/blob/main/CATALOG.md\n",
+        f"- Machine Index ({count_str} games): {PAGES_BASE_URL}/llms-full.txt\n",
+        f"- Sitemap ({len(games) + 1} URLs): {PAGES_BASE_URL}/sitemap.xml\n\n",
+        "## Featured 3D & Kids Games\n",
+        *featured_lines,
+        "\n## Category Entry Points\n",
+        f"- [3D Games]({PAGES_BASE_URL}/?group=3d): WebGL & Blender 3D racing, tower defense, and arcade titles\n",
+        f"- [2-Player Family Games]({PAGES_BASE_URL}/?group=family): Split-screen racing and keyboard co-op mini-games\n",
+        f"- [Full {count_str}-Game Hub]({PAGES_BASE_URL}/): All instant-play Korean kids' learning, puzzle, and creative tools\n",
+    ])
+    LLMS_TXT.write_text(llms_txt, encoding="utf-8")
+
+    llms_full_lines = [
+        f"# Jangyoon's Game Arcade — Complete {count_str}-Game Index\n",
+        f"> Root Hub: {PAGES_BASE_URL}/\n\n",
+    ]
+    for idx, g in enumerate(reversed(games), 1):
+        gid = g.get("id", "")
+        t_ko = g.get("title_ko", g.get("title", gid))
+        t_en = g.get("title", gid)
+        cat = (g.get("category") if g.get("spotlight") else "어린이/아케이드") or "어린이/아케이드"
+        desc = g.get("description", "")
+        llms_full_lines.append(f"{idx}. {t_ko} ({t_en}) [{cat}] — {PAGES_BASE_URL}/{gid}/ : {desc}\n")
+    LLMS_FULL_TXT.write_text("".join(llms_full_lines), encoding="utf-8")
+    print(f"[OK] llms.txt & llms-full.txt GEO 인덱스 동기화 완료 ({count_str}개)")
 
     # 5. docs/assets/portfolio-hero.svg (상단 'N개의 작은 모험' 포함 3곳 모두 동기화)
     if HERO_SVG.exists():

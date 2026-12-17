@@ -23,12 +23,50 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "장윤이 게임 놀이터 (Jangyoon's Game Arcade)",
-    "url": "https://shinjaehyun20.github.io/jangyoon-s-game/",
-    "inLanguage": "ko",
-    "numberOfItems": 418,
-    "description": "설치 없이 바로 실행하는 어린이·가족 무료 브라우저 3D 및 학습 미니게임 모음"
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "장윤이 게임 놀이터 (Jangyoon's Game Arcade)",
+        "url": "https://shinjaehyun20.github.io/jangyoon-s-game/",
+        "inLanguage": "ko",
+        "numberOfItems": 418,
+        "author": {
+          "@type": "Person",
+          "name": "Jaehyun Shin",
+          "url": "https://github.com/shinjaehyun20"
+        },
+        "description": "설치 없이 바로 실행하는 어린이·가족 무료 브라우저 3D 및 학습 미니게임 모음"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "장윤이 게임 놀이터는 앱 설치나 회원가입 없이 무료로 이용할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 418개 모든 게임이 별도 앱 설치, 회원가입, 광고 없이 PC·모바일 웹브라우저에서 무료로 즉시 실행됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "7세 이하 어린이나 스마트폰 모바일 환경에서도 쉽게 조작할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 모바일 390px 화면에 맞춘 큰 터치 버튼과 7세 자동조향 보조 모드를 제공해 어린아이와 부모가 함께 즐기기 좋습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 종류의 브라우저 미니게임들이 수록되어 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "솔라 코스트 그랑프리 3D·별길 요새 같은 3D 아케이드·디펜스부터 한 키보드 2인 협동/대전 레이싱, 초등 1학년 한글·수학·시계 학습 게임까지 총 418종을 제공합니다."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -47,9 +85,9 @@
       </header>
 
       <div id="gameGrid" class="game-grid" role="list" aria-live="polite">
-        <div class="game-tile skeleton" aria-hidden="true"><div class="game-thumbnail"></div><div class="game-info"><div class="sk-line sk-title"></div><div class="sk-line"></div></div></div>
-        <div class="game-tile skeleton" aria-hidden="true"><div class="game-thumbnail"></div><div class="game-info"><div class="sk-line sk-title"></div><div class="sk-line"></div></div></div>
-        <div class="game-tile skeleton" aria-hidden="true"><div class="game-thumbnail"></div><div class="game-info"><div class="sk-line sk-title"></div><div class="sk-line"></div></div></div>
+        <div class="game-tile skeleton" aria-hidden="true"><div class="game-thumbnail"></div><div class="sk-line sk-title"></div><div class="sk-line"></div></div>
+        <div class="game-tile skeleton" aria-hidden="true"><div class="game-thumbnail"></div><div class="sk-line sk-title"></div><div class="sk-line"></div></div>
+        <div class="game-tile skeleton" aria-hidden="true"><div class="game-thumbnail"></div><div class="sk-line sk-title"></div><div class="sk-line"></div></div>
       </div>
     </main>
   </div>

@@ -45,6 +45,8 @@ SYNCED_METADATA_FILES = (
     "STATUS.md",
     "sitemap.xml",
     "robots.txt",
+    "llms.txt",
+    "llms-full.txt",
     "docs/github-about.md",
     "index.html",
     "docs/assets/portfolio-hero.svg",

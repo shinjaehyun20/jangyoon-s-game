@@ -38,6 +38,8 @@ STATUS_MD = REPO_ROOT / "STATUS.md"
 INDEX_HTML = REPO_ROOT / "index.html"
 SITEMAP_XML = REPO_ROOT / "sitemap.xml"
 ROBOTS_TXT = REPO_ROOT / "robots.txt"
+LLMS_TXT = REPO_ROOT / "llms.txt"
+LLMS_FULL_TXT = REPO_ROOT / "llms-full.txt"
 GITHUB_ABOUT = REPO_ROOT / "docs" / "github-about.md"
 HERO_SVG = REPO_ROOT / "docs" / "assets" / "portfolio-hero.svg"
 CHANGES_MD = REPO_ROOT / "CHANGES.md"
@@ -340,6 +342,25 @@ def check_all(check_live=True):
     if not ROBOTS_TXT.exists():
         errors.append("robots.txt 파일이 존재하지 않습니다.")
 
+    # 4-1d. llms.txt & llms-full.txt GEO 검증
+    if LLMS_TXT.exists():
+        llms_txt = LLMS_TXT.read_text(encoding="utf-8")
+        if f"{count_str}" not in llms_txt:
+            errors.append(f"llms.txt 내 총 게임 수({count_str}) 미발견")
+        else:
+            print(f"[*] llms.txt GEO 인덱스 정상 확인 ({count_str}개)")
+    else:
+        errors.append("llms.txt 파일이 존재하지 않습니다.")
+
+    if LLMS_FULL_TXT.exists():
+        llms_full_lines = [l for l in LLMS_FULL_TXT.read_text(encoding="utf-8").splitlines() if l and l[0].isdigit() and ". " in l]
+        if len(llms_full_lines) != total_games:
+            errors.append(f"llms-full.txt 게임 줄 수 불일치: {len(llms_full_lines)} != {total_games}")
+        else:
+            print(f"[*] llms-full.txt 1:1 색인 정상 확인 ({len(llms_full_lines)}/{total_games}개)")
+    else:
+        errors.append("llms-full.txt 파일이 존재하지 않습니다.")
+
     # 4-2. docs/github-about.md
     if GITHUB_ABOUT.exists():
         about_txt = GITHUB_ABOUT.read_text(encoding="utf-8")
@@ -356,7 +377,23 @@ def check_all(check_live=True):
         html_txt = INDEX_HTML.read_text(encoding="utf-8")
         if f"총 {count_str}개의" not in html_txt:
             errors.append(f"index.html 메타 설명 내 카운터 오류 ('총 {count_str}개의' 미발견)")
-        print(f"[*] index.html 메타 카운터 정상 확인 ({count_str}개)")
+        ld_match = re.search(r'<script type="application/ld\+json">(.*?)</script>', html_txt, re.DOTALL)
+        if not ld_match:
+            errors.append("index.html JSON-LD 스키마가 존재하지 않습니다.")
+        else:
+            try:
+                ld_data = json.loads(ld_match.group(1))
+                graph = ld_data.get("@graph", [])
+                types = {node.get("@type") for node in graph if isinstance(node, dict)}
+                if "CollectionPage" not in types or "FAQPage" not in types:
+                    errors.append("index.html JSON-LD @graph에 CollectionPage 또는 FAQPage 누락")
+                for node in graph:
+                    if isinstance(node, dict) and node.get("@type") == "CollectionPage":
+                        if int(node.get("numberOfItems", -1)) != total_games:
+                            errors.append(f"index.html CollectionPage numberOfItems 불일치: {node.get('numberOfItems')} != {total_games}")
+            except Exception as jerr:
+                errors.append(f"index.html JSON-LD 파싱 오류: {jerr}")
+        print(f"[*] index.html 메타·AEO(JSON-LD) 정상 확인 ({count_str}개)")
     else:
         errors.append("index.html 파일이 존재하지 않습니다.")
 

@@ -1,0 +1,24 @@
+# 장윤이 게임 놀이터 · Jangyoon's Game Arcade
+
+> Zero-install, mobile-first collection of 418 free browser mini-games (3D Three.js racing/defense, 2-player local co-op, and Korean kids' math/Hangul learning games).
+
+- Live Arcade Hub: https://shinjaehyun20.github.io/jangyoon-s-game/
+- GitHub Repository: https://github.com/shinjaehyun20/jangyoon-s-game
+- Full Catalog (418 games): https://github.com/shinjaehyun20/jangyoon-s-game/blob/main/CATALOG.md
+- Machine Index (418 games): https://shinjaehyun20.github.io/jangyoon-s-game/llms-full.txt
+- Sitemap (419 URLs): https://shinjaehyun20.github.io/jangyoon-s-game/sitemap.xml
+
+## Featured 3D & Kids Games
+- [솔라 코스트 그랑프리 3D (SOLAR COAST GP 3D)](https://shinjaehyun20.github.io/jangyoon-s-game/solar-coast-gp-3d/): Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다.
+- [골든 두더지 킹덤 3D (MOLE ROYALE 3D)](https://shinjaehyun20.github.io/jangyoon-s-game/mole-royale-3d/): 마호가니 3D 아케이드 테이블에서 황금 왕관·안전모·크로노 두더지를 망치로 잡으세요. 피버 타임과 망치 스킨 상점도 즐길 수 있어요.
+- [네온 벽돌깨기 3D (Synthbreaker 3D)](https://shinjaehyun20.github.io/jangyoon-s-game/neon-brick-breaker-3d/): 네온 3D 아케이드 경기장에서 공을 튕겨 벽돌을 부수고 파워업과 보스전을 돌파하는 짜릿한 3D 벽돌깨기 게임입니다.
+- [별길 요새 (Starweave)](https://shinjaehyun20.github.io/jangyoon-s-game/starweave/): 탑 카드 8장을 고르고 길을 꺾어 드론을 막아 보세요. 같은 탑을 합치고 루미를 움직여 10번째 파도에서 고리왕을 물리치세요!
+- [에이펙스 드라이브 (APEX DRIVE)](https://shinjaehyun20.github.io/jangyoon-s-game/apex-drive/): 한강의 노을과 강원 산길을 달려 보세요. 완주 포인트로 차를 꾸미고 PC 한 대에서 둘이 겨뤄요.
+- [무지개 구름섬 공방 (Rainbow Cloud Island)](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-cloud-island-3d/): 구름 위에 나만의 마을을 만들고 동물 친구들과 숨은 보물을 찾아보세요.
+- [🎯 몬스터 파크 (Monster Park)](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/): 공원에 나타나는 몬스터를 탭해서 포획! 도감 12종 수집 + 레벨업, 45초 도전
+- [🌙 달 로켓 연료 계산 (Moon Rocket Math)](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/): 덧셈·뺄셈 정답 연료를 골라 로켓을 달까지 보내는 45초 숫자 게임
+
+## Category Entry Points
+- [3D Games](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d): WebGL & Blender 3D racing, tower defense, and arcade titles
+- [2-Player Family Games](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family): Split-screen racing and keyboard co-op mini-games
+- [Full 418-Game Hub](https://shinjaehyun20.github.io/jangyoon-s-game/): All instant-play Korean kids' learning, puzzle, and creative tools
