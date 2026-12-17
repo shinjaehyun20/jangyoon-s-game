@@ -33,7 +33,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 GAMES_JSON = REPO_ROOT / "games.json"
 MENU_JSON = REPO_ROOT / "menu.json"
 README_MD = REPO_ROOT / "README.md"
+CATALOG_MD = REPO_ROOT / "CATALOG.md"
+STATUS_MD = REPO_ROOT / "STATUS.md"
 INDEX_HTML = REPO_ROOT / "index.html"
+SITEMAP_XML = REPO_ROOT / "sitemap.xml"
+ROBOTS_TXT = REPO_ROOT / "robots.txt"
 GITHUB_ABOUT = REPO_ROOT / "docs" / "github-about.md"
 HERO_SVG = REPO_ROOT / "docs" / "assets" / "portfolio-hero.svg"
 CHANGES_MD = REPO_ROOT / "CHANGES.md"
@@ -256,31 +260,22 @@ def check_all(check_live=True):
     # [4] 카운터 및 문서 동기화 전수 검증 (README.md, index.html, docs/github-about.md, CHANGES.md, SVG)
     count_str = str(total_games)
     
-    # 4-1. README.md
+    # 4-1. README.md (모바일 렌더링 보장 <= 25KB + 핵심 카운터/변경사항)
     if README_MD.exists():
         readme_txt = README_MD.read_text(encoding="utf-8")
+        readme_bytes = len(readme_txt.encode("utf-8"))
+        if readme_bytes > 25000:
+            errors.append(f"README.md 크기 초과 ({readme_bytes}B > 25000B) — 모바일 렌더링 실패 방지 위해 CATALOG.md 분리 필수")
         if f"games-{count_str}-6C5CE7" not in readme_txt:
             errors.append(f"README.md 배지 카운터 오류 (badge/games-{count_str}-6C5CE7 미발견)")
         if f"어린이 미니게임 {count_str}개" not in readme_txt:
             errors.append(f"README.md 상단 설명 카운터 오류 ('어린이 미니게임 {count_str}개' 미발견)")
-        if f"[{count_str}개의 게임을" not in readme_txt:
+        if f"{count_str}개의 게임을" not in readme_txt:
             errors.append(f"README.md 히어로 링크 카운터 오류 ('{count_str}개의 게임을' 미발견)")
-        if f"전체 {count_str}개 게임 목록" not in readme_txt:
-            errors.append(f"README.md summary 카운터 오류 ('전체 {count_str}개 게임 목록' 미발견)")
-        
-        # README.md 게임 목록 표 행 1:1 정합성 검증
-        details_match = re.search(r'<details>\s*<summary><strong>전체 \d+개 게임 목록 펼치기</strong></summary>(.*?)</details>', readme_txt, re.DOTALL)
-        if not details_match:
-            errors.append("README.md 내 전체 게임 목록 <details> 표가 존재하지 않습니다.")
-        else:
-            table_rows = [l for l in details_match.group(1).splitlines() if l.strip().startswith('| [')]
-            if len(table_rows) != total_games:
-                errors.append(f"README.md 게임 목록 표 행 개수 불일치: 표({len(table_rows)}행) != games.json({total_games}개)")
-            else:
-                print(f"[*] README.md 게임 목록 표 1:1 동기화 정상 확인 ({len(table_rows)}/{total_games}행)")
+        if f"전체 {count_str}개 게임 목록" not in readme_txt or "CATALOG.md" not in readme_txt:
+            errors.append(f"README.md 전체 목록 링크/카운터 오류 ('전체 {count_str}개 게임 목록' + CATALOG.md 미발견)")
 
-        # README.md 최근 변경사항 섹션 내 최신 총 게임 수 및 게임 타이틀 일치 검증
-        recent_changes_match = re.search(r'## 최근 변경사항 \(\d{4}-\d{2}\)(.*?)(?=\n## |\Z)', readme_txt, re.DOTALL)
+        recent_changes_match = re.search(r'## 최근 변경사항 \(\d{4}-\d{2}\)(.*?)(?=\n---|\n## |\Z)', readme_txt, re.DOTALL)
         if not recent_changes_match:
             errors.append("README.md 내 '## 최근 변경사항' 섹션이 발견되지 않았습니다.")
         else:
@@ -288,17 +283,16 @@ def check_all(check_live=True):
             if f"(총 {count_str}개)" not in rc_content and f"총 {count_str}개" not in rc_content:
                 errors.append(f"README.md '## 최근 변경사항' 내 최신 총 게임 카운터('총 {count_str}개') 미반영")
             else:
-                print(f"[*] README.md 최근 변경사항 최신 총 게임 카운터 정상 확인 (총 {count_str}개)")
+                print(f"[*] README.md 경량 검증 ({readme_bytes}B) & 최근 변경사항 카운터 확인 (총 {count_str}개)")
 
             if len(games) >= 2:
-                for g in recent_games(games):
+                for g in recent_games(games):
                     t_ko = g.get("title_ko", "")
                     t_en = g.get("title", "")
                     gid = g.get("id", "")
                     if t_ko and (t_ko not in rc_content and gid not in rc_content and t_en not in rc_content):
                         errors.append(f"README.md '## 최근 변경사항' 내 최신 게임 '{t_ko}'({gid}) 미등록")
 
-        # README.md 중복 섹션 헤더 검출
         for h_year in ["2026-09", "2026-08", "2026-07", "2026-06", "2026-05", "2026-04"]:
             header_pattern = f"## 최근 변경사항 ({h_year})"
             h_count = readme_txt.count(header_pattern)
@@ -306,6 +300,33 @@ def check_all(check_live=True):
                 errors.append(f"README.md 내 '{header_pattern}' 중복 헤더 검출 ({h_count}회)")
     else:
         errors.append("README.md 파일이 존재하지 않습니다.")
+
+    # 4-1b. CATALOG.md 1:1 정합성 검증
+    if CATALOG_MD.exists():
+        cat_txt = CATALOG_MD.read_text(encoding="utf-8")
+        cat_rows = [l for l in cat_txt.splitlines() if l.strip().startswith("| ") and "./" in l]
+        if len(cat_rows) != total_games:
+            errors.append(f"CATALOG.md 게임 목록 표 행 개수 불일치: 표({len(cat_rows)}행) != games.json({total_games}개)")
+        else:
+            print(f"[*] CATALOG.md 게임 목록 표 1:1 동기화 정상 확인 ({len(cat_rows)}/{total_games}행)")
+    else:
+        errors.append("CATALOG.md 파일이 존재하지 않습니다.")
+
+    # 4-1c. sitemap.xml & robots.txt SEO 검증
+    if SITEMAP_XML.exists():
+        try:
+            sm_root = ET.parse(str(SITEMAP_XML)).getroot()
+            url_nodes = [el for el in sm_root if el.tag.endswith("url")]
+            if len(url_nodes) < total_games + 1:
+                errors.append(f"sitemap.xml URL 수 부족 ({len(url_nodes)} < {total_games + 1})")
+            else:
+                print(f"[*] sitemap.xml XML 및 URL 수 정상 확인 ({len(url_nodes)}개)")
+        except ET.ParseError as pe:
+            errors.append(f"sitemap.xml XML 구문 오류: {pe}")
+    else:
+        errors.append("sitemap.xml 파일이 존재하지 않습니다.")
+    if not ROBOTS_TXT.exists():
+        errors.append("robots.txt 파일이 존재하지 않습니다.")
 
     # 4-2. docs/github-about.md
     if GITHUB_ABOUT.exists():
@@ -327,12 +348,16 @@ def check_all(check_live=True):
     else:
         errors.append("index.html 파일이 존재하지 않습니다.")
 
-    # 4-4. portfolio-hero.svg
+    # 4-4. portfolio-hero.svg (3개 카운터 모두 정확히 일치 검증)
     if HERO_SVG.exists():
         hero_txt = HERO_SVG.read_text(encoding="utf-8")
-        if f">{count_str}</text>" not in hero_txt and f"{count_str}개 어린이용" not in hero_txt:
-            errors.append(f"portfolio-hero.svg 내 카운터 오류 ({count_str} 미발견)")
-        print(f"[*] portfolio-hero.svg 카운터 정상 확인 ({count_str}개)")
+        if (
+            f">{count_str}</text>" not in hero_txt
+            or f"{count_str}개 어린이용" not in hero_txt
+            or f"{count_str}개의 작은 모험" not in hero_txt
+        ):
+            errors.append(f"portfolio-hero.svg 내 카운터 불일치 (기대값: {count_str}개 / {count_str}개의 작은 모험)")
+        print(f"[*] portfolio-hero.svg 3개 카운터 정상 확인 ({count_str}개)")
     else:
         errors.append("portfolio-hero.svg 파일이 존재하지 않습니다.")
 
@@ -351,7 +376,7 @@ def check_all(check_live=True):
         if gh_view.returncode == 0:
             gh_desc = json.loads(gh_view.stdout).get("description", "")
             if count_str not in gh_desc:
-                warnings.append(f"GitHub Repo Description differs from catalog count {count_str}; remote metadata left unchanged.")
+                warnings.append(f"GitHub Repo Description differs from catalog count {count_str}; remote metadata left unchanged.")
             else:
                 print(f"[*] GitHub Repo Description 최신 일치 확인 -> {gh_desc}")
     except Exception as e:

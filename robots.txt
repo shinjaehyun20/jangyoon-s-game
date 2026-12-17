@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shinjaehyun20.github.io/jangyoon-s-game/sitemap.xml

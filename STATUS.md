@@ -1,10 +1,10 @@
 # STATUS.md — jangyoon-s-game
 
 ## 상태
-100개 이상 게임 수록, 거의 매일 신규 게임 추가 중(최근 2026-07-03 햄스터 쳇바퀴·무당벌레 잎사귀 건너기 2종 추가). [SOURCE: README.md §"최근 변경사항 (2026-07)"]
+총 418개 게임 수록 및 GitHub Pages 라이브 운영 중 (최근 2026-12-17 `솔라 코스트 그랑프리 3D` 포함 3D·초등 놀이 업데이트 반영). [SOURCE: README.md · CATALOG.md]
 
 ## 최근 활동일
-2026-07-02 (22:49 UTC) [SOURCE: jangyoon-s-game/CHANGES.md 실측 mtime]
+2026-12-17 (KST) [SOURCE: games.json · CHANGES.md]
 
 ## 다음 단계
-미기재 (세션에서 갱신)
+Playwright 회귀 QA + 메타데이터·카탈로그·사이트맵 자동 동기화 유지

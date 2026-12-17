@@ -54,15 +54,15 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual([], live_metadata_errors(self.games, list(reversed(self.games))))
 
     def test_two_game_korean_content_readme_and_home_links(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        catalog = (ROOT / "CATALOG.md").read_text(encoding="utf-8")
         for game in self.games:
             if game["id"] not in {"compass-treasure-safari", "star-magnet-lab"}:
                 continue
             self.assertRegex(game["description"], r"[가-힣]")
             self.assertEqual(game["description"], game["subtitle"])
             self.assertEqual(game["thumb"], game["thumbnail"])
-            self.assertIn(game["title_ko"], readme)
-            self.assertIn(game["description"], readme)
+            self.assertIn(game["title_ko"], catalog)
+            self.assertIn(game["description"], catalog)
             html = (ROOT / game["path"]).read_text(encoding="utf-8")
             self.assertIn('href="../index.html" id="homeBtn"', html)
             self.assertEqual(3, html.count('href="../index.html"'))
@@ -84,7 +84,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertTrue(any("duplicate" in e for e in catalog_content_errors(games)))
 
     def test_sync_preserves_existing_games_and_is_idempotent(self):
-        names = ("GAMES_JSON", "MENU_JSON", "README_MD", "INDEX_HTML", "GITHUB_ABOUT", "HERO_SVG", "CHANGES_MD")
+        names = ("GAMES_JSON", "MENU_JSON", "README_MD", "CATALOG_MD", "STATUS_MD", "INDEX_HTML", "SITEMAP_XML", "GITHUB_ABOUT", "HERO_SVG", "CHANGES_MD")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in names:
@@ -121,6 +121,16 @@ class RegistrationTests(unittest.TestCase):
                 self.assertFalse(sync_metadata.sync_all())
                 self.assertEqual(before_rejected, {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()})
 
+
+    def test_readme_is_mobile_lightweight_and_hero_svg_has_all_counters(self):
+        readme_bytes = (ROOT / "README.md").read_bytes()
+        self.assertLessEqual(len(readme_bytes), 25000)
+        count_str = str(len(self.games))
+        hero_txt = (ROOT / "docs" / "assets" / "portfolio-hero.svg").read_text(encoding="utf-8")
+        self.assertIn(f">{count_str}</text>", hero_txt)
+        self.assertIn(f"{count_str}개 어린이용", hero_txt)
+        self.assertIn(f"{count_str}개의 작은 모험", hero_txt)
+        self.assertNotIn("329개의 작은 모험", hero_txt)
 
 if __name__ == "__main__":
     unittest.main()
