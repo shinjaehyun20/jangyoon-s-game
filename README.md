@@ -78,7 +78,7 @@
 </table>
 
 <p align="center">
-  <img src="docs/assets/product-preview.png" alt="실제 게임 카탈로그 화면" width="92%" />
+  <img src="docs/assets/arcade-preview.png" alt="실제 게임 카탈로그 화면" width="92%" />
 </p>
 
 ---
