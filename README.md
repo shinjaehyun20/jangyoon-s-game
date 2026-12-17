@@ -1,13 +1,13 @@
 # 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 417개.
+> 설치 없이 바로 여는, 터치 중심 어린이 미니게임 418개.
 
-[![Games](https://img.shields.io/badge/games-417-6C5CE7)](games.json)
+[![Games](https://img.shields.io/badge/games-418-6C5CE7)](games.json)
 [![Stack](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-FFB703)](#프로젝트-구조)
 [![Pages](https://img.shields.io/badge/play-GitHub%20Pages-00B894)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![417개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
+[![418개의 게임을 한 곳에서 고르는 장윤이 게임 놀이터](docs/assets/portfolio-hero.svg)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
 **[지금 게임 고르기](https://shinjaehyun20.github.io/jangyoon-s-game/)** · [처음이면 몬스터 파크](https://shinjaehyun20.github.io/jangyoon-s-game/monster-park/) · [학습 게임 달 로켓 수학](https://shinjaehyun20.github.io/jangyoon-s-game/moon-rocket-math/)
 
@@ -27,7 +27,7 @@
 ## 게임 목록
 
 <details>
-<summary><strong>전체 417개 게임 목록 펼치기</strong></summary>
+<summary><strong>전체 418개 게임 목록 펼치기</strong></summary>
 
 | 게임 | 설명 | 카테고리 |
 |---|---|---|
@@ -448,6 +448,7 @@
 | [별길 요새 (starweave)](./starweave/index.html) | 탑 카드 8장을 고르고 길을 꺾어 드론을 막아 보세요. 같은 탑을 합치고 루미를 움직여 10번째 파도에서 고리왕을 물리치세요! | 3D 전략 |
 | [🎮 반대말 열기구 탐험 (jangyoon-opposite-hotair-balloon)](./jangyoon-opposite-hotair-balloon/index.html) | 파란 하늘에 떠오른 그림·낱말 열기구를 보고 네 개의 구름 보기 중 뜻이 반대인 낱말 구름을 터치해 8개의 열기구를 무지개 구름 위로 높이 띄우는 초등 1학년 국어 어휘 탐험 놀이입니다. | 어린이/아케이드 |
 | [🎮 시계 빵집 30분 오븐 (jangyoon-clock-halfhour-bakery)](./jangyoon-clock-halfhour-bakery/index.html) | 빵집 오븐 아날로그 시계의 빨간 짧은 바늘(시)과 파란 긴 바늘(12 정각·6 삼십 분)을 관찰해 알맞은 시각 버튼을 눌러 크루아상·식빵·딸기 머핀 8가지를 제시간에 구워 내는 초등 1학년 시계 읽기 놀이입니다. | 어린이/아케이드 |
+| [솔라 코스트 그랑프리 3D (solar-coast-gp-3d)](./solar-coast-gp-3d/index.html) | Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다. | 3D 레이싱 |
 
 </details>
 
@@ -623,6 +624,8 @@ VS Code `Live Server` 확장을 써도 된다.
 - **호스팅**: GitHub Pages (정적)
 
 ## 최근 변경사항 (2026-12)
+- 2026-12-17: [솔라 코스트 그랑프리 3D](solar-coast-gp-3d/index.html), [🎮 시계 빵집 30분 오븐](jangyoon-clock-halfhour-bakery/index.html), [🎮 반대말 열기구 탐험](jangyoon-opposite-hotair-balloon/index.html) (총 418개)
+
 - 2026-12-17: [🎮 시계 빵집 30분 오븐](jangyoon-clock-halfhour-bakery/index.html), [🎮 반대말 열기구 탐험](jangyoon-opposite-hotair-balloon/index.html) (총 417개)
 
 - 2026-12-16: [별길 요새](starweave/index.html), [네온 벽돌깨기 3D](neon-brick-breaker-3d/index.html), [🎮 물음표·느낌표·마침표 숲속 우체국](jangyoon-sentence-mark-postoffice/index.html), [🎮 십의 자리·일의 자리 구슬 공방](jangyoon-place-value-bead-shop/index.html) (총 415개)

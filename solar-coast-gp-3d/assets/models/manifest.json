@@ -1,0 +1,100 @@
+{
+  "assets": [
+    {
+      "file": "kart_player.glb",
+      "bytes": 334388,
+      "vertices": 6354,
+      "triangles": 12484,
+      "materials": 9,
+      "bbox_blender_zup": {
+        "width_x": 2.37,
+        "length_y": 3.599,
+        "height_z": 1.429
+      }
+    },
+    {
+      "file": "kart_rival_azure.glb",
+      "bytes": 334400,
+      "vertices": 6354,
+      "triangles": 12484,
+      "materials": 9,
+      "bbox_blender_zup": {
+        "width_x": 2.292,
+        "length_y": 3.67,
+        "height_z": 1.395
+      }
+    },
+    {
+      "file": "kart_rival_gold.glb",
+      "bytes": 334448,
+      "vertices": 6354,
+      "triangles": 12484,
+      "materials": 9,
+      "bbox_blender_zup": {
+        "width_x": 2.41,
+        "length_y": 3.527,
+        "height_z": 1.434
+      }
+    },
+    {
+      "file": "start_gantry.glb",
+      "bytes": 100100,
+      "vertices": 1826,
+      "triangles": 3608,
+      "materials": 5,
+      "bbox_blender_zup": {
+        "width_x": 18.84,
+        "length_y": 1.9,
+        "height_z": 8.45
+      }
+    },
+    {
+      "file": "boost_ring.glb",
+      "bytes": 51832,
+      "vertices": 990,
+      "triangles": 1956,
+      "materials": 3,
+      "bbox_blender_zup": {
+        "width_x": 6.95,
+        "length_y": 0.44,
+        "height_z": 6.24
+      }
+    },
+    {
+      "file": "palm_tree.glb",
+      "bytes": 111008,
+      "vertices": 2208,
+      "triangles": 4340,
+      "materials": 3,
+      "bbox_blender_zup": {
+        "width_x": 7.235,
+        "length_y": 7.093,
+        "height_z": 8.626
+      }
+    },
+    {
+      "file": "star_crystal.glb",
+      "bytes": 22028,
+      "vertices": 412,
+      "triangles": 820,
+      "materials": 2,
+      "bbox_blender_zup": {
+        "width_x": 2.41,
+        "length_y": 0.642,
+        "height_z": 2.41
+      }
+    },
+    {
+      "file": "lighthouse_villa.glb",
+      "bytes": 50148,
+      "vertices": 754,
+      "triangles": 1472,
+      "materials": 4,
+      "bbox_blender_zup": {
+        "width_x": 7.637,
+        "length_y": 4.937,
+        "height_z": 16.92
+      }
+    }
+  ]
+}

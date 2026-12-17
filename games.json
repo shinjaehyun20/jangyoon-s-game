@@ -1,5 +1,19 @@
 [
   {
+    "id": "solar-coast-gp-3d",
+    "title": "SOLAR COAST GP 3D",
+    "title_ko": "솔라 코스트 그랑프리 3D",
+    "description": "Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다.",
+    "category": "3D 레이싱",
+    "collections": [
+      "family"
+    ],
+    "spotlight": true,
+    "created": "2026-12-17",
+    "thumbnail": "solar-coast-gp-3d/thumb.svg",
+    "path": "solar-coast-gp-3d/index.html"
+  },
+  {
     "id": "jangyoon-clock-halfhour-bakery",
     "number": "#117",
     "title": "시계 빵집 30분 오븐",
