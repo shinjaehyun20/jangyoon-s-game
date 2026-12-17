@@ -398,7 +398,12 @@ def check_all(check_live=True):
     try:
         br_res = subprocess.run(["git", "branch", "-r", "--merged", "origin/main"], capture_output=True, text=True, cwd=str(REPO_ROOT), timeout=5)
         if br_res.returncode == 0:
-            lingering = [b.strip() for b in br_res.stdout.splitlines() if b.strip() and not b.strip().endswith("origin/main") and not b.strip().endswith("origin/HEAD")]
+            protected = {"origin/main", "origin/master", "origin/HEAD"}
+            lingering = [
+                b.strip()
+                for b in br_res.stdout.splitlines()
+                if b.strip().startswith("origin/") and "->" not in b and b.strip() not in protected
+            ]
             if lingering:
                 warnings.append(f"origin/main에 머지된 후 삭제되지 않은 원격 브랜치 발견: {', '.join(lingering)}")
     except Exception:
