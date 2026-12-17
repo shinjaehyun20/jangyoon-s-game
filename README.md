@@ -85,13 +85,12 @@
 
 ## 🎮 카테고리별 바로 플레이 · Play by Category
 
-| 카테고리 | 대표 경험 | 입력 방식 | 바로 열기 |
-|---|---|---|---|
-| **🏎️ 3D 레이싱·액션** | 솔라 코스트 그랑프리 3D, 별길 요새, 구름섬 공방 | 터치 · 키보드 | [3D 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d) |
-| **👨‍👧 아빠와 함께 (2인)** | 에이펙스 드라이브 화면 분할 레이싱, 협동 미니게임 | 한 키보드 WASD + 방향키 | [2인 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family) |
-| **📚 한글·수학·시계** | 달 로켓 수학, 초성 마술 모자, 시계 빵집 30분 오븐 | 쉬운 터치 · 선택 | [전체 목록 보기 →](https://shinjaehyun20.github.io/jangyoon-s-game/) |
-| **🎨 만들기·창의** | 색칠 놀이, 픽셀 아트, 레일 공방, 피아노 놀이 | 드래그 · 그리기 · 연주 | [아케이드 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/) |
-| **🦊 모험·전통·가족** | 터널 달리기, 우봉고, 스도쿠, 성냥치기, 제기차기 | 타이밍 · 퍼즐 | [전체 418개 게임 목록 (`CATALOG.md`) →](CATALOG.md) |
+| 카테고리 · 대표 게임 | 바로 열기 |
+|---|---|
+| **🏎️ 3D 레이싱·액션** — 솔라 코스트 그랑프리 3D · 별길 요새 · 구름섬 공방 (터치·키보드) | [3D 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d) |
+| **👨‍👧 아빠와 함께 (2인)** — 에이펙스 드라이브 화면 분할 · 협동 놀이 (WASD + 방향키) | [2인 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family) |
+| **📚 한글·수학·시계** — 달 로켓 수학 · 초성 마술 모자 · 시계 빵집 30분 오븐 | [아케이드 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/) |
+| **🎨 만들기·모험·전통** — 색칠 놀이 · 우봉고 · 스도쿠 · 터널 달리기 · 제기차기 | [전체 418개 목록 (`CATALOG.md`) →](CATALOG.md) |
 
 ---
 

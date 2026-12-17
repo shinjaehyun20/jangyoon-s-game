@@ -120,11 +120,13 @@ def sync_all():
     if README_MD.exists():
         readme = README_MD.read_text(encoding="utf-8")
 
-        # 배지·상단·링크 카운터 동기화
+        # 배지·상단·영문·링크 카운터 동기화
         readme = re.sub(r'badge/games-\d+-6C5CE7', f'badge/games-{count_str}-6C5CE7', readme)
         readme = re.sub(r'어린이 미니게임 \d+개', f'어린이 미니게임 {count_str}개', readme)
+        readme = re.sub(r'\b\d+ Zero-Install Browser Games', f'{count_str} Zero-Install Browser Games', readme)
         readme = re.sub(r'\b\d+개의 게임을', f'{count_str}개의 게임을', readme)
         readme = re.sub(r'전체 \d+개 게임 목록', f'전체 {count_str}개 게임 목록', readme)
+        readme = re.sub(r'전체 \d+개 목록', f'전체 {count_str}개 목록', readme)
 
         # 최근 변경사항 섹션 처리
         rc_header = f"## 최근 변경사항 ({year_month})"
