@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>거울 나비 대칭 공방</title>
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --card: #FFFFFF;
+    --ink: #2B2A29;
+    --muted: #6E6A63;
+    --accent: #F97316;
+    --ok: #16A34A;
+    --line: #E8DEC8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    background: radial-gradient(circle at 20% 10%, #FFF3DC 0%, var(--bg) 60%, #FDEEE0 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    display: flex; flex-direction: column;
+  }
+  header {
+    height: 54px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.88); border-bottom: 1.5px solid var(--line); flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; color: var(--ink); font-weight: 800; font-size: 14px;
+    background: #FFF3E0; border: 1.5px solid #FDBA74; padding: 7px 12px; border-radius: 12px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .title-wrap { text-align: center; }
+  .title-wrap h1 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+  .hud { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+  .pill { background: #FEF3C7; border: 1.5px solid #FCD34D; padding: 5px 10px; border-radius: 999px; }
+
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 10px 14px 14px; min-height: 0; gap: 8px;
+  }
+  .prompt-card {
+    width: 100%; max-width: 520px; background: var(--card); border: 2px solid var(--line);
+    border-radius: 18px; padding: 10px 14px; text-align: center;
+    box-shadow: 0 4px 12px rgba(120, 80, 20, 0.06);
+  }
+  .stage-name { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .prompt-text { font-size: 16px; font-weight: 800; margin: 0; word-break: keep-all; }
+
+  .board-wrap {
+    flex: 1; width: 100%; max-width: 520px; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+    padding: 12px; position: relative; box-shadow: 0 8px 22px rgba(120, 80, 20, 0.08);
+  }
+  .butterfly-stage {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%;
+  }
+  .wing {
+    display: grid; gap: 6px; padding: 8px; border-radius: 20px; background: #FFFDF9;
+    border: 2px dashed #E5D5B8;
+  }
+  .wing-right { border-style: solid; border-color: #FDBA74; background: #FFFBF4; }
+  .mirror-axis {
+    width: 18px; height: 82%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    flex-shrink: 0;
+  }
+  .body-head { width: 14px; height: 14px; border-radius: 50%; background: #4A3728; }
+  .body-line { width: 8px; flex: 1; border-radius: 999px; background: repeating-linear-gradient(180deg, #4A3728 0 12px, #785A40 12px 20px); }
+
+  .cell {
+    width: 56px; height: 56px; border-radius: 14px; border: 2px solid #E7DEC9;
+    background: #FAF6EE; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; transition: transform 0.12s ease, background 0.15s ease;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .wing-left .cell { cursor: default; }
+  .cell.filled { border-color: rgba(0,0,0,0.14); color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.14); }
+  .cell.hint-glow { animation: pulse 0.8s ease-in-out 2; border-color: #F97316; box-shadow: 0 0 0 4px rgba(249,115,22,0.28); }
+  .cell.wrong-shake { animation: shake 0.3s ease; border-color: #EF4444; background: #FEE2E2; }
+  .cell:active { transform: scale(0.92); }
+
+  @media (max-width: 420px) {
+    .cell { width: 42px; height: 42px; border-radius: 11px; font-size: 18px; }
+    .wing { gap: 4px; padding: 6px; }
+  }
+
+  .controls {
+    width: 100%; max-width: 520px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .palette { display: flex; gap: 8px; align-items: center; }
+  .swatch {
+    width: 44px; height: 44px; border-radius: 14px; border: 3px solid transparent;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #fff; font-weight: 900; box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  }
+  .swatch.active { border-color: #1F2937; transform: translateY(-2px) scale(1.06); }
+  .btn-group { display: flex; gap: 6px; }
+  .action-btn {
+    height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px solid #D6C7A9;
+    background: #FFF; font-weight: 800; font-size: 14px; color: var(--ink); cursor: pointer;
+  }
+  .action-btn.primary { background: var(--accent); color: #fff; border-color: #EA580C; }
+
+  .feedback-bar {
+    height: 26px; font-size: 14px; font-weight: 800; color: var(--muted); text-align: center;
+  }
+  .feedback-bar.ok { color: var(--ok); }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(30,24,18,0.52); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 30;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 360px; background: #FFF; border-radius: 24px; padding: 24px 20px;
+    text-align: center; border: 3px solid #FDBA74; box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  }
+  .modal h2 { margin: 6px 0 8px; font-size: 22px; }
+  .modal p { margin: 0 0 16px; color: var(--muted); font-weight: 700; line-height: 1.5; word-break: keep-all; }
+  .modal button {
+    width: 100%; height: 48px; border-radius: 14px; border: none; background: var(--accent);
+    color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈</a>
+  <div class="title-wrap"><h1>거울 나비 대칭 공방</h1></div>
+  <div class="hud">
+    <span class="pill" id="stagePill">1 / 5</span>
+    <span class="pill" id="starPill">⭐ 0</span>
+  </div>
+</header>
+
+<main>
+  <div class="prompt-card">
+    <div class="stage-name" id="stageTitle">1단계 · 노랑 호랑나비</div>
+    <p class="prompt-text">왼쪽 날개를 거울처럼 비춰 오른쪽 날개를 똑같이 칠해 보세요!</p>
+  </div>
+
+  <div class="board-wrap">
+    <div class="butterfly-stage">
+      <div class="wing wing-left" id="leftWing" aria-label="왼쪽 기준 날개"></div>
+      <div class="mirror-axis" aria-hidden="true">
+        <div class="body-head"></div>
+        <div class="body-line"></div>
+      </div>
+      <div class="wing wing-right" id="rightWing" aria-label="오른쪽 대칭 날개"></div>
+    </div>
+  </div>
+
+  <div class="feedback-bar" id="feedback">색을 고른 뒤 오른쪽 날개 칸을 톡 눌러요.</div>
+
+  <div class="controls">
+    <div class="palette" id="palette"></div>
+    <div class="btn-group">
+      <button class="action-btn" id="hintBtn" type="button">💡 힌트</button>
+      <button class="action-btn primary" id="checkBtn" type="button">완성 확인</button>
+    </div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div style="font-size:48px;" id="modalIcon">🦋</div>
+    <h2 id="modalTitle">대칭 나비 완성!</h2>
+    <p id="modalDesc">거울처럼 좌우가 꼭 맞는 멋진 나비가 날아올랐어요.</p>
+    <button id="modalBtn" type="button">다음 나비 만들기</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const COLORS = {
+    1: { bg: "#F59E0B", sym: "●", name: "노랑" },
+    2: { bg: "#3B82F6", sym: "▲", name: "파랑" },
+    3: { bg: "#EC4899", sym: "★", name: "분홍" },
+    4: { bg: "#10B981", sym: "◆", name: "초록" }
+  };
+
+  const STAGES = [
+    {
+      name: "1단계 · 노랑 호랑나비",
+      cols: 3, rows: 3, colors: [1, 2],
+      grid: [
+        [0, 1, 1],
+        [1, 2, 0],
+        [0, 1, 0]
+      ]
+    },
+    {
+      name: "2단계 · 파랑 모르포나비",
+      cols: 3, rows: 3, colors: [2, 3],
+      grid: [
+        [2, 2, 0],
+        [0, 3, 2],
+        [2, 0, 3]
+      ]
+    },
+    {
+      name: "3단계 · 분홍 벚꽃나비",
+      cols: 3, rows: 4, colors: [3, 1],
+      grid: [
+        [0, 3, 1],
+        [3, 1, 3],
+        [0, 3, 0],
+        [1, 0, 3]
+      ]
+    },
+    {
+      name: "4단계 · 초록 숲속나비",
+      cols: 3, rows: 4, colors: [4, 1, 2],
+      grid: [
+        [4, 4, 0],
+        [1, 4, 2],
+        [0, 2, 4],
+        [4, 1, 0]
+      ]
+    },
+    {
+      name: "5단계 · 무지개 별나비",
+      cols: 4, rows: 4, colors: [1, 2, 3, 4],
+      grid: [
+        [0, 3, 1, 0],
+        [2, 1, 4, 3],
+        [0, 4, 2, 1],
+        [3, 0, 4, 0]
+      ]
+    }
+  ];
+
+  let stageIdx = 0;
+  let stars = 0;
+  let selectedColor = 1;
+  let userGrid = [];
+  let audioCtx = null;
+
+  const leftWing = document.getElementById("leftWing");
+  const rightWing = document.getElementById("rightWing");
+  const paletteEl = document.getElementById("palette");
+  const stagePill = document.getElementById("stagePill");
+  const starPill = document.getElementById("starPill");
+  const stageTitle = document.getElementById("stageTitle");
+  const feedback = document.getElementById("feedback");
+  const overlay = document.getElementById("overlay");
+  const modalIcon = document.getElementById("modalIcon");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalBtn = document.getElementById("modalBtn");
+
+  function beep(freq, dur, type = "sine") {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function expectedAt(st, r, c) {
+    return st.grid[r][st.cols - 1 - c];
+  }
+
+  function renderPalette(st) {
+    paletteEl.innerHTML = "";
+    st.colors.forEach((cid) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch" + (selectedColor === cid ? " active" : "");
+      btn.style.background = COLORS[cid].bg;
+      btn.textContent = COLORS[cid].sym;
+      btn.setAttribute("aria-label", COLORS[cid].name + " 선택");
+      btn.onclick = () => {
+        selectedColor = cid;
+        beep(520, 0.08);
+        renderPalette(st);
+      };
+      paletteEl.appendChild(btn);
+    });
+  }
+
+  function paintCell(el, val) {
+    if (val === 0) {
+      el.className = "cell";
+      el.style.background = "#FAF6EE";
+      el.textContent = "";
+    } else {
+      el.className = "cell filled";
+      el.style.background = COLORS[val].bg;
+      el.textContent = COLORS[val].sym;
+    }
+  }
+
+  function loadStage(idx) {
+    stageIdx = idx;
+    const st = STAGES[stageIdx];
+    selectedColor = st.colors[0];
+    userGrid = Array.from({ length: st.rows }, () => Array(st.cols).fill(0));
+    stagePill.textContent = `${stageIdx + 1} / ${STAGES.length}`;
+    starPill.textContent = `⭐ ${stars}`;
+    stageTitle.textContent = st.name;
+    feedback.className = "feedback-bar";
+    feedback.textContent = "가운데 몸통에서 가까운 칸부터 거울처럼 맞춰 보세요!";
+
+    leftWing.style.gridTemplateColumns = `repeat(${st.cols}, auto)`;
+    rightWing.style.gridTemplateColumns = `repeat(${st.cols}, auto)`;
+    leftWing.innerHTML = "";
+    rightWing.innerHTML = "";
+
+    for (let r = 0; r < st.rows; r++) {
+      for (let c = 0; c < st.cols; c++) {
+        const lc = document.createElement("div");
+        paintCell(lc, st.grid[r][c]);
+        leftWing.appendChild(lc);
+
+        const rc = document.createElement("button");
+        rc.type = "button";
+        rc.dataset.r = r;
+        rc.dataset.c = c;
+        paintCell(rc, 0);
+        rc.onclick = () => {
+          userGrid[r][c] = userGrid[r][c] === selectedColor ? 0 : selectedColor;
+          paintCell(rc, userGrid[r][c]);
+          beep(userGrid[r][c] ? 620 : 340, 0.07);
+        };
+        rightWing.appendChild(rc);
+      }
+    }
+    renderPalette(st);
+  }
+
+  document.getElementById("hintBtn").onclick = () => {
+    const st = STAGES[stageIdx];
+    const cells = rightWing.querySelectorAll(".cell");
+    for (let r = 0; r < st.rows; r++) {
+      for (let c = 0; c < st.cols; c++) {
+        const exp = expectedAt(st, r, c);
+        if (userGrid[r][c] !== exp) {
+          const target = cells[r * st.cols + c];
+          target.classList.remove("hint-glow");
+          void target.offsetWidth;
+          target.classList.add("hint-glow");
+          feedback.className = "feedback-bar";
+          feedback.textContent = exp === 0
+            ? "반짝이는 칸은 비워 두어야 대칭이에요!"
+            : `반짝이는 칸에 ${COLORS[exp].name}(${COLORS[exp].sym}) 색을 칠해 보세요!`;
+          beep(740, 0.12);
+          return;
+        }
+      }
+    }
+    feedback.className = "feedback-bar ok";
+    feedback.textContent = "이미 완벽해요! 완성 확인을 눌러 보세요.";
+  };
+
+  document.getElementById("checkBtn").onclick = () => {
+    const st = STAGES[stageIdx];
+    const cells = rightWing.querySelectorAll(".cell");
+    let mistakes = 0;
+    for (let r = 0; r < st.rows; r++) {
+      for (let c = 0; c < st.cols; c++) {
+        if (userGrid[r][c] !== expectedAt(st, r, c)) {
+          mistakes++;
+          const el = cells[r * st.cols + c];
+          el.classList.remove("wrong-shake");
+          void el.offsetWidth;
+          el.classList.add("wrong-shake");
+        }
+      }
+    }
+    if (mistakes === 0) {
+      stars += 1;
+      starPill.textContent = `⭐ ${stars}`;
+      beep(523, 0.1); setTimeout(() => beep(659, 0.1), 100); setTimeout(() => beep(784, 0.18), 200);
+      const isLast = stageIdx === STAGES.length - 1;
+      modalIcon.textContent = isLast ? "🏆" : "🦋";
+      modalTitle.textContent = isLast ? "모든 대칭 나비 완성!" : "완벽한 거울 대칭!";
+      modalDesc.textContent = isLast
+        ? "5마리 나비의 좌우 대칭을 모두 해냈어요! 정말 대단해요!"
+        : `${st.name}의 오른쪽 날개가 거울처럼 똑같이 완성됐어요.`;
+      modalBtn.textContent = isLast ? "처음부터 다시 놀기" : "다음 나비 만들기";
+      overlay.classList.add("show");
+    } else {
+      beep(240, 0.18, "triangle");
+      feedback.className = "feedback-bar";
+      feedback.textContent = `아직 ${mistakes}칸이 달라요. 흔들린 칸을 다시 살펴볼까요?`;
+    }
+  };
+
+  modalBtn.onclick = () => {
+    overlay.classList.remove("show");
+    if (stageIdx === STAGES.length - 1) {
+      stars = 0;
+      loadStage(0);
+    } else {
+      loadStage(stageIdx + 1);
+    }
+  };
+
+  loadStage(0);
+})();
+</script>
+</body>
+</html>

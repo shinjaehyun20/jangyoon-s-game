@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (423개)
+# 📚 장윤이 게임 놀이터 전체 도감 (425개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **423개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **425개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -429,3 +429,5 @@
 | 421 | [드래곤 블레이드 3D (`dragon-blade-3d`)](./dragon-blade-3d/index.html) | 화염 검객·사이버 닌자·에메랄드 메카·천공 기사 4명의 HD-2D 영웅이 3D 하늘 도장에서 격돌하는 1P·2P 대전 격투 게임입니다. 7세 자동 콤보 보조와 3게이지 필살기 컷인을 지원합니다. | 3D 격투 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/dragon-blade-3d/) |
 | 422 | [🎮 시소 저울 빵집 (`jangyoon-balance-scale-bakery`)](./jangyoon-balance-scale-bakery/index.html) | 양팔 시소 저울의 왼쪽 접시와 오른쪽 접시에 놓인 덧셈·뺄셈 식의 합과 차가 똑같아지도록 알맞은 숫자 빵 카드를 골라 기울어진 저울을 수평으로 맞추는 8라운드 초등 1학년 수학 등호 감각 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-balance-scale-bakery/) |
 | 423 | [🎮 소풍 바구니 분류 대장 (`jangyoon-category-picnic-basket`)](./jangyoon-category-picnic-basket/index.html) | 과일·탈것·학용품·동물·겨울 옷·악기·채소·부엌 도구 등 8가지 소풍 바구니 이름에 딱 어울리는 한글 낱말 카드 2개를 골라 담으며 어휘 묶음을 완성하는 초등 1학년 국어 범주화 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-category-picnic-basket/) |
+| 424 | [🎮 거울 나비 대칭 공방 (`jangyoon-mirror-symmetry-butterfly`)](./jangyoon-mirror-symmetry-butterfly/index.html) | 왼쪽 나비 날개의 알록달록한 무늬를 거울처럼 반대쪽 오른쪽 날개에 똑같이 채워 5마리 나비를 완성하는 좌우 대칭 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-mirror-symmetry-butterfly/) |
+| 425 | [🎮 낱말 합체 꼬마 기관차 (`jangyoon-compound-word-train`)](./jangyoon-compound-word-train/index.html) | 앞칸 기관차의 낱말과 그림 힌트를 보고 알맞은 뒷칸 낱말을 연결해 눈사람·비옷·손수건 등 8가지 합성어 기차를 출발시키는 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-compound-word-train/) |

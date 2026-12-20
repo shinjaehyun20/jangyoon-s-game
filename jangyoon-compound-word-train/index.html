@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>낱말 합체 꼬마 기관차</title>
+<style>
+  :root {
+    --bg: #F2F9FF;
+    --card: #FFFFFF;
+    --ink: #1E293B;
+    --muted: #64748B;
+    --accent: #2563EB;
+    --warm: #F59E0B;
+    --ok: #16A34A;
+    --line: #DBEAFE;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    background: linear-gradient(180deg, #E0F2FE 0%, var(--bg) 55%, #ECFDF5 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    display: flex; flex-direction: column;
+  }
+  header {
+    height: 54px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.9); border-bottom: 1.5px solid var(--line); flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; color: var(--ink); font-weight: 800; font-size: 14px;
+    background: #EFF6FF; border: 1.5px solid #93C5FD; padding: 7px 12px; border-radius: 12px;
+  }
+  header h1 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+  .hud { display: flex; gap: 6px; font-weight: 800; font-size: 14px; }
+  .pill { background: #FEF3C7; border: 1.5px solid #FCD34D; padding: 5px 10px; border-radius: 999px; }
+
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 12px 14px 16px; min-height: 0; gap: 10px;
+  }
+  .clue-box {
+    width: 100%; max-width: 520px; background: var(--card); border: 2px solid var(--line);
+    border-radius: 20px; padding: 12px 16px; text-align: center;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.08);
+  }
+  .clue-emoji { font-size: 46px; line-height: 1.1; }
+  .clue-text { margin: 6px 0 0; font-size: 16px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+
+  .track-area {
+    width: 100%; max-width: 520px; flex: 1; min-height: 0;
+    background: rgba(255,255,255,0.82); border: 2px solid var(--line); border-radius: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 14px; position: relative; overflow: hidden;
+  }
+  .train-row {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .train-row.depart { transform: translateX(120%); }
+  .car {
+    min-width: 112px; height: 84px; border-radius: 18px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 28px; font-weight: 900;
+    position: relative; box-shadow: 0 6px 14px rgba(15,23,42,0.12);
+  }
+  .car-front { background: #2563EB; color: #FFF; border: 3px solid #1D4ED8; }
+  .car-slot {
+    background: #FFF7ED; color: #EA580C; border: 3px dashed #FB923C; min-width: 116px;
+  }
+  .car-slot.coupled {
+    background: #16A34A; color: #FFF; border: 3px solid #15803D;
+  }
+  .plus { font-size: 26px; font-weight: 900; color: #64748B; }
+  .wheels {
+    position: absolute; bottom: -10px; left: 16px; right: 16px; display: flex; justify-content: space-between;
+  }
+  .wheel { width: 18px; height: 18px; border-radius: 50%; background: #334155; border: 3px solid #CBD5E1; }
+  .rail { width: 92%; height: 6px; background: #94A3B8; border-radius: 999px; margin-top: 16px; }
+  .merged-badge {
+    margin-top: 12px; min-height: 30px; font-size: 18px; font-weight: 900; color: var(--ok);
+  }
+
+  .choices {
+    width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .choice-btn {
+    height: 68px; border-radius: 18px; border: 2.5px solid #93C5FD; background: #FFFFFF;
+    font-size: 22px; font-weight: 900; color: var(--ink); cursor: pointer;
+    box-shadow: 0 5px 0 #BFDBFE; transition: transform 0.1s ease;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #BFDBFE; }
+  .choice-btn.wrong { border-color: #F87171; background: #FEF2F2; color: #DC2626; animation: shake 0.3s ease; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.52); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 30;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: 100%; max-width: 360px; background: #FFF; border-radius: 24px; padding: 24px 20px;
+    text-align: center; border: 3px solid #60A5FA; box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  }
+  .modal h2 { margin: 6px 0 8px; font-size: 22px; }
+  .modal p { margin: 0 0 16px; color: var(--muted); font-weight: 700; line-height: 1.5; word-break: keep-all; }
+  .modal button {
+    width: 100%; height: 48px; border-radius: 14px; border: none; background: var(--accent);
+    color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈</a>
+  <h1>낱말 합체 꼬마 기관차</h1>
+  <div class="hud">
+    <span class="pill" id="roundPill">1 / 8</span>
+    <span class="pill" id="starPill">⭐ 0</span>
+  </div>
+</header>
+
+<main>
+  <div class="clue-box">
+    <div class="clue-emoji" id="clueEmoji">⛄</div>
+    <p class="clue-text" id="clueText">겨울에 하얀 눈을 뭉쳐 만드는 친구예요!</p>
+  </div>
+
+  <div class="track-area">
+    <div class="train-row" id="trainRow">
+      <div class="car car-front" id="frontWord">눈<div class="wheels"><span class="wheel"></span><span class="wheel"></span></div></div>
+      <div class="plus">+</div>
+      <div class="car car-slot" id="slotWord">?<div class="wheels"><span class="wheel"></span><span class="wheel"></span></div></div>
+    </div>
+    <div class="rail"></div>
+    <div class="merged-badge" id="mergedBadge">알맞은 뒷칸 낱말을 골라 연결해요!</div>
+  </div>
+
+  <div class="choices" id="choices"></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div style="font-size:48px;">🚂</div>
+    <h2>낱말 기차 출발 완료!</h2>
+    <p id="modalDesc">8개의 합성어 기차를 모두 멋지게 연결했어요!</p>
+    <button id="restartBtn" type="button">한 번 더 달리기</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const ROUNDS = [
+    { front: "눈", answer: "사람", options: ["사람", "구름", "모자"], emoji: "⛄", clue: "겨울에 하얀 눈을 동글동글 뭉쳐 만드는 친구예요!", result: "눈사람" },
+    { front: "비", answer: "옷", options: ["신발", "옷", "가방"], emoji: "🧥", clue: "비가 올 때 젖지 않게 몸에 입는 옷이에요!", result: "비옷" },
+    { front: "손", answer: "수건", options: ["수건", "연필", "지우개"], emoji: "🧣", clue: "손을 씻고 물기를 닦을 때 쓰는 작은 천이에요!", result: "손수건" },
+    { front: "책", answer: "가방", options: ["우산", "시계", "가방"], emoji: "🎒", clue: "학교에 갈 때 교과서와 공책을 넣어 메고 가요!", result: "책가방" },
+    { front: "물", answer: "고기", options: ["나무", "고기", "바람"], emoji: "🐟", clue: "강이나 바닷속에서 지느러미로 헤엄쳐 살아요!", result: "물고기" },
+    { front: "해", answer: "바라기", options: ["바라기", "달리기", "소리"], emoji: "🌻", clue: "노란 꽃잎이 해를 향해 활짝 피는 여름 꽃이에요!", result: "해바라기" },
+    { front: "꽃", answer: "밭", options: ["산", "강", "밭"], emoji: "🌷", clue: "예쁜 꽃들이 알록달록 모여 피어 있는 곳이에요!", result: "꽃밭" },
+    { front: "불", answer: "꽃", options: ["꽃", "돌", "별"], emoji: "🎆", clue: "밤하늘에 팡팡 터지며 반짝이는 축제 놀이예요!", result: "불꽃" }
+  ];
+
+  let idx = 0;
+  let stars = 0;
+  let locked = false;
+  let audioCtx = null;
+
+  const roundPill = document.getElementById("roundPill");
+  const starPill = document.getElementById("starPill");
+  const clueEmoji = document.getElementById("clueEmoji");
+  const clueText = document.getElementById("clueText");
+  const frontWord = document.getElementById("frontWord");
+  const slotWord = document.getElementById("slotWord");
+  const trainRow = document.getElementById("trainRow");
+  const mergedBadge = document.getElementById("mergedBadge");
+  const choicesEl = document.getElementById("choices");
+  const overlay = document.getElementById("overlay");
+
+  function beep(freq, dur, type = "sine") {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function renderRound() {
+    locked = false;
+    const r = ROUNDS[idx];
+    roundPill.textContent = `${idx + 1} / ${ROUNDS.length}`;
+    starPill.textContent = `⭐ ${stars}`;
+    clueEmoji.textContent = r.emoji;
+    clueText.textContent = r.clue;
+    frontWord.innerHTML = `${r.front}<div class="wheels"><span class="wheel"></span><span class="wheel"></span></div>`;
+    slotWord.className = "car car-slot";
+    slotWord.innerHTML = `?<div class="wheels"><span class="wheel"></span><span class="wheel"></span></div>`;
+    trainRow.classList.remove("depart");
+    mergedBadge.style.color = "#64748B";
+    mergedBadge.textContent = "알맞은 뒷칸 낱말을 골라 연결해요!";
+
+    choicesEl.innerHTML = "";
+    r.options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (locked) return;
+        if (opt === r.answer) {
+          locked = true;
+          stars += 1;
+          starPill.textContent = `⭐ ${stars}`;
+          slotWord.className = "car car-slot coupled";
+          slotWord.innerHTML = `${opt}<div class="wheels"><span class="wheel"></span><span class="wheel"></span></div>`;
+          mergedBadge.style.color = "#16A34A";
+          mergedBadge.textContent = `칙칙폭폭! ${r.front} + ${opt} = ${r.result}!`;
+          beep(523, 0.1); setTimeout(() => beep(659, 0.1), 110); setTimeout(() => beep(784, 0.2), 220);
+          setTimeout(() => trainRow.classList.add("depart"), 750);
+          setTimeout(() => {
+            if (idx === ROUNDS.length - 1) {
+              overlay.classList.add("show");
+            } else {
+              idx += 1;
+              renderRound();
+            }
+          }, 1350);
+        } else {
+          btn.classList.remove("wrong");
+          void btn.offsetWidth;
+          btn.classList.add("wrong");
+          mergedBadge.style.color = "#DC2626";
+          mergedBadge.textContent = `'${r.front}${opt}'은(는) 아니에요. 힌트 그림을 다시 볼까요?`;
+          beep(230, 0.16, "triangle");
+        }
+      };
+      choicesEl.appendChild(btn);
+    });
+  }
+
+  document.getElementById("restartBtn").onclick = () => {
+    overlay.classList.remove("show");
+    idx = 0;
+    stars = 0;
+    renderRound();
+  };
+
+  renderRound();
+})();
+</script>
+</body>
+</html>

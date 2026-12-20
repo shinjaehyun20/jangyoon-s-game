@@ -1,4 +1,4 @@
-# Jangyoon's Game Arcade — Complete 423-Game Index
+# Jangyoon's Game Arcade — Complete 425-Game Index
 > Root Hub: https://shinjaehyun20.github.io/jangyoon-s-game/
 
 1. 🐢 아기 바다거북의 산호초 바다 지킴이 (Sea Turtle Coral Cleaner) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/sea-turtle-coral-cleaner/ : 푸르고 아름다운 산호초 바다를 헤엄치며 물 위에 떠다니는 플라스틱과 캔 쓰레기를 톡톡 터치해 바다 친구들과 산호를 지켜주는 친환경 바다 정화 터치 놀이입니다.
@@ -424,3 +424,5 @@
 421. 드래곤 블레이드 3D (DRAGON BLADE 3D) [3D 격투] — https://shinjaehyun20.github.io/jangyoon-s-game/dragon-blade-3d/ : 화염 검객·사이버 닌자·에메랄드 메카·천공 기사 4명의 HD-2D 영웅이 3D 하늘 도장에서 격돌하는 1P·2P 대전 격투 게임입니다. 7세 자동 콤보 보조와 3게이지 필살기 컷인을 지원합니다.
 422. 🎮 시소 저울 빵집 (시소 저울 빵집) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-balance-scale-bakery/ : 양팔 시소 저울의 왼쪽 접시와 오른쪽 접시에 놓인 덧셈·뺄셈 식의 합과 차가 똑같아지도록 알맞은 숫자 빵 카드를 골라 기울어진 저울을 수평으로 맞추는 8라운드 초등 1학년 수학 등호 감각 놀이입니다.
 423. 🎮 소풍 바구니 분류 대장 (소풍 바구니 분류 대장) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-category-picnic-basket/ : 과일·탈것·학용품·동물·겨울 옷·악기·채소·부엌 도구 등 8가지 소풍 바구니 이름에 딱 어울리는 한글 낱말 카드 2개를 골라 담으며 어휘 묶음을 완성하는 초등 1학년 국어 범주화 놀이입니다.
+424. 🎮 거울 나비 대칭 공방 (거울 나비 대칭 공방) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-mirror-symmetry-butterfly/ : 왼쪽 나비 날개의 알록달록한 무늬를 거울처럼 반대쪽 오른쪽 날개에 똑같이 채워 5마리 나비를 완성하는 좌우 대칭 놀이입니다.
+425. 🎮 낱말 합체 꼬마 기관차 (낱말 합체 꼬마 기관차) [어린이/아케이드] — https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-compound-word-train/ : 앞칸 기관차의 낱말과 그림 힌트를 보고 알맞은 뒷칸 낱말을 연결해 눈사람·비옷·손수건 등 8가지 합성어 기차를 출발시키는 어휘 놀이입니다.
