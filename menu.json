@@ -60,6 +60,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-number-bond-icecream",
+        "title": "🎮 숫자 짝꿍 아이스크림 가게",
+        "path": "jangyoon-number-bond-icecream/index.html"
+      },
+      {
+        "id": "jangyoon-riddle-forest-explorer",
+        "title": "🎮 수수께끼 숲속 탐험대",
+        "path": "jangyoon-riddle-forest-explorer/index.html"
+      },
+      {
         "id": "jangyoon-mirror-symmetry-butterfly",
         "title": "🎮 거울 나비 대칭 공방",
         "path": "jangyoon-mirror-symmetry-butterfly/index.html"

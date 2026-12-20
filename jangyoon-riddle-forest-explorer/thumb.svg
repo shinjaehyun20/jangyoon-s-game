@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <rect x="90" y="90" width="460" height="190" rx="28" fill="#FFFFFF" stroke="#10B981" stroke-width="6"/>
+  <text x="320" y="160" text-anchor="middle" font-size="36" font-weight="900" fill="#065F46" font-family="sans-serif">🌿 수수께끼 숲속 탐험대</text>
+  <text x="320" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#047857" font-family="sans-serif">3줄 힌트를 읽고 알맞은 낱말 찾기</text>
+</svg>

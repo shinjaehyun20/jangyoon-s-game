@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>숫자 짝꿍 아이스크림 가게</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #FFF7ED 0%, #FFE4E6 100%);
+    color: #1F2937;
+    display: flex; flex-direction: column;
+    user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92);
+    border-bottom: 2px solid #FDBA74; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #FFF1F2; color: #BE123C;
+    border: 2px solid #FDA4AF; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #9A3412; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #FCD34D;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 12px 14px 16px; min-height: 0;
+  }
+  .order-card {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #FB923C; border-radius: 20px; padding: 12px 16px;
+    text-align: center; box-shadow: 0 6px 16px rgba(251,146,60,0.18);
+  }
+  .order-label { font-size: 14px; font-weight: 700; color: #EA580C; margin-bottom: 4px; }
+  .target-num { font-size: 28px; font-weight: 900; color: #7C2D12; }
+  .cone-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    gap: 18px; width: 100%; max-width: 440px; min-height: 0;
+  }
+  .cone-wrap {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .scoop-row { display: flex; gap: 10px; margin-bottom: -8px; z-index: 2; }
+  .scoop {
+    width: 78px; height: 78px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900; color: #FFFFFF;
+    box-shadow: inset -6px -8px 0 rgba(0,0,0,0.12), 0 6px 12px rgba(0,0,0,0.12);
+    border: 3px solid #FFFFFF;
+  }
+  .scoop.given { background: #F43F5E; }
+  .scoop.blank {
+    background: #FDE68A; color: #B45309; border: 3px dashed #D97706;
+    font-size: 30px;
+  }
+  .scoop.filled { background: #10B981; color: #FFFFFF; border: 3px solid #FFFFFF; }
+  .cone-tri {
+    width: 0; height: 0;
+    border-left: 52px solid transparent;
+    border-right: 52px solid transparent;
+    border-top: 94px solid #D97706;
+    filter: drop-shadow(0 6px 8px rgba(180,83,9,0.22));
+  }
+  .feedback {
+    height: 30px; font-size: 17px; font-weight: 800; color: #047857;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .choices {
+    width: 100%; max-width: 440px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .choice-btn {
+    height: 68px; border-radius: 18px; border: 3px solid #FDBA74;
+    background: #FFFFFF; font-size: 28px; font-weight: 900; color: #9A3412;
+    cursor: pointer; box-shadow: 0 4px 0 #FDBA74;
+    transition: transform 0.08s ease;
+  }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #FDBA74; }
+  .choice-btn.ok { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+  .choice-btn.no { background: #FFE4E6; border-color: #F43F5E; color: #9F1239; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.52);
+    display: none; align-items: center; justify-content: center; z-index: 20; padding: 18px;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: #FFFFFF; border-radius: 24px; padding: 24px 20px; text-align: center;
+    max-width: 340px; width: 100%; border: 4px solid #FB923C;
+  }
+  .modal h2 { font-size: 24px; color: #9A3412; margin-bottom: 8px; }
+  .modal p { font-size: 16px; color: #4B5563; margin-bottom: 18px; line-height: 1.5; }
+  .restart-btn {
+    background: #EA580C; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 12px 24px; font-size: 18px; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈으로</a>
+  <div class="title">🍦 숫자 짝꿍 아이스크림</div>
+  <div class="score-pill" id="scorePill">1 / 8</div>
+</header>
+<main>
+  <div class="order-card">
+    <div class="order-label">손님 주문: 두 스쿱을 더해 딱 맞춰 주세요!</div>
+    <div class="target-num" id="targetText">목표 숫자: 10</div>
+  </div>
+  <div class="cone-stage">
+    <div class="cone-wrap">
+      <div class="scoop-row">
+        <div class="scoop given" id="givenScoop">6</div>
+        <div class="scoop blank" id="answerScoop">?</div>
+      </div>
+      <div class="cone-tri"></div>
+    </div>
+  </div>
+  <div class="feedback" id="feedback">알맞은 숫자 스쿱을 골라 보세요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🎉 아이스크림 달인!</h2>
+    <p id="finalMsg">8개의 주문을 모두 멋지게 완성했어요!</p>
+    <button class="restart-btn" id="restartBtn">다시 만들기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  { target: 10, given: 6 },
+  { target: 10, given: 3 },
+  { target: 10, given: 8 },
+  { target: 12, given: 5 },
+  { target: 12, given: 9 },
+  { target: 15, given: 7 },
+  { target: 14, given: 6 },
+  { target: 16, given: 9 }
+];
+let idx = 0, locked = false;
+const scorePill = document.getElementById("scorePill");
+const targetText = document.getElementById("targetText");
+const givenScoop = document.getElementById("givenScoop");
+const answerScoop = document.getElementById("answerScoop");
+const feedback = document.getElementById("feedback");
+const choicesEl = document.getElementById("choices");
+const overlay = document.getElementById("overlay");
+
+function playTone(freq, dur) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.15, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function renderRound() {
+  locked = false;
+  const r = ROUNDS[idx];
+  const ans = r.target - r.given;
+  scorePill.textContent = `${idx + 1} / ${ROUNDS.length}`;
+  targetText.textContent = `목표 숫자: ${r.target} (${r.given} + ? = ${r.target})`;
+  givenScoop.textContent = r.given;
+  answerScoop.textContent = "?";
+  answerScoop.className = "scoop blank";
+  feedback.style.color = "#9A3412";
+  feedback.textContent = "알맞은 숫자 스쿱을 골라 보세요!";
+
+  const opts = new Set([ans]);
+  while (opts.size < 4) {
+    const cand = Math.max(1, ans + Math.floor(Math.random() * 7) - 3);
+    if (cand !== ans) opts.add(cand);
+  }
+  const shuffled = Array.from(opts).sort(() => Math.random() - 0.5);
+  choicesEl.innerHTML = "";
+  shuffled.forEach((n) => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = n;
+    btn.onclick = () => {
+      if (locked) return;
+      if (n === ans) {
+        locked = true;
+        btn.classList.add("ok");
+        answerScoop.textContent = n;
+        answerScoop.className = "scoop filled";
+        feedback.style.color = "#047857";
+        feedback.textContent = `정답! ${r.given} + ${n} = ${r.target} 완성!`;
+        playTone(660, 0.22);
+        setTimeout(() => {
+          idx += 1;
+          if (idx >= ROUNDS.length) {
+            overlay.classList.add("show");
+            playTone(880, 0.35);
+          } else {
+            renderRound();
+          }
+        }, 850);
+      } else {
+        btn.classList.add("no");
+        feedback.style.color = "#BE123C";
+        feedback.textContent = `${r.given}에 ${n}을 더하면 ${r.given + n}이에요. 다시 해 볼까요?`;
+        playTone(220, 0.18);
+      }
+    };
+    choicesEl.appendChild(btn);
+  });
+}
+
+document.getElementById("restartBtn").onclick = () => {
+  idx = 0; overlay.classList.remove("show"); renderRound();
+};
+renderRound();
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>수수께끼 숲속 탐험대</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
+    color: #064E3B;
+    display: flex; flex-direction: column;
+    user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92);
+    border-bottom: 2px solid #6EE7B7; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #ECFDF5; color: #047857;
+    border: 2px solid #6EE7B7; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #065F46; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #FCD34D;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 12px 14px 16px; min-height: 0;
+  }
+  .riddle-box {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #34D399; border-radius: 22px; padding: 14px 16px;
+    box-shadow: 0 6px 16px rgba(16,185,129,0.16);
+  }
+  .riddle-tag {
+    display: inline-block; background: #D1FAE5; color: #065F46;
+    font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hints { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .hints li {
+    font-size: 17px; font-weight: 700; line-height: 1.4; color: #1F2937;
+    background: #F0FDF4; padding: 8px 12px; border-radius: 12px;
+  }
+  .feedback {
+    height: 28px; font-size: 16px; font-weight: 800; color: #047857;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cards {
+    width: 100%; max-width: 440px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  .card-btn {
+    background: #FFFFFF; border: 3px solid #A7F3D0; border-radius: 18px;
+    padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 4px 0 #6EE7B7;
+  }
+  .card-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6EE7B7; }
+  .card-emoji { font-size: 36px; line-height: 1; }
+  .card-word { font-size: 19px; font-weight: 900; color: #065F46; }
+  .card-btn.ok { background: #D1FAE5; border-color: #059669; }
+  .card-btn.no { background: #FFE4E6; border-color: #F43F5E; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.52);
+    display: none; align-items: center; justify-content: center; z-index: 20; padding: 18px;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: #FFFFFF; border-radius: 24px; padding: 24px 20px; text-align: center;
+    max-width: 340px; width: 100%; border: 4px solid #10B981;
+  }
+  .modal h2 { font-size: 24px; color: #065F46; margin-bottom: 8px; }
+  .modal p { font-size: 16px; color: #4B5563; margin-bottom: 18px; line-height: 1.5; }
+  .restart-btn {
+    background: #059669; color: #FFFFFF; border: none; border-radius: 14px;
+    padding: 12px 24px; font-size: 18px; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈으로</a>
+  <div class="title">🌿 수수께끼 숲속 탐험대</div>
+  <div class="score-pill" id="scorePill">1 / 6</div>
+</header>
+<main>
+  <div class="riddle-box">
+    <div class="riddle-tag">힌트를 읽고 누구인지 맞춰 보세요!</div>
+    <ul class="hints" id="hints"></ul>
+  </div>
+  <div class="feedback" id="feedback">알맞은 카드를 눌러 보세요!</div>
+  <div class="cards" id="cards"></div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🌟 숲속 수수께끼 박사!</h2>
+    <p>6개의 수수께끼를 모두 멋지게 맞혔어요!</p>
+    <button class="restart-btn" id="restartBtn">다시 탐험하기</button>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {
+    hints: ["1. 비가 오는 날 활짝 펼쳐요.", "2. 머리 위에 쓰면 비를 막아 줘요.", "3. 해가 나면 접어서 보관해요."],
+    answer: "우산",
+    options: [
+      { word: "우산", emoji: "☂️" },
+      { word: "모자", emoji: "🧢" },
+      { word: "장갑", emoji: "🧤" },
+      { word: "신발", emoji: "👟" }
+    ]
+  },
+  {
+    hints: ["1. 귀가 아주 길고 깡충깡충 뛰어요.", "2. 당근과 풀잎을 좋아해요.", "3. 꼬리가 동글동글 짧아요."],
+    answer: "토끼",
+    options: [
+      { word: "토끼", emoji: "🐰" },
+      { word: "사자", emoji: "🦁" },
+      { word: "거북이", emoji: "🐢" },
+      { word: "펭귄", emoji: "🐧" }
+    ]
+  },
+  {
+    hints: ["1. 겉은 초록색에 까만 줄무늬가 있어요.", "2. 속은 빨갛고 달콤한 물이 많아요.", "3. 더운 여름에 시원하게 먹어요."],
+    answer: "수박",
+    options: [
+      { word: "수박", emoji: "🍉" },
+      { word: "바나나", emoji: "🍌" },
+      { word: "포도", emoji: "🍇" },
+      { word: "사과", emoji: "🍎" }
+    ]
+  },
+  {
+    hints: ["1. 긴 바늘과 짧은 바늘이 있어요.", "2. 똑딱똑딱 소리를 내며 움직여요.", "3. 지금 몇 시인지 알려 줘요."],
+    answer: "시계",
+    options: [
+      { word: "시계", emoji: "⏰" },
+      { word: "가방", emoji: "🎒" },
+      { word: "연필", emoji: "✏️" },
+      { word: "거울", emoji: "🪞" }
+    ]
+  },
+  {
+    hints: ["1. 코가 아주 길고 귀가 커요.", "2. 몸집이 아주 큰 동물이에요.", "3. 긴 코로 물을 뿜을 수 있어요."],
+    answer: "코끼리",
+    options: [
+      { word: "코끼리", emoji: "🐘" },
+      { word: "기린", emoji: "🦒" },
+      { word: "다람쥐", emoji: "🐿️" },
+      { word: "개구리", emoji: "🐸" }
+    ]
+  },
+  {
+    hints: ["1. 밤하늘에서 반짝반짝 빛나요.", "2. 낮에는 해가 밝아서 잘 안 보여요.", "3. 달님 옆에서 함께 떠 있어요."],
+    answer: "별",
+    options: [
+      { word: "별", emoji: "⭐" },
+      { word: "구름", emoji: "☁️" },
+      { word: "무지개", emoji: "🌈" },
+      { word: "눈사람", emoji: "⛄" }
+    ]
+  }
+];
+let idx = 0, locked = false;
+const scorePill = document.getElementById("scorePill");
+const hintsEl = document.getElementById("hints");
+const feedback = document.getElementById("feedback");
+const cardsEl = document.getElementById("cards");
+const overlay = document.getElementById("overlay");
+
+function playTone(freq, dur) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function renderQ() {
+  locked = false;
+  const q = QUESTIONS[idx];
+  scorePill.textContent = `${idx + 1} / ${QUESTIONS.length}`;
+  hintsEl.innerHTML = q.hints.map(h => `<li>${h}</li>`).join("");
+  feedback.style.color = "#065F46";
+  feedback.textContent = "알맞은 카드를 눌러 보세요!";
+
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  cardsEl.innerHTML = "";
+  shuffled.forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.className = "card-btn";
+    btn.innerHTML = `<span class="card-emoji">${opt.emoji}</span><span class="card-word">${opt.word}</span>`;
+    btn.onclick = () => {
+      if (locked) return;
+      if (opt.word === q.answer) {
+        locked = true;
+        btn.classList.add("ok");
+        feedback.style.color = "#047857";
+        feedback.textContent = `딩동댕! 정답은 '${opt.word}'이에요!`;
+        playTone(720, 0.24);
+        setTimeout(() => {
+          idx += 1;
+          if (idx >= QUESTIONS.length) {
+            overlay.classList.add("show");
+            playTone(900, 0.35);
+          } else {
+            renderQ();
+          }
+        }, 850);
+      } else {
+        btn.classList.add("no");
+        feedback.style.color = "#BE123C";
+        feedback.textContent = "힌트를 한 번 더 읽어 볼까요?";
+        playTone(230, 0.16);
+      }
+    };
+    cardsEl.appendChild(btn);
+  });
+}
+
+document.getElementById("restartBtn").onclick = () => {
+  idx = 0; overlay.classList.remove("show"); renderQ();
+};
+renderQ();
+</script>
+</body>
+</html>
