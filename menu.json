@@ -60,6 +60,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-category-picnic-basket",
+        "title": "🎮 소풍 바구니 분류 대장",
+        "path": "jangyoon-category-picnic-basket/index.html"
+      },
+      {
+        "id": "jangyoon-balance-scale-bakery",
+        "title": "🎮 시소 저울 빵집",
+        "path": "jangyoon-balance-scale-bakery/index.html"
+      },
+      {
         "id": "jangyoon-calendar-week-train",
         "title": "🎮 요일 기차 달력 여행",
         "path": "jangyoon-calendar-week-train/index.html"
