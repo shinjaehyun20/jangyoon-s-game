@@ -1,5 +1,19 @@
 [
   {
+    "id": "dragon-blade-3d",
+    "title": "DRAGON BLADE 3D",
+    "title_ko": "드래곤 블레이드 3D",
+    "description": "화염 검객·사이버 닌자·에메랄드 메카·천공 기사 4명의 HD-2D 영웅이 3D 하늘 도장에서 격돌하는 1P·2P 대전 격투 게임입니다. 7세 자동 콤보 보조와 3게이지 필살기 컷인을 지원합니다.",
+    "category": "3D 격투",
+    "collections": [
+      "family"
+    ],
+    "spotlight": true,
+    "created": "2026-12-21",
+    "thumbnail": "dragon-blade-3d/thumb.svg",
+    "path": "dragon-blade-3d/index.html"
+  },
+  {
     "id": "jangyoon-initial-sound-market",
     "number": "#120",
     "title": "초성 퀴즈 과일·동물 시장",

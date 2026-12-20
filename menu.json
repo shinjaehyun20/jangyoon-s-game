@@ -4,6 +4,11 @@
     "label": "3D 게임",
     "items": [
       {
+        "id": "dragon-blade-3d",
+        "title": "드래곤 블레이드 3D",
+        "path": "dragon-blade-3d/index.html"
+      },
+      {
         "id": "solar-coast-gp-3d",
         "title": "솔라 코스트 그랑프리 3D",
         "path": "solar-coast-gp-3d/index.html"
