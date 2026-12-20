@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>소풍 바구니 분류 대장 - 장윤이 게임</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#ECF9F1 0%,#D1F0DC 100%);color:#193A27}
+.app{width:100%;max-width:520px;height:100dvh;margin:0 auto;padding:12px 14px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-btn{text-decoration:none;background:#FFFFFF;border:2px solid #7BC496;color:#1D5233;font-weight:800;font-size:14px;padding:7px 12px;border-radius:14px;box-shadow:0 3px 0 #A7DBB9}
+.badges{display:flex;gap:6px}
+.pill{background:#FFFFFF;border:2px solid #7BC496;border-radius:14px;padding:6px 11px;font-size:14px;font-weight:800;color:#1D5233}
+.title-box{text-align:center;background:#FFFFFF;border:2px solid #96D4AD;border-radius:18px;padding:10px 12px;box-shadow:0 4px 10px rgba(25,85,48,.08)}
+.title-box h1{font-size:20px;font-weight:900;color:#15472A;margin-bottom:2px}
+.title-box p{font-size:14px;font-weight:700;color:#397351}
+.stage{flex:1;min-height:0;background:#FFFFFF;border:2.5px solid #84CA9E;border-radius:22px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 6px 16px rgba(25,85,48,.09)}
+.basket-card{width:100%;background:#F1FBF4;border:3px dashed #45A168;border-radius:18px;padding:12px;text-align:center}
+.basket-tag{font-size:13px;font-weight:800;color:#2E7D4E;margin-bottom:4px}
+.basket-name{font-size:26px;font-weight:900;color:#124426}
+.basket-hint{font-size:14px;font-weight:700;color:#3E7855;margin-top:4px}
+.collected{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:36px;margin-top:8px}
+.chip{background:#2E9B5B;color:#fff;font-size:15px;font-weight:800;padding:5px 12px;border-radius:999px}
+.feedback{min-height:24px;font-size:15px;font-weight:900;color:#C24124;text-align:center}
+.feedback.ok{color:#1D7E45}
+.grid{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.word-btn{background:linear-gradient(180deg,#FFFFFF 0%,#EDF8F1 100%);border:3px solid #7EC49A;border-radius:18px;padding:14px 8px;font-size:20px;font-weight:900;color:#173D27;cursor:pointer;box-shadow:0 5px 0 #9AD4B0;transition:transform .1s,opacity .2s}
+.word-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9AD4B0}
+.word-btn.picked{background:#D4F5E0;border-color:#268C4F;color:#12542D;opacity:.55;pointer-events:none;box-shadow:none;transform:translateY(3px)}
+.word-btn.wrong{background:#FFE2DC;border-color:#D9483B;color:#8A1E15;box-shadow:0 5px 0 #B3372C}
+.overlay{position:fixed;inset:0;background:rgba(20,56,35,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:360px;background:#FFFFFF;border:3px solid #53B076;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.modal h2{font-size:24px;font-weight:900;color:#144729;margin-bottom:8px}
+.modal p{font-size:16px;font-weight:700;color:#356C4B;margin-bottom:16px;line-height:1.45}
+.restart-btn{background:#2A9958;color:#fff;border:none;border-radius:16px;padding:13px 24px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #1C6E3D;width:100%}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">← 게임 목록</a>
+    <div class="badges">
+      <div class="pill" id="roundBadge">1 / 8</div>
+      <div class="pill" id="scoreBadge">바구니 0개</div>
+    </div>
+  </div>
+  <div class="title-box">
+    <h1>소풍 바구니 분류 대장</h1>
+    <p>바구니 이름에 딱 맞는 낱말 2개를 찾아 담아요!</p>
+  </div>
+  <div class="stage">
+    <div class="basket-card">
+      <div class="basket-tag">오늘 챙길 바구니</div>
+      <div class="basket-name" id="catName">과일 바구니</div>
+      <div class="basket-hint" id="catHint">알맞은 낱말 2개를 골라 눌러 보세요!</div>
+      <div class="collected" id="collected"></div>
+    </div>
+    <div class="feedback" id="feedback">같은 무리 낱말을 찾아 눌러 주세요.</div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>소풍 준비 완벽 완료!</h2>
+    <p id="finalMsg">8개 바구니를 모두 깔끔하게 정리했어요!</p>
+    <button class="restart-btn" id="restartBtn" type="button">다시 놀기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  {cat:'과일 바구니', items:[{w:'사과',ok:true},{w:'포도',ok:true},{w:'연필',ok:false},{w:'버스',ok:false}]},
+  {cat:'탈것 바구니', items:[{w:'기차',ok:true},{w:'자전거',ok:true},{w:'수박',ok:false},{w:'모자',ok:false}]},
+  {cat:'학용품 바구니', items:[{w:'지우개',ok:true},{w:'공책',ok:true},{w:'토끼',ok:false},{w:'바나나',ok:false}]},
+  {cat:'동물 친구', items:[{w:'강아지',ok:true},{w:'코끼리',ok:true},{w:'우산',ok:false},{w:'가위',ok:false}]},
+  {cat:'겨울 옷장', items:[{w:'목도리',ok:true},{w:'장갑',ok:true},{w:'수영복',ok:false},{w:'딸기',ok:false}]},
+  {cat:'악기 상자', items:[{w:'피아노',ok:true},{w:'실로폰',ok:true},{w:'칫솔',ok:false},{w:'당근',ok:false}]},
+  {cat:'채소 바구니', items:[{w:'오이',ok:true},{w:'당근',ok:true},{w:'비행기',ok:false},{w:'크레파스',ok:false}]},
+  {cat:'부엌 도구', items:[{w:'숟가락',ok:true},{w:'냄비',ok:true},{w:'축구공',ok:false},{w:'참새',ok:false}]}
+];
+let idx = 0, cleared = 0, foundCount = 0, locked = false;
+const roundBadge = document.getElementById('roundBadge');
+const scoreBadge = document.getElementById('scoreBadge');
+const catName = document.getElementById('catName');
+const collected = document.getElementById('collected');
+const feedback = document.getElementById('feedback');
+const grid = document.getElementById('grid');
+const overlay = document.getElementById('overlay');
+const finalMsg = document.getElementById('finalMsg');
+
+function beep(ok){
+  try{
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = ok ? 'sine' : 'triangle';
+    osc.frequency.value = ok ? 587 : 220;
+    g.gain.value = 0.08;
+    osc.connect(g); g.connect(ac.destination);
+    osc.start();
+    if(ok){ osc.frequency.setValueAtTime(784, ac.currentTime + 0.08); }
+    osc.stop(ac.currentTime + 0.17);
+  }catch(e){}
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = (i * 3 + idx) % (i + 1);
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function render(){
+  locked = false;
+  foundCount = 0;
+  const r = ROUNDS[idx];
+  roundBadge.textContent = (idx + 1) + ' / ' + ROUNDS.length;
+  scoreBadge.textContent = '바구니 ' + cleared + '개';
+  catName.textContent = r.cat;
+  collected.innerHTML = '';
+  feedback.className = 'feedback';
+  feedback.textContent = '알맞은 낱말 2개를 모두 찾아 눌러요!';
+  grid.innerHTML = '';
+  shuffle(r.items).forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'word-btn';
+    btn.textContent = item.w;
+    btn.addEventListener('click', () => pick(item, btn));
+    grid.appendChild(btn);
+  });
+}
+
+function pick(item, btn){
+  if(locked || btn.classList.contains('picked')) return;
+  if(item.ok){
+    btn.classList.add('picked');
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = item.w;
+    collected.appendChild(chip);
+    foundCount += 1;
+    beep(true);
+    if(foundCount === 2){
+      locked = true;
+      cleared += 1;
+      scoreBadge.textContent = '바구니 ' + cleared + '개';
+      feedback.className = 'feedback ok';
+      feedback.textContent = '와! 바구니에 딱 맞게 모두 담았어요!';
+      setTimeout(() => {
+        idx += 1;
+        if(idx >= ROUNDS.length){
+          finalMsg.textContent = '총 ' + cleared + '개 바구니를 모두 분류했어요! 낱말 박사 장윤이 최고!';
+          overlay.classList.add('show');
+        } else {
+          render();
+        }
+      }, 900);
+    } else {
+      feedback.className = 'feedback ok';
+      feedback.textContent = '잘했어요! 하나 더 찾아볼까요?';
+    }
+  } else {
+    btn.classList.add('wrong');
+    feedback.className = 'feedback';
+    feedback.textContent = item.w + '은(는) 다른 바구니 물건이에요!';
+    beep(false);
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+}
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  idx = 0; cleared = 0; overlay.classList.remove('show'); render();
+});
+render();
+</script>
+</body>
+</html>

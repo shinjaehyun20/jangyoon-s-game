@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>시소 저울 빵집 - 장윤이 게임</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#FFF8EB 0%,#FFE9C6 100%);color:#3B2716}
+.app{width:100%;max-width:520px;height:100dvh;margin:0 auto;padding:12px 14px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-btn{text-decoration:none;background:#FFFDF8;border:2px solid #E5B97E;color:#5A381C;font-weight:800;font-size:14px;padding:7px 12px;border-radius:14px;box-shadow:0 3px 0 #DFC29A}
+.badges{display:flex;gap:6px;align-items:center}
+.pill{background:#FFFDF8;border:2px solid #E5B97E;border-radius:14px;padding:6px 11px;font-size:14px;font-weight:800;color:#6A411E}
+.title-box{text-align:center;background:#FFFDF8;border:2px solid #F0CFA0;border-radius:18px;padding:10px 12px;box-shadow:0 4px 10px rgba(130,84,30,.08)}
+.title-box h1{font-size:20px;font-weight:900;color:#5B3414;margin-bottom:2px}
+.title-box p{font-size:14px;font-weight:700;color:#8A5B2F}
+.stage{flex:1;min-height:0;background:#FFFDF8;border:2.5px solid #E8C08B;border-radius:22px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;position:relative;box-shadow:0 6px 16px rgba(130,84,30,.1)}
+.prompt-line{font-size:18px;font-weight:900;color:#4C2B10;background:#FFF2D6;padding:8px 14px;border-radius:14px;border:2px solid #F1C987;text-align:center}
+.scale-wrap{width:100%;max-width:360px;height:175px;position:relative;display:flex;align-items:center;justify-content:center}
+.beam-box{width:300px;height:120px;position:relative;transition:transform .45s cubic-bezier(.34,1.56,.64,1);transform-origin:150px 84px}
+.beam{position:absolute;left:22px;top:78px;width:256px;height:12px;background:#C87D3B;border-radius:8px;border:2px solid #7C481B}
+.pan{position:absolute;top:12px;width:118px;height:66px;background:#FFF6E5;border:3px solid #D9924A;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 #DFB584}
+.pan.left{left:8px}
+.pan.right{right:8px}
+.pan-label{font-size:12px;font-weight:800;color:#8D5B2B}
+.pan-val{font-size:24px;font-weight:900;color:#3E230E;letter-spacing:.5px}
+.pan-slot{color:#D9531E}
+.pivot{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:46px solid #A86327}
+.base{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:124px;height:12px;background:#7C481B;border-radius:8px}
+.feedback{min-height:28px;font-size:16px;font-weight:900;text-align:center;color:#B54819}
+.feedback.ok{color:#1E7E45}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.choice-btn{background:linear-gradient(180deg,#FFFDF9 0%,#FFE6B8 100%);border:3px solid #E2A24F;border-radius:18px;padding:12px 6px;font-size:24px;font-weight:900;color:#4A290D;cursor:pointer;box-shadow:0 5px 0 #CF8F3E;transition:transform .1s,box-shadow .1s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.choice-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #CF8F3E}
+.choice-btn .sub{font-size:12px;font-weight:800;color:#8A5622}
+.choice-btn.correct{background:#D9F7E4;border-color:#2D9B5A;box-shadow:0 5px 0 #237A47;color:#145A32}
+.choice-btn.wrong{background:#FFE2DC;border-color:#D9483B;box-shadow:0 5px 0 #A83227;color:#8C1F16}
+.overlay{position:fixed;inset:0;background:rgba(59,39,22,.56);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:360px;background:#FFFDF8;border:3px solid #E6A954;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.modal h2{font-size:24px;font-weight:900;color:#5B3414;margin-bottom:8px}
+.modal p{font-size:16px;font-weight:700;color:#7B4F27;margin-bottom:16px;line-height:1.45}
+.restart-btn{background:#E87A24;color:#fff;border:none;border-radius:16px;padding:13px 24px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #B85912;width:100%}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">← 게임 목록</a>
+    <div class="badges">
+      <div class="pill" id="roundBadge">1 / 8</div>
+      <div class="pill" id="scoreBadge">별 0개</div>
+    </div>
+  </div>
+  <div class="title-box">
+    <h1>시소 저울 빵집</h1>
+    <p>왼쪽과 오른쪽 합이 똑같아지게 빵 숫자를 골라요!</p>
+  </div>
+  <div class="stage">
+    <div class="prompt-line" id="promptLine">왼쪽과 오른쪽이 똑같아지려면?</div>
+    <div class="scale-wrap">
+      <div class="beam-box" id="beamBox">
+        <div class="pan left">
+          <div class="pan-label">왼쪽 접시</div>
+          <div class="pan-val" id="leftVal">4 + 3</div>
+        </div>
+        <div class="pan right">
+          <div class="pan-label">오른쪽 접시</div>
+          <div class="pan-val" id="rightVal">5 + <span class="pan-slot">?</span></div>
+        </div>
+        <div class="beam"></div>
+      </div>
+      <div class="pivot"></div>
+      <div class="base"></div>
+    </div>
+    <div class="feedback" id="feedback">알맞은 숫자 빵을 눌러 저울을 맞춰 보세요!</div>
+    <div class="choices" id="choices"></div>
+  </div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>빵집 균형 박사 완성!</h2>
+    <p id="finalMsg">8문제를 모두 해결했어요!</p>
+    <button class="restart-btn" id="restartBtn" type="button">다시 놀기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  {leftText:'3 + 4', rightPrefix:'5 + ', rightSuffix:'', ans:2, opts:[1,2,3], tilt:-11},
+  {leftText:'6 + 2', rightPrefix:'4 + ', rightSuffix:'', ans:4, opts:[3,4,5], tilt:-12},
+  {leftText:'5 + 4', rightPrefix:'6 + ', rightSuffix:'', ans:3, opts:[2,3,4], tilt:-10},
+  {leftText:'7 + 3', rightPrefix:'2 + ', rightSuffix:'', ans:8, opts:[7,8,9], tilt:-12},
+  {leftText:'9 - 3', rightPrefix:'2 + ', rightSuffix:'', ans:4, opts:[3,4,5], tilt:-11},
+  {leftText:'8 - 1', rightPrefix:'3 + ', rightSuffix:'', ans:4, opts:[4,5,6], tilt:-10},
+  {leftText:'4 + 5', rightPrefix:'10 - ', rightSuffix:'', ans:1, opts:[1,2,3], tilt:10},
+  {leftText:'2 + 6', rightPrefix:'9 - ', rightSuffix:'', ans:1, opts:[1,2,3], tilt:10}
+];
+let idx = 0, stars = 0, locked = false;
+const roundBadge = document.getElementById('roundBadge');
+const scoreBadge = document.getElementById('scoreBadge');
+const leftVal = document.getElementById('leftVal');
+const rightVal = document.getElementById('rightVal');
+const beamBox = document.getElementById('beamBox');
+const feedback = document.getElementById('feedback');
+const choicesEl = document.getElementById('choices');
+const overlay = document.getElementById('overlay');
+const finalMsg = document.getElementById('finalMsg');
+
+function beep(ok){
+  try{
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = ok ? 'triangle' : 'sawtooth';
+    osc.frequency.value = ok ? 660 : 240;
+    g.gain.value = 0.08;
+    osc.connect(g); g.connect(ac.destination);
+    osc.start();
+    if(ok){ osc.frequency.setValueAtTime(880, ac.currentTime + 0.08); }
+    osc.stop(ac.currentTime + 0.18);
+  }catch(e){}
+}
+
+function render(){
+  locked = false;
+  const r = ROUNDS[idx];
+  roundBadge.textContent = (idx + 1) + ' / ' + ROUNDS.length;
+  scoreBadge.textContent = '별 ' + stars + '개';
+  leftVal.textContent = r.leftText;
+  rightVal.innerHTML = r.rightPrefix + '<span class="pan-slot">?</span>' + r.rightSuffix;
+  beamBox.style.transform = 'rotate(' + r.tilt + 'deg)';
+  feedback.className = 'feedback';
+  feedback.textContent = '양쪽 값이 같아지게 숫자를 골라요!';
+  choicesEl.innerHTML = '';
+  r.opts.forEach(num => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-btn';
+    btn.innerHTML = '<span>' + num + '</span><span class="sub">빵 카드</span>';
+    btn.addEventListener('click', () => pick(num, btn));
+    choicesEl.appendChild(btn);
+  });
+}
+
+function pick(num, btn){
+  if(locked) return;
+  const r = ROUNDS[idx];
+  if(num === r.ans){
+    locked = true;
+    stars += 1;
+    scoreBadge.textContent = '별 ' + stars + '개';
+    btn.classList.add('correct');
+    rightVal.textContent = r.rightPrefix + num + r.rightSuffix;
+    beamBox.style.transform = 'rotate(0deg)';
+    feedback.className = 'feedback ok';
+    feedback.textContent = '딱 맞았어요! 저울이 수평이 되었어요!';
+    beep(true);
+    setTimeout(() => {
+      idx += 1;
+      if(idx >= ROUNDS.length){
+        finalMsg.textContent = '총 ' + stars + '개의 별을 모았어요! 양쪽 수를 똑같이 맞추는 천재예요!';
+        overlay.classList.add('show');
+      } else {
+        render();
+      }
+    }, 950);
+  } else {
+    btn.classList.add('wrong');
+    feedback.className = 'feedback';
+    feedback.textContent = '조금 기울어졌어요! 왼쪽 값을 먼저 세어 볼까요?';
+    beep(false);
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+}
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  idx = 0; stars = 0; overlay.classList.remove('show'); render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (421개)
+# 📚 장윤이 게임 놀이터 전체 도감 (423개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **421개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **423개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -427,3 +427,5 @@
 | 419 | [🎮 요일 기차 달력 여행 (`jangyoon-calendar-week-train`)](./jangyoon-calendar-week-train/index.html) | 월요일부터 일요일까지 7칸으로 이어진 요일 기차를 보면서 기준 요일을 중심으로 어제·오늘·내일·모레·그저께에 해당하는 물음표 기차 칸을 찾아 10문제를 완주하는 초등 1학년 달력·요일 학습 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-calendar-week-train/) |
 | 420 | [🎮 초성 퀴즈 과일·동물 시장 (`jangyoon-initial-sound-market`)](./jangyoon-initial-sound-market/index.html) | 과일 가게와 동물 친구 시장에서 그림 이모지, 초성 자음 타일(ㅅㄱ, ㅌㄲ, ㅋㄲㄹ 등), 쉬운 특징 힌트를 함께 읽고 알맞은 2~3글자 한글 낱말을 골라 장바구니 별 10개를 모으는 초등 1학년 국어 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-initial-sound-market/) |
 | 421 | [드래곤 블레이드 3D (`dragon-blade-3d`)](./dragon-blade-3d/index.html) | 화염 검객·사이버 닌자·에메랄드 메카·천공 기사 4명의 HD-2D 영웅이 3D 하늘 도장에서 격돌하는 1P·2P 대전 격투 게임입니다. 7세 자동 콤보 보조와 3게이지 필살기 컷인을 지원합니다. | 3D 격투 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/dragon-blade-3d/) |
+| 422 | [🎮 시소 저울 빵집 (`jangyoon-balance-scale-bakery`)](./jangyoon-balance-scale-bakery/index.html) | 양팔 시소 저울의 왼쪽 접시와 오른쪽 접시에 놓인 덧셈·뺄셈 식의 합과 차가 똑같아지도록 알맞은 숫자 빵 카드를 골라 기울어진 저울을 수평으로 맞추는 8라운드 초등 1학년 수학 등호 감각 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-balance-scale-bakery/) |
+| 423 | [🎮 소풍 바구니 분류 대장 (`jangyoon-category-picnic-basket`)](./jangyoon-category-picnic-basket/index.html) | 과일·탈것·학용품·동물·겨울 옷·악기·채소·부엌 도구 등 8가지 소풍 바구니 이름에 딱 어울리는 한글 낱말 카드 2개를 골라 담으며 어휘 묶음을 완성하는 초등 1학년 국어 범주화 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-category-picnic-basket/) |
