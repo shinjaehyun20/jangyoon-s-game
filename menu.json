@@ -60,6 +60,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-mirror-symmetry-butterfly",
+        "title": "🎮 거울 나비 대칭 공방",
+        "path": "jangyoon-mirror-symmetry-butterfly/index.html"
+      },
+      {
+        "id": "jangyoon-compound-word-train",
+        "title": "🎮 낱말 합체 꼬마 기관차",
+        "path": "jangyoon-compound-word-train/index.html"
+      },
+      {
         "id": "jangyoon-category-picnic-basket",
         "title": "🎮 소풍 바구니 분류 대장",
         "path": "jangyoon-category-picnic-basket/index.html"
