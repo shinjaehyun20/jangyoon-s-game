@@ -128,6 +128,10 @@ class PublishGamePipelineTests(unittest.TestCase):
                     category="3D 아케이드",
                 )
 
+    def test_run_visual_hard_gate_skips_when_absent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIsNone(pipe.run_visual_hard_gate(Path(tmp)))
+
 
 if __name__ == "__main__":
     unittest.main()

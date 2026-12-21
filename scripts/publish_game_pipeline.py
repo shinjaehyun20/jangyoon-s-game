@@ -37,6 +37,7 @@ DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
 GITHUB_REPO = "shinjaehyun20/jangyoon-s-game"
 PAGES_BASE_URL = "https://shinjaehyun20.github.io/jangyoon-s-game"
 HOOKS_DIR = ".githooks"
+VISUAL_GATE_SCRIPT = Path(r"D:\workspace\tools\stack\verify_game_visuals.py")
 SYNCED_METADATA_FILES = (
     "games.json",
     "menu.json",
@@ -404,6 +405,51 @@ def run_playwright_qa(
     return report
 
 
+def run_visual_hard_gate(source_dir: Path, gate_script: Path = VISUAL_GATE_SCRIPT) -> dict | None:
+    """Run D:/workspace/tools/stack/verify_game_visuals.py when QA captures exist under source_dir."""
+    qa_dir = source_dir / "qa-out"
+    required = {
+        "qa_report": qa_dir / "qa_report.json",
+        "combat_img": qa_dir / "03-combat-desktop.png",
+        "super_img": qa_dir / "04-super-desktop.png",
+        "mobile_img": qa_dir / "05-combat-mobile.png",
+    }
+    if not gate_script.is_file() or not all(p.is_file() for p in required.values()):
+        return None
+
+    cmd = [
+        sys.executable,
+        "-B",
+        str(gate_script),
+        "--qa-report",
+        str(required["qa_report"]),
+        "--combat-img",
+        str(required["combat_img"]),
+        "--mobile-img",
+        str(required["mobile_img"]),
+        "--super-img",
+        str(required["super_img"]),
+        "--min-sep",
+        "1.80",
+        "--max-whiteout-pct",
+        "12.0",
+        "--require-edge-margin",
+        "--min-edge-margin-px",
+        "12",
+        "--min-super-ring-gap-px",
+        "6",
+    ]
+    sprites_dir = source_dir / "public" / "assets" / "sprites"
+    if sprites_dir.is_dir():
+        cmd.extend(["--sprites-dir", str(sprites_dir)])
+
+    out = _run_cmd(cmd, cwd=source_dir, timeout=120)
+    data = json.loads(out)
+    if not data.get("ok"):
+        raise RuntimeError(f"Visual hard gate failed: {data.get('errors')}")
+    return data
+
+
 def generate_thumb_svg(png_path: Path, out_svg: Path, *, badge: str, title_ko: str) -> int:
     """Create a validated 960x540 SVG thumbnail embedding a cropped WebP (or stdlib PNG fallback)."""
     try:
@@ -616,6 +662,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--message", "-m", default="", help="커밋 메시지")
     parser.add_argument("--skip-lint", action="store_true", help="npm/bun lint 단계 건너뛰기")
     parser.add_argument("--skip-playwright", action="store_true", help="로컬 Playwright QA 건너뛰기")
+    parser.add_argument("--skip-visual-gate", action="store_true", help="verify_game_visuals.py 하드 게이트 건너뛰기")
     parser.add_argument("--regen-thumb", action="store_true", help="기존 thumb.svg가 있어도 재생성")
     parser.add_argument("--dry-run", action="store_true", help="빌드·QA·동기화·검증까지만 수행 (커밋·푸시 생략)")
     parser.add_argument("--no-push", action="store_true", help="커밋까지만 수행")
@@ -647,6 +694,10 @@ def main() -> int:
         ET.parse(str(thumb_dest))
 
     screenshot_path = args.scratch / f"jangyoon-pipe-{slug}" / "thumb-capture.png"
+    if args.source_dir is not None and not args.skip_visual_gate:
+        vg = run_visual_hard_gate(args.source_dir.resolve(strict=True))
+        summary["visual_hard_gate"] = "PASS" if vg is not None else "SKIPPED_NO_QA_OUT"
+
     if not args.skip_playwright:
         summary["playwright_qa"] = run_playwright_qa(
             repo_root,
