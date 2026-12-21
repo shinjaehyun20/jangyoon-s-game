@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>띄어쓰기 기차 기관사</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #E0F2FE 0%, #DCFCE7 100%);
+    color: #0F172A; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92);
+    border-bottom: 2px solid #7DD3FC; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #F0F9FF; color: #0369A1;
+    border: 2px solid #38BDF8; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #0C4A6E; }
+  .score-pill {
+    background: #DCFCE7; color: #166534; border: 2px solid #4ADE80;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 12px 14px 16px; min-height: 0;
+  }
+  .guide-card {
+    width: 100%; max-width: 460px; background: #FFFFFF;
+    border: 3px solid #38BDF8; border-radius: 20px; padding: 12px 14px;
+    text-align: center; box-shadow: 0 6px 14px rgba(14,165,233,0.14);
+  }
+  .guide-sub { font-size: 13px; font-weight: 800; color: #0284C7; margin-bottom: 4px; }
+  .guide-title { font-size: 17px; font-weight: 900; color: #0F172A; word-break: keep-all; }
+  .track-area {
+    flex: 1; width: 100%; max-width: 460px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; min-height: 0;
+  }
+  .train-wrap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 2px; background: #FFFFFF; border: 3px solid #94A3B8; border-radius: 22px;
+    padding: 16px 12px; width: 100%; box-shadow: inset 0 -4px 0 #E2E8F0;
+  }
+  .char-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 42px; background: #FEF3C7; border: 2px solid #F59E0B;
+    border-radius: 10px; font-size: 20px; font-weight: 900; color: #78350F;
+    margin: 3px 0;
+  }
+  .gap-btn {
+    width: 16px; height: 42px; border: 2px dashed #CBD5E1; border-radius: 8px;
+    background: #F8FAFC; cursor: pointer; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 900; color: #94A3B8;
+    transition: all 0.14s; margin: 3px 1px;
+  }
+  .gap-btn.on {
+    width: 28px; background: #BAE6FD; border: 2px solid #0284C7; color: #0369A1;
+  }
+  .preview {
+    font-size: 18px; font-weight: 800; color: #0369A1; background: rgba(255,255,255,0.85);
+    padding: 8px 14px; border-radius: 14px; border: 2px solid #BAE6FD; text-align: center;
+    min-height: 40px; display: flex; align-items: center; justify-content: center;
+  }
+  .feedback {
+    height: 26px; font-size: 15px; font-weight: 900; text-align: center; color: #0369A1;
+  }
+  .btn-row {
+    width: 100%; max-width: 460px; display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 10px; flex-shrink: 0;
+  }
+  .act-btn {
+    border: none; border-radius: 16px; padding: 14px 10px; font-size: 17px;
+    font-weight: 900; cursor: pointer;
+  }
+  .hint-btn { background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B; }
+  .check-btn { background: #0284C7; color: #FFFFFF; box-shadow: 0 4px 0 #0369A1; }
+  .check-btn:active { transform: translateY(2px); }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #F0F9FF; border: 4px solid #0284C7;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-card h2 { font-size: 24px; color: #0C4A6E; margin-bottom: 10px; }
+  .modal-card p { font-size: 16px; font-weight: 700; color: #334155; margin-bottom: 18px; word-break: keep-all; }
+  .restart-btn {
+    background: #0284C7; color: #FFFFFF; border: none; border-radius: 16px;
+    padding: 12px 24px; font-size: 17px; font-weight: 900; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈</a>
+  <div class="title">🚂 띄어쓰기 기차 기관사</div>
+  <div class="score-pill" id="scorePill">⭐ 0 / 10</div>
+</header>
+<main>
+  <div class="guide-card">
+    <div class="guide-sub" id="roundSub">1번째 기차 연결 (1/10)</div>
+    <div class="guide-title">띄어 쓸 자리의 빈칸을 톡 눌러 기차를 띄워 주세요!</div>
+  </div>
+  <div class="track-area">
+    <div class="train-wrap" id="trainWrap"></div>
+    <div class="preview" id="preview">🚂 </div>
+    <div class="feedback" id="feedback">낱말과 낱말 사이를 띄어 보세요!</div>
+  </div>
+  <div class="btn-row">
+    <button class="act-btn hint-btn" id="hintBtn">💡 힌트</button>
+    <button class="act-btn check-btn" id="checkBtn">칙칙폭폭 출발! 🚂</button>
+  </div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <h2>🎉 띄어쓰기 명예 기관사!</h2>
+    <p>10개의 문장 기차를 모두 정확하게 띄어 썼어요! 정말 훌륭해요!</p>
+    <button class="restart-btn" id="restartBtn">다시 출발하기 🚂</button>
+  </div>
+</div>
+<script>
+const SENTENCES = [
+  "아침 밥을 먹어요",
+  "학교에 걸어 가요",
+  "친구가 웃고 있어요",
+  "파란 하늘이 맑아요",
+  "강아지가 꼬리를 흔들어요",
+  "책가방을 잘 챙겨요",
+  "동화책을 재미있게 읽어요",
+  "손을 깨끗이 씻어요",
+  "달콤한 딸기를 먹어요",
+  "오늘도 신나게 놀아요"
+];
+let idx = 0, stars = 0, selected = new Set(), audioCtx = null;
+
+function beep(freq, dur, type = "sine") {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function parseTarget(sent) {
+  const chars = [], spaces = new Set();
+  for (let i = 0; i < sent.length; i++) {
+    if (sent[i] === " ") spaces.add(chars.length - 1);
+    else chars.push(sent[i]);
+  }
+  return { chars, spaces };
+}
+
+function updatePreview(chars) {
+  let out = "";
+  for (let i = 0; i < chars.length; i++) {
+    out += chars[i];
+    if (selected.has(i)) out += " ";
+  }
+  document.getElementById("preview").textContent = "🚂 " + out;
+}
+
+function render() {
+  selected = new Set();
+  const target = parseTarget(SENTENCES[idx]);
+  document.getElementById("roundSub").textContent = `${idx + 1}번째 기차 연결 (${idx + 1}/10)`;
+  document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+  document.getElementById("feedback").textContent = `띄어쓰기 자리는 모두 ${target.spaces.size}군데예요!`;
+  document.getElementById("feedback").style.color = "#0369A1";
+
+  const wrap = document.getElementById("trainWrap");
+  wrap.innerHTML = "";
+  target.chars.forEach((ch, i) => {
+    const span = document.createElement("span");
+    span.className = "char-box";
+    span.textContent = ch;
+    wrap.appendChild(span);
+    if (i < target.chars.length - 1) {
+      const gap = document.createElement("button");
+      gap.className = "gap-btn";
+      gap.dataset.pos = String(i);
+      gap.textContent = "·";
+      gap.onclick = () => {
+        if (selected.has(i)) {
+          selected.delete(i); gap.classList.remove("on"); gap.textContent = "·";
+          beep(360, 0.07);
+        } else {
+          selected.add(i); gap.classList.add("on"); gap.textContent = "∨";
+          beep(520, 0.08);
+        }
+        updatePreview(target.chars);
+      };
+      wrap.appendChild(gap);
+    }
+  });
+  updatePreview(target.chars);
+}
+
+document.getElementById("hintBtn").onclick = () => {
+  const target = parseTarget(SENTENCES[idx]);
+  for (const pos of target.spaces) {
+    if (!selected.has(pos)) {
+      selected.add(pos);
+      const btn = document.querySelector(`.gap-btn[data-pos="${pos}"]`);
+      if (btn) { btn.classList.add("on"); btn.textContent = "∨"; }
+      beep(580, 0.1);
+      updatePreview(target.chars);
+      document.getElementById("feedback").textContent = "힌트로 한 자리를 띄워 드렸어요!";
+      document.getElementById("feedback").style.color = "#B45309";
+      return;
+    }
+  }
+  document.getElementById("feedback").textContent = "정답 자리는 이미 모두 골랐어요! 출발을 눌러 보세요!";
+};
+
+document.getElementById("checkBtn").onclick = () => {
+  const target = parseTarget(SENTENCES[idx]);
+  const ok = selected.size === target.spaces.size && [...target.spaces].every(p => selected.has(p));
+  if (ok) {
+    stars++;
+    beep(660, 0.13); setTimeout(() => beep(880, 0.2), 120);
+    document.getElementById("feedback").textContent = `정답! "${SENTENCES[idx]}" 칙칙폭폭!`;
+    document.getElementById("feedback").style.color = "#15803D";
+    document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+    setTimeout(() => {
+      idx++;
+      if (idx >= SENTENCES.length) document.getElementById("winModal").classList.add("show");
+      else render();
+    }, 950);
+  } else {
+    beep(210, 0.22, "triangle");
+    document.getElementById("feedback").textContent = `조금 달라요! 띄어쓰기 자리가 ${target.spaces.size}군데인지 확인해 보세요.`;
+    document.getElementById("feedback").style.color = "#B91C1C";
+  }
+};
+
+document.getElementById("restartBtn").onclick = () => {
+  idx = 0; stars = 0;
+  document.getElementById("winModal").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (427개)
+# 📚 장윤이 게임 놀이터 전체 도감 (429개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **427개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **429개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -433,3 +433,5 @@
 | 425 | [🎮 낱말 합체 꼬마 기관차 (`jangyoon-compound-word-train`)](./jangyoon-compound-word-train/index.html) | 앞칸 기관차의 낱말과 그림 힌트를 보고 알맞은 뒷칸 낱말을 연결해 눈사람·비옷·손수건 등 8가지 합성어 기차를 출발시키는 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-compound-word-train/) |
 | 426 | [🎮 숫자 짝꿍 아이스크림 가게 (`jangyoon-number-bond-icecream`)](./jangyoon-number-bond-icecream/index.html) | 손님이 주문한 목표 숫자를 보고 두 스쿱의 수를 더해 10~16의 수 모으기와 가르기를 완성하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-number-bond-icecream/) |
 | 427 | [🎮 수수께끼 숲속 탐험대 (`jangyoon-riddle-forest-explorer`)](./jangyoon-riddle-forest-explorer/index.html) | 숲속 탐험대가 되어 3줄 힌트 문장을 차례대로 읽고 알맞은 사물·동물·자연 낱말 카드를 고르는 추론 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-riddle-forest-explorer/) |
+| 428 | [🎮 시계 빵집 꼬마 요리사 (`jangyoon-clock-bakery-chef`)](./jangyoon-clock-bakery-chef/index.html) | 오븐 속 빵이 다 구워진 시각을 아날로그 시계의 짧은 바늘과 긴 바늘로 읽어 몇 시·몇 시 30분을 맞히는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-clock-bakery-chef/) |
+| 429 | [🎮 띄어쓰기 기차 기관사 (`jangyoon-spacing-train-captain`)](./jangyoon-spacing-train-captain/index.html) | 기차 칸처럼 붙어 있는 초1 생활 문장에서 낱말과 낱말 사이를 톡 눌러 알맞게 띄어 써서 기차를 출발시키는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-spacing-train-captain/) |

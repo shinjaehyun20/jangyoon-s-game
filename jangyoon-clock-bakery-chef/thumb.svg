@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g1)"/>
+  <circle cx="148" cy="180" r="88" fill="#FFFFFF" stroke="#D97706" stroke-width="10"/>
+  <line x1="148" y1="180" x2="148" y2="122" stroke="#EA580C" stroke-width="10" stroke-linecap="round"/>
+  <line x1="148" y1="180" x2="196" y2="180" stroke="#0284C7" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="148" cy="180" r="8" fill="#78350F"/>
+  <rect x="268" y="96" width="322" height="168" rx="26" fill="#FFFFFF" stroke="#F59E0B" stroke-width="6"/>
+  <text x="429" y="162" text-anchor="middle" font-size="32" font-weight="900" fill="#9A3412" font-family="sans-serif">🥐 시계 빵집 요리사</text>
+  <text x="429" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#B45309" font-family="sans-serif">몇 시 · 몇 시 30분 시계 보기</text>
+</svg>

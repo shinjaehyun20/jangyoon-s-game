@@ -60,6 +60,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-clock-bakery-chef",
+        "title": "🎮 시계 빵집 꼬마 요리사",
+        "path": "jangyoon-clock-bakery-chef/index.html"
+      },
+      {
+        "id": "jangyoon-spacing-train-captain",
+        "title": "🎮 띄어쓰기 기차 기관사",
+        "path": "jangyoon-spacing-train-captain/index.html"
+      },
+      {
         "id": "jangyoon-number-bond-icecream",
         "title": "🎮 숫자 짝꿍 아이스크림 가게",
         "path": "jangyoon-number-bond-icecream/index.html"

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>시계 빵집 꼬마 요리사</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #FEF9C3 0%, #FFEDD5 100%);
+    color: #292524; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92);
+    border-bottom: 2px solid #FDBA74; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #FFF7ED; color: #C2410C;
+    border: 2px solid #FB923C; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #9A3412; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 10px 14px 14px; min-height: 0;
+  }
+  .banner {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #F59E0B; border-radius: 20px; padding: 10px 14px;
+    text-align: center; box-shadow: 0 6px 14px rgba(245,158,11,0.16);
+  }
+  .banner-sub { font-size: 13px; font-weight: 800; color: #D97706; margin-bottom: 2px; }
+  .banner-msg { font-size: 18px; font-weight: 900; color: #78350F; word-break: keep-all; }
+  .clock-wrap {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 0; width: 100%; max-width: 440px;
+  }
+  .clock-svg { width: min(210px, 34dvh); height: min(210px, 34dvh); filter: drop-shadow(0 8px 14px rgba(120,53,15,0.14)); }
+  .bread-row { font-size: 28px; margin-top: 6px; letter-spacing: 4px; }
+  .feedback {
+    height: 28px; font-size: 16px; font-weight: 900; text-align: center;
+    color: #047857; display: flex; align-items: center; justify-content: center;
+  }
+  .choices {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; border: 3px solid #FDBA74; border-radius: 18px;
+    padding: 14px 6px; font-size: 17px; font-weight: 900; color: #7C2D12;
+    cursor: pointer; transition: transform 0.12s, background 0.15s;
+    box-shadow: 0 4px 0 #FDBA74; word-break: keep-all;
+  }
+  .choice-btn:active { transform: translateY(2px); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #22C55E; color: #166534; box-shadow: 0 4px 0 #22C55E; }
+  .choice-btn.no { background: #FEE2E2; border-color: #EF4444; color: #991B1B; box-shadow: 0 4px 0 #EF4444; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(41,37,36,0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #F59E0B;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-card h2 { font-size: 24px; color: #9A3412; margin-bottom: 10px; }
+  .modal-card p { font-size: 16px; font-weight: 700; color: #57534E; margin-bottom: 18px; word-break: keep-all; }
+  .restart-btn {
+    background: #EA580C; color: #FFFFFF; border: none; border-radius: 16px;
+    padding: 12px 24px; font-size: 17px; font-weight: 900; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈</a>
+  <div class="title">🥐 시계 빵집 요리사</div>
+  <div class="score-pill" id="scorePill">⭐ 0 / 10</div>
+</header>
+<main>
+  <div class="banner">
+    <div class="banner-sub" id="roundSub">1번째 빵 주문</div>
+    <div class="banner-msg" id="breadMsg">따끈한 식빵이 구워졌어요! 지금 몇 시일까요?</div>
+  </div>
+  <div class="clock-wrap">
+    <svg class="clock-svg" viewBox="0 0 220 220" aria-label="아날로그 시계">
+      <circle cx="110" cy="110" r="102" fill="#FFFBEB" stroke="#D97706" stroke-width="8"/>
+      <circle cx="110" cy="110" r="92" fill="#FFFFFF" stroke="#FDE68A" stroke-width="3"/>
+      <g id="clockNumbers" font-family="sans-serif" font-weight="900" font-size="18" fill="#78350F" text-anchor="middle" dominant-baseline="central"><text x="147.0" y="45.9">1</text><text x="174.1" y="73.0">2</text><text x="184.0" y="110.0">3</text><text x="174.1" y="147.0">4</text><text x="147.0" y="174.1">5</text><text x="110.0" y="184.0">6</text><text x="73.0" y="174.1">7</text><text x="45.9" y="147.0">8</text><text x="36.0" y="110.0">9</text><text x="45.9" y="73.0">10</text><text x="73.0" y="45.9">11</text><text x="110.0" y="36.0">12</text></g>
+      <line id="hourHand" x1="110" y1="110" x2="110" y2="58" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+      <line id="minHand" x1="110" y1="110" x2="110" y2="36" stroke="#0284C7" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="110" cy="110" r="7" fill="#78350F"/>
+    </svg>
+    <div class="bread-row" id="breadEmoji">🍞</div>
+  </div>
+  <div class="feedback" id="feedback">짧은 바늘(주황)과 긴 바늘(파랑)을 살펴보세요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <h2>🎉 시계 빵집 마스터!</h2>
+    <p id="winText">10개의 빵을 정확한 시각에 모두 꺼냈어요! 정말 잘했어요!</p>
+    <button class="restart-btn" id="restartBtn">다시 굽기 🥐</button>
+  </div>
+</div>
+<script>
+const BREADS = [
+  { name: "식빵", emoji: "🍞" }, { name: "크루아상", emoji: "🥐" },
+  { name: "바게트", emoji: "🥖" }, { name: "프레첼", emoji: "🥨" },
+  { name: "도넛", emoji: "🍩" }, { name: "머핀", emoji: "🧁" },
+  { name: "케이크", emoji: "🍰" }, { name: "쿠키", emoji: "🍪" },
+  { name: "팬케이크", emoji: "🥞" }, { name: "와플", emoji: "🧇" }
+];
+const QUESTIONS = [
+  { h: 3, m: 0 }, { h: 7, m: 30 }, { h: 9, m: 0 }, { h: 1, m: 30 }, { h: 5, m: 0 },
+  { h: 10, m: 30 }, { h: 12, m: 0 }, { h: 4, m: 30 }, { h: 8, m: 0 }, { h: 6, m: 30 }
+];
+let idx = 0, stars = 0, locked = false, audioCtx = null;
+
+function beep(freq, dur, type = "sine") {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function fmtTime(h, m) { return m === 0 ? `${h}시` : `${h}시 30분`; }
+
+function initClockNumbers() {}
+
+function setHands(h, m) {
+  const hDeg = ((h % 12) + m / 60) * 30;
+  const mDeg = m * 6;
+  document.getElementById("hourHand").setAttribute("transform", `rotate(${hDeg} 110 110)`);
+  document.getElementById("minHand").setAttribute("transform", `rotate(${mDeg} 110 110)`);
+}
+
+function makeOptions(q) {
+  const opts = [fmtTime(q.h, q.m)];
+  const candidates = [
+    fmtTime(q.h, q.m === 0 ? 30 : 0),
+    fmtTime((q.h % 12) + 1, q.m),
+    fmtTime(q.h === 1 ? 12 : q.h - 1, q.m),
+    fmtTime((q.h % 12) + 1, q.m === 0 ? 30 : 0)
+  ];
+  for (const c of candidates) {
+    if (!opts.includes(c) && opts.length < 3) opts.push(c);
+  }
+  return opts.sort(() => Math.random() - 0.5);
+}
+
+function render() {
+  locked = false;
+  const q = QUESTIONS[idx];
+  const b = BREADS[idx % BREADS.length];
+  document.getElementById("roundSub").textContent = `${idx + 1}번째 빵 주문 (${idx + 1}/10)`;
+  document.getElementById("breadMsg").textContent = `${b.name}이 다 구워졌어요! 지금 몇 시일까요?`;
+  document.getElementById("breadEmoji").textContent = b.emoji;
+  document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+  document.getElementById("feedback").textContent = "짧은 바늘(주황)과 긴 바늘(파랑)을 잘 보세요!";
+  document.getElementById("feedback").style.color = "#92400E";
+  setHands(q.h, q.m);
+
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  const ans = fmtTime(q.h, q.m);
+  for (const opt of makeOptions(q)) {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (locked) return;
+      if (opt === ans) {
+        locked = true; stars++;
+        btn.classList.add("ok");
+        beep(660, 0.14); setTimeout(() => beep(880, 0.18), 110);
+        document.getElementById("feedback").textContent = `정답이에요! ${ans}에 ${b.name} 완성!`;
+        document.getElementById("feedback").style.color = "#15803D";
+        document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+        setTimeout(() => {
+          idx++;
+          if (idx >= QUESTIONS.length) {
+            document.getElementById("winModal").classList.add("show");
+          } else render();
+        }, 900);
+      } else {
+        btn.classList.add("no");
+        beep(220, 0.2, "triangle");
+        document.getElementById("feedback").textContent = "조금 아쉬워요! 짧은 바늘 숫자를 다시 볼까요?";
+        document.getElementById("feedback").style.color = "#B91C1C";
+      }
+    };
+    box.appendChild(btn);
+  }
+}
+
+document.getElementById("restartBtn").onclick = () => {
+  idx = 0; stars = 0;
+  document.getElementById("winModal").classList.remove("show");
+  render();
+};
+initClockNumbers();
+render();
+</script>
+</body>
+</html>
