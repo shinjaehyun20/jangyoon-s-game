@@ -60,6 +60,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-coin-market-helper",
+        "title": "🎮 동전 시장 심부름 대장",
+        "path": "jangyoon-coin-market-helper/index.html"
+      },
+      {
+        "id": "jangyoon-opposite-word-bridge",
+        "title": "🎮 반대말 구름다리 건너기",
+        "path": "jangyoon-opposite-word-bridge/index.html"
+      },
+      {
         "id": "jangyoon-clock-bakery-chef",
         "title": "🎮 시계 빵집 꼬마 요리사",
         "path": "jangyoon-clock-bakery-chef/index.html"

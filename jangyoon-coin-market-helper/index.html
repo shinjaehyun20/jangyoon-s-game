@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>동전 시장 심부름 대장</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #ECFCCB 0%, #FEF9C3 100%);
+    color: #1C1917; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92);
+    border-bottom: 2px solid #84CC16; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #F7FEE7; color: #3F6212;
+    border: 2px solid #84CC16; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #365314; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 10px 14px 14px; min-height: 0;
+  }
+  .shop-card {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #65A30D; border-radius: 22px; padding: 12px 16px;
+    text-align: center; box-shadow: 0 6px 14px rgba(101,163,13,0.14);
+  }
+  .round-tag { font-size: 13px; font-weight: 800; color: #4D7C0F; margin-bottom: 4px; }
+  .item-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0; }
+  .item-emoji { font-size: 48px; line-height: 1; }
+  .item-name { font-size: 20px; font-weight: 900; color: #1C1917; }
+  .item-price {
+    display: inline-block; margin-top: 4px; background: #FEF08A; color: #854D0E;
+    border: 2px solid #EAB308; border-radius: 12px; padding: 3px 12px;
+    font-size: 20px; font-weight: 900;
+  }
+  .tray {
+    width: 100%; max-width: 440px; flex: 1; min-height: 0;
+    background: rgba(255,255,255,0.88); border: 3px dashed #A3E635;
+    border-radius: 20px; padding: 10px 12px; margin: 8px 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tray-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 15px; font-weight: 900; color: #365314;
+  }
+  .tray-sum { font-size: 20px; color: #B45309; }
+  .tray-coins {
+    flex: 1; display: flex; flex-wrap: wrap; align-content: center;
+    justify-content: center; gap: 6px; overflow: hidden; padding: 4px 0;
+  }
+  .mini-coin {
+    width: 44px; height: 44px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 13px; font-weight: 900;
+    cursor: pointer; border: 2px solid rgba(0,0,0,0.18);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  }
+  .c100 { background: #E5E7EB; color: #1F2937; border-color: #9CA3AF; }
+  .c50 { background: #FDE68A; color: #78350F; border-color: #D97706; }
+  .c10 { background: #FED7AA; color: #9A3412; border-color: #EA580C; }
+  .feedback {
+    height: 26px; font-size: 15px; font-weight: 900; color: #15803D;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .coin-pad {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; margin-bottom: 8px; flex-shrink: 0;
+  }
+  .coin-btn {
+    border-radius: 18px; padding: 10px 4px; font-size: 16px; font-weight: 900;
+    cursor: pointer; border: 3px solid; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; box-shadow: 0 4px 0 rgba(0,0,0,0.14);
+  }
+  .coin-btn:active { transform: translateY(2px); }
+  .actions {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: 1fr 2fr;
+    gap: 10px; flex-shrink: 0;
+  }
+  .btn-reset {
+    background: #FFFFFF; color: #57534E; border: 3px solid #D6D3D1;
+    border-radius: 16px; padding: 12px; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .btn-pay {
+    background: #65A30D; color: #FFFFFF; border: none; border-radius: 16px;
+    padding: 12px; font-size: 18px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #3F6212;
+  }
+  .btn-pay:active { transform: translateY(2px); }
+  .modal {
+    position: fixed; inset: 0; background: rgba(28,25,23,0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #65A30D;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-card h2 { font-size: 24px; color: #365314; margin-bottom: 10px; }
+  .modal-card p { font-size: 16px; font-weight: 700; color: #57534E; margin-bottom: 18px; word-break: keep-all; }
+  .restart-btn {
+    background: #65A30D; color: #FFFFFF; border: none; border-radius: 16px;
+    padding: 12px 24px; font-size: 17px; font-weight: 900; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈</a>
+  <div class="title">🪙 동전 시장 심부름</div>
+  <div class="score-pill" id="scorePill">⭐ 0 / 10</div>
+</header>
+<main>
+  <div class="shop-card">
+    <div class="round-tag" id="roundTag">1번째 심부름</div>
+    <div class="item-row">
+      <div class="item-emoji" id="itemEmoji">🍎</div>
+      <div>
+        <div class="item-name" id="itemName">빨간 사과</div>
+        <div class="item-price" id="itemPrice">120원</div>
+      </div>
+    </div>
+  </div>
+  <div class="tray">
+    <div class="tray-head">
+      <span>내가 올린 동전 (누르면 빼요)</span>
+      <span class="tray-sum" id="traySum">0원</span>
+    </div>
+    <div class="tray-coins" id="trayCoins"></div>
+  </div>
+  <div class="feedback" id="feedback">동전을 톡톡 눌러 딱 맞게 내어 보세요!</div>
+  <div class="coin-pad">
+    <button class="coin-btn c100" onclick="addCoin(100)"><span>⚪</span><span>100원</span></button>
+    <button class="coin-btn c50" onclick="addCoin(50)"><span>🟡</span><span>50원</span></button>
+    <button class="coin-btn c10" onclick="addCoin(10)"><span>🟠</span><span>10원</span></button>
+  </div>
+  <div class="actions">
+    <button class="btn-reset" onclick="clearCoins()">🔄 비우기</button>
+    <button class="btn-pay" onclick="checkPay()">💰 계산할게요!</button>
+  </div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <h2>🎉 심부름 대장 성공!</h2>
+    <p>10가지 물건 값을 동전으로 딱 맞게 모두 계산했어요! 정말 똑똑해요!</p>
+    <button class="restart-btn" onclick="restart()">다시 심부름하기</button>
+  </div>
+</div>
+<script>
+const ITEMS = [
+  { emoji: "🍎", name: "빨간 사과", price: 120 },
+  { emoji: "✏️", name: "노란 연필", price: 70 },
+  { emoji: "🍌", name: "달콤 바나나", price: 150 },
+  { emoji: "🧼", name: "향기 비누", price: 180 },
+  { emoji: "🍓", name: "딸기 한 컵", price: 210 },
+  { emoji: "📒", name: "알림장 공책", price: 250 },
+  { emoji: "🥛", name: "신선한 우유", price: 130 },
+  { emoji: "🍪", name: "초코 쿠키", price: 240 },
+  { emoji: "🎈", name: "파란 풍선", price: 90 },
+  { emoji: "🍊", name: "새콤 귤 봉지", price: 320 }
+];
+let idx = 0, stars = 0, tray = [], lock = false;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function beep(freq, dur, type = "sine") {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function renderTray() {
+  const sum = tray.reduce((a, b) => a + b, 0);
+  document.getElementById("traySum").textContent = sum + "원";
+  const box = document.getElementById("trayCoins");
+  box.innerHTML = "";
+  if (tray.length === 0) {
+    box.innerHTML = '<span style="color:#A8A29E;font-weight:700;font-size:14px;">아래 동전 버튼을 눌러 올려 보세요</span>';
+    return;
+  }
+  tray.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.className = "mini-coin c" + v;
+    b.textContent = v;
+    b.onclick = () => { if (lock) return; tray.splice(i, 1); beep(360, 0.08); renderTray(); };
+    box.appendChild(b);
+  });
+}
+function renderRound() {
+  const cur = ITEMS[idx];
+  tray = []; lock = false;
+  document.getElementById("roundTag").textContent = `${idx + 1}번째 심부름`;
+  document.getElementById("itemEmoji").textContent = cur.emoji;
+  document.getElementById("itemName").textContent = cur.name;
+  document.getElementById("itemPrice").textContent = cur.price + "원";
+  document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+  document.getElementById("feedback").textContent = "동전을 톡톡 눌러 딱 맞게 내어 보세요!";
+  document.getElementById("feedback").style.color = "#4D7C0F";
+  renderTray();
+}
+function addCoin(val) {
+  if (lock) return;
+  if (tray.length >= 14) {
+    document.getElementById("feedback").textContent = "쟁반이 가득 찼어요! 동전을 눌러 빼 보세요.";
+    document.getElementById("feedback").style.color = "#B45309";
+    return;
+  }
+  tray.push(val);
+  beep(val === 100 ? 640 : val === 50 ? 540 : 460, 0.08);
+  renderTray();
+}
+function clearCoins() {
+  if (lock) return;
+  tray = []; beep(300, 0.1); renderTray();
+}
+function checkPay() {
+  if (lock) return;
+  const cur = ITEMS[idx];
+  const sum = tray.reduce((a, b) => a + b, 0);
+  const fb = document.getElementById("feedback");
+  if (sum === cur.price) {
+    lock = true; stars++;
+    beep(660, 0.12); setTimeout(() => beep(880, 0.2), 120);
+    fb.textContent = `정답! ${cur.name} ${cur.price}원 계산 완료!`;
+    fb.style.color = "#15803D";
+    document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+    setTimeout(() => {
+      idx++;
+      if (idx >= ITEMS.length) document.getElementById("winModal").classList.add("show");
+      else renderRound();
+    }, 950);
+  } else if (sum < cur.price) {
+    beep(220, 0.18, "triangle");
+    fb.textContent = `${cur.price - sum}원이 더 필요해요!`;
+    fb.style.color = "#B91C1C";
+  } else {
+    beep(220, 0.18, "triangle");
+    fb.textContent = `${sum - cur.price}원이 넘었어요! 동전을 눌러 빼 보세요.`;
+    fb.style.color = "#B91C1C";
+  }
+}
+function restart() {
+  idx = 0; stars = 0;
+  document.getElementById("winModal").classList.remove("show");
+  renderRound();
+}
+renderRound();
+</script>
+</body>
+</html>

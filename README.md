@@ -2,14 +2,14 @@
 <div align="center">
 
 <a href="https://shinjaehyun20.github.io/jangyoon-s-game/">
-  <img src="docs/assets/portfolio-hero.svg" alt="장윤이 게임 놀이터 · 429개의 게임을 한 곳에서" width="100%" />
+  <img src="docs/assets/portfolio-hero.svg" alt="장윤이 게임 놀이터 · 431개의 게임을 한 곳에서" width="100%" />
 </a>
 
 # 🕹️ 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> **설치 없이 바로 여는, 터치 중심 어린이 미니게임 429개 · 429 Zero-Install Browser Games for Kids & Families (3D · 2P · Learning)**
+> **설치 없이 바로 여는, 터치 중심 어린이 미니게임 431개 · 431 Zero-Install Browser Games for Kids & Families (3D · 2P · Learning)**
 
-[![Games](https://img.shields.io/badge/games-429-6C5CE7?style=flat-square)](CATALOG.md)
+[![Games](https://img.shields.io/badge/games-431-6C5CE7?style=flat-square)](CATALOG.md)
 [![3D & Canvas](https://img.shields.io/badge/engine-Three.js_%2B_Canvas_2D-00B894?style=flat-square)](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d)
 [![Play Live](https://img.shields.io/badge/play-GitHub_Pages-FF5A5F?style=flat-square)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![Zero Install](https://img.shields.io/badge/install-None_(Instant_Play)-FFB703?style=flat-square)](#-빠른-실행--로컬-테스트)
@@ -18,7 +18,7 @@
 
 <h3>
   <a href="https://shinjaehyun20.github.io/jangyoon-s-game/">🚀 지금 바로 플레이하기 (Play Live)</a> ·
-  <a href="CATALOG.md">📚 429개의 게임을 한눈에 보기 (전체 도감)</a> ·
+  <a href="CATALOG.md">📚 431개의 게임을 한눈에 보기 (전체 도감)</a> ·
   <a href="https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d">🏎️ 3D 게임</a>
 </h3>
 
@@ -90,17 +90,18 @@
 | **🏎️ 3D 레이싱·액션** — 솔라 코스트 그랑프리 3D · 별길 요새 · 구름섬 공방 (터치·키보드) | [3D 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d) |
 | **👨‍👧 아빠와 함께 (2인)** — 에이펙스 드라이브 화면 분할 · 협동 놀이 (WASD + 방향키) | [2인 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family) |
 | **📚 한글·수학·시계** — 달 로켓 수학 · 초성 마술 모자 · 시계 빵집 30분 오븐 | [아케이드 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/) |
-| **🎨 만들기·모험·전통** — 색칠 놀이 · 우봉고 · 스도쿠 · 터널 달리기 · 제기차기 | [전체 429개 목록 (`CATALOG.md`) →](CATALOG.md) |
+| **🎨 만들기·모험·전통** — 색칠 놀이 · 우봉고 · 스도쿠 · 터널 달리기 · 제기차기 | [전체 431개 목록 (`CATALOG.md`) →](CATALOG.md) |
 
 ---
 
 ## 📚 전체 게임 목록 & 최근 업데이트
 
 > 모바일 GitHub 앱에서도 빠르게 열람할 수 있도록 418개 전체 표는 전용 도감 문서로 분리했습니다.
-> - 📖 **[전체 429개 게임 목록 바로가기 (`CATALOG.md`)](CATALOG.md)**
+> - 📖 **[전체 431개 게임 목록 바로가기 (`CATALOG.md`)](CATALOG.md)**
 > - 🕒 **[전체 업데이트 이력 보기 (`CHANGES.md`)](CHANGES.md)** · **[프로젝트 현황 (`STATUS.md`)](STATUS.md)**
 
 ## 최근 변경사항 (2026-12)
+- 2026-12-23: [🎮 반대말 구름다리 건너기](jangyoon-opposite-word-bridge/index.html), [🎮 동전 시장 심부름 대장](jangyoon-coin-market-helper/index.html) (총 431개)
 - 2026-12-22: [🎮 띄어쓰기 기차 기관사](jangyoon-spacing-train-captain/index.html), [🎮 시계 빵집 꼬마 요리사](jangyoon-clock-bakery-chef/index.html) (총 429개)
 - 2026-12-21: [🎮 수수께끼 숲속 탐험대](jangyoon-riddle-forest-explorer/index.html), [🎮 숫자 짝꿍 아이스크림 가게](jangyoon-number-bond-icecream/index.html), [드래곤 블레이드 3D](dragon-blade-3d/index.html) (총 427개)
 - 2026-12-21: [드래곤 블레이드 3D](dragon-blade-3d/index.html) (총 425개)
@@ -108,7 +109,6 @@
 - 2026-12-17: [솔라 코스트 그랑프리 3D](solar-coast-gp-3d/index.html), [🎮 시계 빵집 30분 오븐](jangyoon-clock-halfhour-bakery/index.html), [🎮 반대말 열기구 탐험](jangyoon-opposite-hotair-balloon/index.html) (총 418개)
 - 2026-12-16: [별길 요새](starweave/index.html), [네온 벽돌깨기 3D](neon-brick-breaker-3d/index.html), [🎮 물음표·느낌표·마침표 숲속 우체국](jangyoon-sentence-mark-postoffice/index.html) (총 415개)
 - 2026-12-15: [골든 두더지 킹덤 3D](mole-royale-3d/index.html), [🎮 폴짝폴짝 숲속 흉내말 음악대](jangyoon-mimetic-word-forest-band/index.html), [🎮 다람쥐 도토리 가르기·모으기 숲](jangyoon-split-gather-acorn-squirrel/index.html) (총 411개)
-- 2026-12-14: [에이펙스 드라이브](apex-drive/index.html), [무지개 구름섬 공방](jangyoon-cloud-island-3d/index.html), [별빛 도토리 숲의 꼬마 용사](jangyoon-starlight-rpg/index.html) 외 7종 (총 408개)
 
 ---
 

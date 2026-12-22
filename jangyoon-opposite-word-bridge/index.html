@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>반대말 구름다리 건너기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #E0F2FE 0%, #EDE9FE 100%);
+    color: #1E1B4B; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.92);
+    border-bottom: 2px solid #818CF8; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #EEF2FF; color: #3730A3;
+    border: 2px solid #818CF8; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #312E81; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 10px 14px 14px; min-height: 0;
+  }
+  .bridge-bar {
+    width: 100%; max-width: 440px; background: rgba(255,255,255,0.88);
+    border: 2px solid #A5B4FC; border-radius: 18px; padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  }
+  .step-dot {
+    flex: 1; height: 14px; border-radius: 999px; background: #E0E7FF;
+    transition: background 0.2s;
+  }
+  .step-dot.done { background: #6366F1; }
+  .step-dot.now { background: #F59E0B; }
+  .prompt-card {
+    width: 100%; max-width: 440px; flex: 1; min-height: 0;
+    background: #FFFFFF; border: 3px solid #6366F1; border-radius: 24px;
+    padding: 14px 16px; margin: 10px 0; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px rgba(99,102,241,0.14);
+  }
+  .round-sub { font-size: 14px; font-weight: 800; color: #4F46E5; margin-bottom: 6px; }
+  .puppy { font-size: 46px; margin-bottom: 6px; }
+  .word-badge {
+    background: #EEF2FF; border: 3px solid #818CF8; border-radius: 18px;
+    padding: 10px 26px; font-size: 28px; font-weight: 900; color: #1E1B4B;
+    margin-bottom: 8px;
+  }
+  .hint-sent { font-size: 15px; font-weight: 700; color: #475569; word-break: keep-all; }
+  .feedback {
+    height: 28px; font-size: 16px; font-weight: 900; color: #15803D;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .choices {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; border: 3px solid #818CF8; border-radius: 18px;
+    padding: 16px 6px; font-size: 19px; font-weight: 900; color: #312E81;
+    cursor: pointer; box-shadow: 0 4px 0 #818CF8; word-break: keep-all;
+  }
+  .choice-btn:active { transform: translateY(2px); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #22C55E; color: #166534; box-shadow: 0 4px 0 #22C55E; }
+  .choice-btn.no { background: #FEE2E2; border-color: #EF4444; color: #991B1B; box-shadow: 0 4px 0 #EF4444; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(30,27,75,0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #6366F1;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-card h2 { font-size: 24px; color: #312E81; margin-bottom: 10px; }
+  .modal-card p { font-size: 16px; font-weight: 700; color: #475569; margin-bottom: 18px; word-break: keep-all; }
+  .restart-btn {
+    background: #4F46E5; color: #FFFFFF; border: none; border-radius: 16px;
+    padding: 12px 24px; font-size: 17px; font-weight: 900; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈</a>
+  <div class="title">🌉 반대말 구름다리</div>
+  <div class="score-pill" id="scorePill">⭐ 0 / 10</div>
+</header>
+<main>
+  <div class="bridge-bar" id="bridgeBar"></div>
+  <div class="prompt-card">
+    <div class="round-sub" id="roundSub">1번째 구름다리</div>
+    <div class="puppy" id="puppyEmoji">🐶</div>
+    <div class="word-badge" id="wordBadge">크다</div>
+    <div class="hint-sent" id="hintSent">이 낱말과 뜻이 반대인 짝꿍을 골라 주세요!</div>
+  </div>
+  <div class="feedback" id="feedback">알맞은 반대말 구름을 톡 눌러 주세요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <h2>🎉 구름다리 완주!</h2>
+    <p>강아지가 반대말 구름다리 10칸을 모두 건넜어요! 어휘 박사님 최고예요!</p>
+    <button class="restart-btn" onclick="restart()">다시 건너기</button>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  { emoji: "🐘", word: "크다", ans: "작다", opts: ["작다", "길다", "높다"], sent: "코끼리는 크고, 개미는?" },
+  { emoji: "🏔️", word: "높다", ans: "낮다", opts: ["넓다", "낮다", "멀다"], sent: "산은 높고, 언덕은?" },
+  { emoji: "🦒", word: "길다", ans: "짧다", opts: ["짧다", "얇다", "깊다"], sent: "기린 목은 길고, 토끼 꼬리는?" },
+  { emoji: "☀️", word: "밝다", ans: "어둡다", opts: ["맑다", "어둡다", "느리다"], sent: "낮에는 밝고, 밤에는?" },
+  { emoji: "🔥", word: "뜨겁다", ans: "차갑다", opts: ["차갑다", "무겁다", "달다"], sent: "불은 뜨겁고, 얼음은?" },
+  { emoji: "🐆", word: "빠르다", ans: "느리다", opts: ["가볍다", "작다", "느리다"], sent: "치타는 빠르고, 거북이는?" },
+  { emoji: "🪨", word: "무겁다", ans: "가볍다", opts: ["가볍다", "좁다", "적다"], sent: "바위는 무겁고, 깃털은?" },
+  { emoji: "🏟️", word: "넓다", ans: "좁다", opts: ["짧다", "좁다", "낮다"], sent: "운동장은 넓고, 골목길은?" },
+  { emoji: "🍬", word: "많다", ans: "적다", opts: ["적다", "닫다", "어둡다"], sent: "사탕이 많고, 하나만 있으면?" },
+  { emoji: "🚪", word: "열다", ans: "닫다", opts: ["켜다", "잡다", "닫다"], sent: "문을 열고, 나갈 때는?" }
+];
+let idx = 0, stars = 0, lock = false;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function beep(freq, dur, type = "sine") {
+  try {
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function renderBridge() {
+  const bar = document.getElementById("bridgeBar");
+  bar.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const d = document.createElement("div");
+    d.className = "step-dot" + (i < idx ? " done" : i === idx ? " now" : "");
+    bar.appendChild(d);
+  }
+}
+function render() {
+  lock = false;
+  const q = QUESTIONS[idx];
+  renderBridge();
+  document.getElementById("roundSub").textContent = `${idx + 1}번째 구름다리`;
+  document.getElementById("puppyEmoji").textContent = q.emoji;
+  document.getElementById("wordBadge").textContent = q.word;
+  document.getElementById("hintSent").textContent = q.sent;
+  document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+  document.getElementById("feedback").textContent = "알맞은 반대말 구름을 톡 눌러 주세요!";
+  document.getElementById("feedback").style.color = "#4338CA";
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => pick(btn, opt);
+    box.appendChild(btn);
+  });
+}
+function pick(btn, opt) {
+  if (lock) return;
+  const q = QUESTIONS[idx];
+  const fb = document.getElementById("feedback");
+  if (opt === q.ans) {
+    lock = true; stars++;
+    btn.classList.add("ok");
+    beep(660, 0.12); setTimeout(() => beep(880, 0.2), 120);
+    fb.textContent = `정답! '${q.word}'의 반대말은 '${q.ans}'예요!`;
+    fb.style.color = "#15803D";
+    document.getElementById("scorePill").textContent = `⭐ ${stars} / 10`;
+    setTimeout(() => {
+      idx++;
+      if (idx >= QUESTIONS.length) document.getElementById("winModal").classList.add("show");
+      else render();
+    }, 900);
+  } else {
+    btn.classList.add("no");
+    beep(210, 0.2, "triangle");
+    fb.textContent = `'${opt}'는 아니에요! 문장을 다시 읽어 볼까요?`;
+    fb.style.color = "#B91C1C";
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+function restart() {
+  idx = 0; stars = 0;
+  document.getElementById("winModal").classList.remove("show");
+  render();
+}
+render();
+</script>
+</body>
+</html>
