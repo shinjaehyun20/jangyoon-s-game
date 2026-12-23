@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>산타 썰매 시계 특급</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #E0F2FE 0%, #FEF2F2 100%);
+    color: #1E293B; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.94);
+    border-bottom: 2px solid #EF4444; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #FEF2F2; color: #991B1B;
+    border: 2px solid #F87171; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #991B1B; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 10px 14px 16px; min-height: 0;
+  }
+  .mission-card {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #DC2626; border-radius: 22px; padding: 10px 14px;
+    text-align: center; box-shadow: 0 6px 14px rgba(220,38,38,0.12);
+    flex-shrink: 0;
+  }
+  .round-tag { font-size: 13px; font-weight: 800; color: #B91C1C; margin-bottom: 2px; }
+  .mission-text { font-size: 18px; font-weight: 900; color: #1E293B; }
+  .clock-wrap {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    width: 100%; max-width: 440px; padding: 4px 0;
+  }
+  svg.clock {
+    height: min(210px, 34dvh); width: min(210px, 34dvh);
+    filter: drop-shadow(0 6px 12px rgba(15,23,42,0.12));
+  }
+  .feedback {
+    height: 28px; font-size: 15px; font-weight: 900; color: #15803D;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    flex-shrink: 0;
+  }
+  .choices {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; color: #1E293B; border: 3px solid #3B82F6;
+    border-radius: 18px; padding: 14px 8px; font-size: 19px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #2563EB; transition: transform 0.08s;
+  }
+  .choice-btn:active { transform: translateY(2px); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; box-shadow: 0 4px 0 #15803D; }
+  .choice-btn.no { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; box-shadow: 0 4px 0 #B91C1C; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #DC2626;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-emoji { font-size: 56px; margin-bottom: 8px; }
+  .modal-title { font-size: 24px; font-weight: 900; color: #991B1B; margin-bottom: 8px; }
+  .modal-desc { font-size: 16px; font-weight: 700; color: #334155; margin-bottom: 18px; line-height: 1.5; }
+  .btn-again {
+    width: 100%; background: #DC2626; color: #FFFFFF; border: none;
+    border-radius: 16px; padding: 14px; font-size: 18px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #991B1B;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈으로</a>
+  <div class="title">🎅 산타 썰매 시계 특급</div>
+  <div class="score-pill" id="scorePill">🎁 0 / 8</div>
+</header>
+<main>
+  <div class="mission-card">
+    <div class="round-tag" id="roundTag">1번째 마을 배달</div>
+    <div class="mission-text" id="missionText">시계를 보고 선물 배달 시각을 골라요!</div>
+  </div>
+  <div class="clock-wrap">
+    <svg class="clock" id="clockSvg" viewBox="0 0 220 220" aria-label="아날로그 시계"></svg>
+  </div>
+  <div class="feedback" id="feedback">빨간 짧은바늘은 시, 파란 긴바늘은 분이에요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <div class="modal-emoji">🎅🎁✨</div>
+    <div class="modal-title">모든 마을 배달 완료!</div>
+    <div class="modal-desc">장윤이가 시계를 정확히 읽어서<br>8곳 마을에 크리스마스 선물을 모두 전했어요!</div>
+    <button class="btn-again" onclick="restart()">다시 배달하기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  { village: "눈꽃 마을", h: 3, m: 0, opts: ["3시", "6시", "3시 30분", "12시"] },
+  { village: "루돌프 언덕", h: 7, m: 30, opts: ["7시", "7시 30분", "8시 30분", "6시 30분"] },
+  { village: "별빛 숲속", h: 9, m: 0, opts: ["9시", "3시", "9시 30분", "10시"] },
+  { village: "쿠키 빵집", h: 1, m: 30, opts: ["1시", "2시 30분", "1시 30분", "12시 30분"] },
+  { village: "종소리 광장", h: 5, m: 0, opts: ["5시 30분", "5시", "6시", "4시"] },
+  { village: "눈사람 공원", h: 10, m: 30, opts: ["10시 30분", "11시 30분", "10시", "9시 30분"] },
+  { village: "트리 역전", h: 12, m: 0, opts: ["12시 30분", "6시", "12시", "1시"] },
+  { village: "장윤이네 집", h: 8, m: 30, opts: ["8시", "9시 30분", "7시 30분", "8시 30분"] }
+];
+let idx = 0, score = 0, lock = false;
+const audioCtx = typeof AudioContext !== "undefined" ? new AudioContext() : null;
+function beep(freq, dur, type="sine") {
+  if (!audioCtx) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + dur);
+}
+function labelOf(h, m) { return m === 0 ? `${h}시` : `${h}시 ${m}분`; }
+function drawClock(h, m) {
+  const svg = document.getElementById("clockSvg");
+  let ticks = "";
+  for (let i = 1; i <= 12; i++) {
+    const rad = (i * 30 - 90) * Math.PI / 180;
+    const x1 = 110 + Math.cos(rad) * 86, y1 = 110 + Math.sin(rad) * 86;
+    const x2 = 110 + Math.cos(rad) * 95, y2 = 110 + Math.sin(rad) * 95;
+    const tx = 110 + Math.cos(rad) * 72, ty = 110 + Math.sin(rad) * 72 + 6;
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-width="3" stroke-linecap="round"/>`;
+    ticks += `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="16" font-weight="900" fill="#1E293B">${i}</text>`;
+  }
+  const minDeg = m * 6;
+  const hourDeg = (h % 12) * 30 + (m / 60) * 30;
+  svg.innerHTML = `
+    <circle cx="110" cy="110" r="102" fill="#FFFFFF" stroke="#DC2626" stroke-width="8"/>
+    <circle cx="110" cy="110" r="95" fill="none" stroke="#FCA5A5" stroke-width="2"/>
+    ${ticks}
+    <g transform="rotate(${minDeg} 110 110)">
+      <line x1="110" y1="110" x2="110" y2="38" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(${hourDeg} 110 110)">
+      <line x1="110" y1="110" x2="110" y2="56" stroke="#DC2626" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <circle cx="110" cy="110" r="8" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+  `;
+}
+function render() {
+  lock = false;
+  const q = ROUNDS[idx];
+  document.getElementById("roundTag").textContent = `${idx + 1}번째 마을 · ${q.village}`;
+  document.getElementById("missionText").textContent = `지금 몇 시일까요? 썰매 시각을 골라요!`;
+  document.getElementById("scorePill").textContent = `🎁 ${score} / ${ROUNDS.length}`;
+  document.getElementById("feedback").textContent = "빨간 짧은바늘은 시, 파란 긴바늘은 분이에요!";
+  document.getElementById("feedback").style.color = "#0369A1";
+  drawClock(q.h, q.m);
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => pick(btn, opt);
+    box.appendChild(btn);
+  });
+}
+function pick(btn, opt) {
+  if (lock) return;
+  const q = ROUNDS[idx];
+  const ans = labelOf(q.h, q.m);
+  const fb = document.getElementById("feedback");
+  if (opt === ans) {
+    lock = true; score++;
+    btn.classList.add("ok");
+    beep(660, 0.12); setTimeout(() => beep(880, 0.2), 120);
+    fb.textContent = `정답! ${ans}에 ${q.village} 선물 배달 성공!`;
+    fb.style.color = "#15803D";
+    document.getElementById("scorePill").textContent = `🎁 ${score} / ${ROUNDS.length}`;
+    setTimeout(() => {
+      idx++;
+      if (idx >= ROUNDS.length) document.getElementById("winModal").classList.add("show");
+      else render();
+    }, 900);
+  } else {
+    btn.classList.add("no");
+    beep(210, 0.2, "triangle");
+    fb.textContent = "조금 달라요! 빨간 짧은바늘을 다시 볼까요?";
+    fb.style.color = "#B91C1C";
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+function restart() {
+  idx = 0; score = 0;
+  document.getElementById("winModal").classList.remove("show");
+  render();
+}
+render();
+</script>
+</body>
+</html>

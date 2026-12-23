@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>겨울 초성 눈사람 퀴즈</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #DBEAFE 0%, #F0F9FF 100%);
+    color: #0F172A; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.94);
+    border-bottom: 2px solid #0284C7; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #F0F9FF; color: #075985;
+    border: 2px solid #38BDF8; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #0C4A6E; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 12px 14px 16px; min-height: 0;
+  }
+  .quiz-card {
+    width: 100%; max-width: 440px; flex: 1; min-height: 0;
+    background: #FFFFFF; border: 3px solid #0284C7; border-radius: 26px;
+    padding: 14px 16px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 18px rgba(2,132,199,0.12);
+  }
+  .round-tag { font-size: 13px; font-weight: 800; color: #0369A1; }
+  .hint-emoji { font-size: 62px; line-height: 1; }
+  .chosung-row { display: flex; gap: 8px; justify-content: center; }
+  .cho-box {
+    width: 52px; height: 52px; border-radius: 16px;
+    background: #E0F2FE; border: 3px solid #0284C7; color: #0C4A6E;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 900;
+  }
+  .hint-desc { font-size: 16px; font-weight: 700; color: #334155; text-align: center; }
+  .feedback {
+    height: 30px; font-size: 15px; font-weight: 900; color: #0369A1;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    margin: 6px 0; flex-shrink: 0;
+  }
+  .choices {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; color: #0F172A; border: 3px solid #0EA5E9;
+    border-radius: 18px; padding: 14px 8px; font-size: 20px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #0284C7; transition: transform 0.08s;
+  }
+  .choice-btn:active { transform: translateY(2px); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; box-shadow: 0 4px 0 #15803D; }
+  .choice-btn.no { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; box-shadow: 0 4px 0 #B91C1C; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #0284C7;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-emoji { font-size: 56px; margin-bottom: 8px; }
+  .modal-title { font-size: 24px; font-weight: 900; color: #0C4A6E; margin-bottom: 8px; }
+  .modal-desc { font-size: 16px; font-weight: 700; color: #334155; margin-bottom: 18px; line-height: 1.5; }
+  .btn-again {
+    width: 100%; background: #0284C7; color: #FFFFFF; border: none;
+    border-radius: 16px; padding: 14px; font-size: 18px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #0369A1;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈으로</a>
+  <div class="title">⛄ 겨울 초성 눈사람 퀴즈</div>
+  <div class="score-pill" id="scorePill">⛄ 0 / 8</div>
+</header>
+<main>
+  <div class="quiz-card">
+    <div class="round-tag" id="roundTag">1번째 눈사람 만들기</div>
+    <div class="hint-emoji" id="hintEmoji">🎅</div>
+    <div class="chosung-row" id="choRow"></div>
+    <div class="hint-desc" id="hintDesc">크리스마스에 선물을 주는 할아버지</div>
+  </div>
+  <div class="feedback" id="feedback">초성과 그림 힌트를 보고 알맞은 낱말을 골라요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <div class="modal-emoji">⛄❄️🎉</div>
+    <div class="modal-title">눈사람 8개 완성!</div>
+    <div class="modal-desc">장윤이가 겨울 초성 낱말을<br>모두 척척 맞혔어요! 정말 대단해요!</div>
+    <button class="btn-again" onclick="restart()">다시 놀기</button>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  { emoji: "🎅", cho: ["ㅅ", "ㅌ"], desc: "크리스마스에 선물을 주는 할아버지", ans: "산타", opts: ["산타", "사탕", "소풍", "수박"] },
+  { emoji: "⛄", cho: ["ㄴ", "ㅅ", "ㄹ"], desc: "하얀 눈을 동글동글 굴려 만들어요", ans: "눈사람", opts: ["눈사람", "눈보라", "나들이", "나무꾼"] },
+  { emoji: "🧤", cho: ["ㅈ", "ㄱ"], desc: "손이 시리지 않게 끼는 겨울 물건", ans: "장갑", opts: ["장갑", "지갑", "자전거", "주전자"] },
+  { emoji: "🧣", cho: ["ㅁ", "ㄷ", "ㄹ"], desc: "목을 따뜻하게 감싸 주는 겨울 옷", ans: "목도리", opts: ["목도리", "무지개", "민들레", "모래성"] },
+  { emoji: "🎁", cho: ["ㅅ", "ㅁ"], desc: "리본을 예쁘게 묶어 주는 기분 좋은 상자", ans: "선물", opts: ["선물", "수면", "식물", "소문"] },
+  { emoji: "🛷", cho: ["ㅆ", "ㅁ"], desc: "눈밭 위를 씽씽 달리는 탈것", ans: "썰매", opts: ["썰매", "쓰레기", "씨앗", "쌍둥이"] },
+  { emoji: "🍠", cho: ["ㄱ", "ㄱ", "ㅁ"], desc: "겨울에 호호 불어 먹는 달콤한 간식", ans: "고구마", opts: ["고구마", "거꾸로", "개구리", "구급차"] },
+  { emoji: "🎄", cho: ["ㅌ", "ㄹ"], desc: "반짝반짝 별과 방울을 매다는 나무", ans: "트리", opts: ["트리", "타이어", "토끼", "태극기"] }
+];
+let idx = 0, score = 0, lock = false;
+const audioCtx = typeof AudioContext !== "undefined" ? new AudioContext() : null;
+function beep(freq, dur, type="sine") {
+  if (!audioCtx) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + dur);
+}
+function render() {
+  lock = false;
+  const q = QUESTIONS[idx];
+  document.getElementById("roundTag").textContent = `${idx + 1}번째 눈사람 만들기`;
+  document.getElementById("hintEmoji").textContent = q.emoji;
+  document.getElementById("hintDesc").textContent = q.desc;
+  document.getElementById("scorePill").textContent = `⛄ ${score} / ${QUESTIONS.length}`;
+  document.getElementById("feedback").textContent = "초성과 그림 힌트를 보고 알맞은 낱말을 골라요!";
+  document.getElementById("feedback").style.color = "#0369A1";
+  const choRow = document.getElementById("choRow");
+  choRow.innerHTML = q.cho.map(c => `<div class="cho-box">${c}</div>`).join("");
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  q.opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => pick(btn, opt);
+    box.appendChild(btn);
+  });
+}
+function pick(btn, opt) {
+  if (lock) return;
+  const q = QUESTIONS[idx];
+  const fb = document.getElementById("feedback");
+  if (opt === q.ans) {
+    lock = true; score++;
+    btn.classList.add("ok");
+    beep(660, 0.12); setTimeout(() => beep(880, 0.2), 120);
+    fb.textContent = `정답! '${q.ans}' 눈사람이 완성됐어요!`;
+    fb.style.color = "#15803D";
+    document.getElementById("scorePill").textContent = `⛄ ${score} / ${QUESTIONS.length}`;
+    setTimeout(() => {
+      idx++;
+      if (idx >= QUESTIONS.length) document.getElementById("winModal").classList.add("show");
+      else render();
+    }, 900);
+  } else {
+    btn.classList.add("no");
+    beep(210, 0.2, "triangle");
+    fb.textContent = `'${opt}'는 초성이 달라요! 첫 글자를 다시 살펴볼까요?`;
+    fb.style.color = "#B91C1C";
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+function restart() {
+  idx = 0; score = 0;
+  document.getElementById("winModal").classList.remove("show");
+  render();
+}
+render();
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (431개)
+# 📚 장윤이 게임 놀이터 전체 도감 (433개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **431개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **433개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -437,3 +437,5 @@
 | 429 | [🎮 띄어쓰기 기차 기관사 (`jangyoon-spacing-train-captain`)](./jangyoon-spacing-train-captain/index.html) | 기차 칸처럼 붙어 있는 초1 생활 문장에서 낱말과 낱말 사이를 톡 눌러 알맞게 띄어 써서 기차를 출발시키는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-spacing-train-captain/) |
 | 430 | [🎮 동전 시장 심부름 대장 (`jangyoon-coin-market-helper`)](./jangyoon-coin-market-helper/index.html) | 100원·50원·10원 동전을 톡톡 눌러 과일과 학용품 가격을 딱 맞게 계산해 심부름을 완수하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-coin-market-helper/) |
 | 431 | [🎮 반대말 구름다리 건너기 (`jangyoon-opposite-word-bridge`)](./jangyoon-opposite-word-bridge/index.html) | 크다↔작다, 높다↔낮다 같은 초1 필수 반대말 짝꿍 구름을 골라 강아지가 10칸 구름다리를 건너게 돕는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-opposite-word-bridge/) |
+| 432 | [🎮 산타 썰매 시계 특급 (`jangyoon-santa-clock-express`)](./jangyoon-santa-clock-express/index.html) | 빨간 짧은바늘과 파란 긴바늘을 보고 몇 시·몇 시 30분 시각을 정확히 골라 8곳의 마을에 크리스마스 선물을 배달하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-santa-clock-express/) |
+| 433 | [🎮 겨울 초성 눈사람 퀴즈 (`jangyoon-winter-chosung-snowman`)](./jangyoon-winter-chosung-snowman/index.html) | 크리스마스와 겨울철 낱말의 그림 힌트와 초성(ㅅㅌ, ㄴㅅㄹ, ㅈㄱ 등)을 보고 알맞은 낱말을 골라 눈사람 8개를 완성하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-winter-chosung-snowman/) |

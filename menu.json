@@ -60,6 +60,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-santa-clock-express",
+        "title": "🎮 산타 썰매 시계 특급",
+        "path": "jangyoon-santa-clock-express/index.html"
+      },
+      {
+        "id": "jangyoon-winter-chosung-snowman",
+        "title": "🎮 겨울 초성 눈사람 퀴즈",
+        "path": "jangyoon-winter-chosung-snowman/index.html"
+      },
+      {
         "id": "jangyoon-coin-market-helper",
         "title": "🎮 동전 시장 심부름 대장",
         "path": "jangyoon-coin-market-helper/index.html"
