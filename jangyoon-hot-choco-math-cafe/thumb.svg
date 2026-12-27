@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fff1f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <rect x="200" y="95" width="210" height="155" rx="26" fill="#78350f" stroke="#f59e0b" stroke-width="8"/>
+  <path d="M410 125 Q460 125 460 165 Q460 205 410 205" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+  <rect x="230" y="115" width="42" height="34" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="3"/>
+  <rect x="284" y="115" width="42" height="34" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="3"/>
+  <rect x="338" y="115" width="42" height="34" rx="10" fill="#fef9c3" stroke="#f43f5e" stroke-width="3"/>
+  <text x="305" y="212" font-size="30" font-weight="900" fill="#fef3c7" text-anchor="middle" font-family="sans-serif">3 + 4 = 7</text>
+  <text x="320" y="312" font-size="30" font-weight="900" fill="#78350f" text-anchor="middle" font-family="sans-serif">핫초코 마시멜로 덧셈 카페</text>
+</svg>

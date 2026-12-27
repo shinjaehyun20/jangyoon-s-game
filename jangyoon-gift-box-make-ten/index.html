@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>산타 선물 상자 10 만들기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #FEF2F2 0%, #FFFBEB 100%);
+    color: #1E293B; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.95);
+    border-bottom: 2px solid #DC2626; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #FEF2F2; color: #991B1B;
+    border: 2px solid #F87171; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #991B1B; }
+  .score-pill {
+    background: #DCFCE7; color: #166534; border: 2px solid #22C55E;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 10px 14px 16px; min-height: 0;
+  }
+  .mission-card {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #DC2626; border-radius: 22px; padding: 10px 14px;
+    text-align: center; box-shadow: 0 6px 14px rgba(220,38,38,0.12);
+    flex-shrink: 0;
+  }
+  .round-tag { font-size: 13px; font-weight: 800; color: #B91C1C; margin-bottom: 2px; }
+  .equation { font-size: 26px; font-weight: 900; color: #1E293B; }
+  .equation .q {
+    display: inline-block; min-width: 40px; background: #FEF3C7;
+    color: #B45309; border: 2px dashed #F59E0B; border-radius: 10px;
+    padding: 0 8px;
+  }
+  .ten-frame-wrap {
+    flex: 1; min-height: 0; width: 100%; max-width: 440px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  }
+  .ten-frame {
+    width: 100%; max-width: 390px; background: #FFFFFF;
+    border: 4px solid #F59E0B; border-radius: 22px; padding: 12px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    box-shadow: 0 8px 18px rgba(245,158,11,0.15);
+  }
+  .slot {
+    aspect-ratio: 1 / 1; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900;
+  }
+  .slot.filled { background: #FEE2E2; border: 2px solid #EF4444; }
+  .slot.empty { background: #F8FAFC; border: 2px dashed #CBD5E1; color: #CBD5E1; font-size: 16px; }
+  .slot.added { background: #DCFCE7; border: 2px solid #16A34A; }
+  .feedback {
+    height: 28px; font-size: 15px; font-weight: 900; color: #15803D;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    flex-shrink: 0;
+  }
+  .choices {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; color: #1E293B; border: 3px solid #2563EB;
+    border-radius: 18px; padding: 14px 4px; font-size: 24px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #1D4ED8; transition: transform 0.08s;
+  }
+  .choice-btn:active { transform: translateY(2px); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; color: #14532D; box-shadow: 0 4px 0 #15803D; }
+  .choice-btn.no { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; box-shadow: 0 4px 0 #B91C1C; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #DC2626;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-emoji { font-size: 56px; margin-bottom: 8px; }
+  .modal-title { font-size: 24px; font-weight: 900; color: #991B1B; margin-bottom: 8px; }
+  .modal-desc { font-size: 16px; font-weight: 700; color: #334155; margin-bottom: 18px; line-height: 1.5; }
+  .btn-again {
+    width: 100%; background: #DC2626; color: #FFFFFF; border: none;
+    border-radius: 16px; padding: 14px; font-size: 18px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #991B1B;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈으로</a>
+  <div class="title">🎁 선물 상자 10 만들기</div>
+  <div class="score-pill" id="scorePill">🎁 0 / 8</div>
+</header>
+<main>
+  <div class="mission-card">
+    <div class="round-tag" id="roundTag">1번째 선물 상자</div>
+    <div class="equation" id="equation">7 + <span class="q">?</span> = 10</div>
+  </div>
+  <div class="ten-frame-wrap">
+    <div class="ten-frame" id="tenFrame"></div>
+  </div>
+  <div class="feedback" id="feedback">빈 칸이 몇 개인지 세어 10을 완성해요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <div class="modal-emoji">🎅🎁🎉</div>
+    <div class="modal-title">10 만들기 천재!</div>
+    <div class="modal-desc">산타 할아버지의 선물 상자 8개를<br>모두 10개로 가득 채웠어요!</div>
+    <button class="btn-again" id="againBtn">다시 채우기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  { have: 7, opts: [2, 3, 4, 5] },
+  { have: 6, opts: [3, 4, 5, 6] },
+  { have: 8, opts: [1, 2, 3, 4] },
+  { have: 5, opts: [3, 4, 5, 6] },
+  { have: 3, opts: [5, 6, 7, 8] },
+  { have: 9, opts: [1, 2, 3, 4] },
+  { have: 4, opts: [4, 5, 6, 7] },
+  { have: 2, opts: [6, 7, 8, 9] }
+];
+let idx = 0, score = 0, locked = false;
+const tenFrame = document.getElementById("tenFrame");
+const choicesEl = document.getElementById("choices");
+const feedbackEl = document.getElementById("feedback");
+const scorePill = document.getElementById("scorePill");
+const roundTag = document.getElementById("roundTag");
+const eqEl = document.getElementById("equation");
+const winModal = document.getElementById("winModal");
+
+function playTone(freq, dur) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function renderRound() {
+  locked = false;
+  const r = ROUNDS[idx];
+  roundTag.textContent = (idx + 1) + "번째 선물 상자";
+  scorePill.textContent = "🎁 " + score + " / " + ROUNDS.length;
+  eqEl.innerHTML = r.have + " + <span class='q'>?</span> = 10";
+  feedbackEl.textContent = "선물 " + r.have + "개가 있어요. 몇 개 더 넣으면 10개가 될까요?";
+  feedbackEl.style.color = "#15803D";
+  tenFrame.innerHTML = "";
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement("div");
+    if (i < r.have) {
+      d.className = "slot filled";
+      d.textContent = "🎁";
+    } else {
+      d.className = "slot empty";
+      d.textContent = "+";
+    }
+    tenFrame.appendChild(d);
+  }
+  choicesEl.innerHTML = "";
+  r.opts.forEach(num => {
+    const b = document.createElement("button");
+    b.className = "choice-btn";
+    b.textContent = num;
+    b.onclick = () => pick(num, b);
+    choicesEl.appendChild(b);
+  });
+}
+
+function pick(num, btn) {
+  if (locked) return;
+  const r = ROUNDS[idx];
+  const ans = 10 - r.have;
+  if (num === ans) {
+    locked = true;
+    btn.classList.add("ok");
+    score++;
+    scorePill.textContent = "🎁 " + score + " / " + ROUNDS.length;
+    eqEl.innerHTML = r.have + " + <span class='q'>" + ans + "</span> = 10";
+    feedbackEl.textContent = "참 잘했어요! " + r.have + " 더하기 " + ans + "은 10이에요!";
+    feedbackEl.style.color = "#15803D";
+    tenFrame.querySelectorAll(".empty").forEach(el => {
+      el.className = "slot added";
+      el.textContent = "🎀";
+    });
+    playTone(698, 0.18);
+    setTimeout(() => {
+      idx++;
+      if (idx >= ROUNDS.length) {
+        winModal.classList.add("show");
+        playTone(880, 0.3);
+      } else {
+        renderRound();
+      }
+    }, 750);
+  } else {
+    btn.classList.add("no");
+    feedbackEl.textContent = "빈 칸(+)을 하나씩 천천히 세어 보아요!";
+    feedbackEl.style.color = "#DC2626";
+    playTone(230, 0.15);
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+
+document.getElementById("againBtn").onclick = () => {
+  idx = 0; score = 0;
+  winModal.classList.remove("show");
+  renderRound();
+};
+renderRound();
+</script>
+</body>
+</html>

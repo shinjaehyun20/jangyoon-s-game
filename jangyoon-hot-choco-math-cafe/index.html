@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>핫초코 마시멜로 덧셈 카페</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#fef3c7 0%,#ffedd5 55%,#fff1f2 100%);color:#1e293b}
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:10px 14px 12px;gap:8px}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+  .home-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #f59e0b;color:#92400e;text-decoration:none;font-weight:800;font-size:14px}
+  .title{font-size:18px;font-weight:900;color:#78350f}
+  .hud{display:flex;gap:8px;background:#fff;border:2px solid #fcd34d;border-radius:16px;padding:8px 12px;flex-shrink:0}
+  .stat{flex:1;text-align:center}
+  .stat-lbl{font-size:11px;font-weight:700;color:#64748b;display:block}
+  .stat-val{font-size:17px;font-weight:900;color:#b45309}
+  .order-card{background:#fff;border:3px solid #d97706;border-radius:20px;padding:12px;text-align:center;flex-shrink:0;box-shadow:0 4px 12px rgba(180,83,9,.12)}
+  .order-who{font-size:14px;font-weight:800;color:#b45309;margin-bottom:4px}
+  .eq{font-size:32px;font-weight:900;color:#451a03;letter-spacing:.04em}
+  .eq .blank{display:inline-block;min-width:44px;padding:0 8px;border-radius:12px;background:#fef3c7;border:3px dashed #f59e0b;color:#dc2626}
+  .stage{flex:1;min-height:0;background:#fff;border:2px solid #fed7aa;border-radius:22px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}
+  .cup-area{position:relative;width:230px;height:145px;background:linear-gradient(180deg,#92400e 0%,#78350f 100%);border:6px solid #f59e0b;border-radius:18px 18px 54px 54px;padding:12px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:7px;box-shadow:0 8px 18px rgba(120,53,15,.2)}
+  .cup-handle{position:absolute;right:-34px;top:24px;width:34px;height:66px;border:8px solid #f59e0b;border-left:none;border-radius:0 24px 24px 0}
+  .mallo{width:34px;height:28px;border-radius:10px;background:#ffffff;border:2px solid #fde68a;box-shadow:0 2px 4px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#92400e}
+  .mallo.added{background:#fef9c3;border-color:#f43f5e;color:#be123c}
+  .count-pill{font-size:15px;font-weight:900;color:#78350f;background:#fef3c7;padding:5px 14px;border-radius:999px}
+  .pad{display:flex;gap:10px;width:100%}
+  .pad button{flex:1;padding:13px 8px;border:none;border-radius:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+  .btn-add{background:#f43f5e;color:#fff}
+  .btn-sub{background:#e2e8f0;color:#334155}
+  .btn-serve{background:#10b981;color:#fff}
+  .msg{text-align:center;font-size:14px;font-weight:800;padding:8px 10px;border-radius:14px;background:#fff7ed;border:2px solid #fdba74;color:#9a3412;flex-shrink:0}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:340px;text-align:center;border:3px solid #f59e0b}
+  .modal h2{font-size:23px;color:#b45309;margin-bottom:8px}
+  .modal p{font-size:15px;color:#475569;margin-bottom:16px;line-height:1.5}
+  .modal button{width:100%;padding:13px;border:none;border-radius:16px;background:#d97706;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="title">☕ 핫초코 마시멜로 카페</div>
+    <div style="width:74px"></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><span class="stat-lbl">손님</span><span class="stat-val" id="orderText">1 / 6</span></div>
+    <div class="stat"><span class="stat-lbl">만든 컵</span><span class="stat-val" id="doneText">0컵</span></div>
+    <div class="stat"><span class="stat-lbl">점수</span><span class="stat-val" id="scoreText">0점</span></div>
+  </div>
+  <div class="order-card">
+    <div class="order-who" id="whoText">🐻 곰돌이 손님의 따뜻한 주문</div>
+    <div class="eq" id="eqText">3 + <span class="blank">?</span> = 7</div>
+  </div>
+  <div class="stage">
+    <div class="count-pill" id="countPill">현재 마시멜로: 3개</div>
+    <div class="cup-area" id="cupArea"><div class="cup-handle"></div></div>
+    <div class="pad">
+      <button class="btn-add" id="addBtn">➕ 넣기</button>
+      <button class="btn-sub" id="subBtn">➖ 빼기</button>
+      <button class="btn-serve" id="serveBtn">🛎️ 완성!</button>
+    </div>
+  </div>
+  <div class="msg" id="msgBox">마시멜로를 알맞게 더 넣어 목표 숫자를 맞추고 '완성!'을 눌러요!</div>
+</div>
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <h2>☕ 최고 바리스타 완성!</h2>
+    <p id="winDesc">손님 6명의 핫초코를 완벽하게 만들었어요!</p>
+    <button id="nextBtn">카페 다시 열기</button>
+  </div>
+</div>
+<script>
+const ORDERS = [
+  {who:"🐻 곰돌이 손님", base:3, target:7},
+  {who:"🐰 토끼 손님", base:4, target:9},
+  {who:"🐧 펭귄 손님", base:6, target:10},
+  {who:"🦊 여우 손님", base:5, target:8},
+  {who:"🐱 고양이 손님", base:2, target:10},
+  {who:"🐼 판다 손님", base:7, target:12}
+];
+
+let idx = 0, added = 0, score = 0, locked = false;
+const orderText = document.getElementById("orderText");
+const doneText = document.getElementById("doneText");
+const scoreText = document.getElementById("scoreText");
+const whoText = document.getElementById("whoText");
+const eqText = document.getElementById("eqText");
+const countPill = document.getElementById("countPill");
+const cupArea = document.getElementById("cupArea");
+const msgBox = document.getElementById("msgBox");
+const winModal = document.getElementById("winModal");
+const winDesc = document.getElementById("winDesc");
+
+function renderCup(){
+  const o = ORDERS[idx];
+  const total = o.base + added;
+  orderText.textContent = (idx + 1) + " / " + ORDERS.length;
+  doneText.textContent = idx + "컵";
+  scoreText.textContent = score + "점";
+  whoText.textContent = o.who + "의 핫초코 주문";
+  eqText.innerHTML = `${o.base} + <span class="blank">${added}</span> = ${o.target}`;
+  countPill.textContent = `기본 ${o.base}개 + 추가 ${added}개 = 총 ${total}개`;
+
+  cupArea.innerHTML = '<div class="cup-handle"></div>';
+  for(let i = 0; i < o.base; i++){
+    const m = document.createElement("div");
+    m.className = "mallo";
+    m.textContent = i + 1;
+    cupArea.appendChild(m);
+  }
+  for(let j = 0; j < added; j++){
+    const m = document.createElement("div");
+    m.className = "mallo added";
+    m.textContent = "+" + (j + 1);
+    cupArea.appendChild(m);
+  }
+}
+
+document.getElementById("addBtn").addEventListener("click", () => {
+  if(locked) return;
+  const o = ORDERS[idx];
+  if(o.base + added < 14){
+    added++;
+    msgBox.textContent = "퐁당! 마시멜로 1개를 더 넣었어요.";
+    renderCup();
+  }
+});
+
+document.getElementById("subBtn").addEventListener("click", () => {
+  if(locked) return;
+  if(added > 0){
+    added--;
+    msgBox.textContent = "쏙! 마시멜로 1개를 꺼냈어요.";
+    renderCup();
+  }
+});
+
+document.getElementById("serveBtn").addEventListener("click", () => {
+  if(locked) return;
+  const o = ORDERS[idx];
+  const total = o.base + added;
+  if(total === o.target){
+    locked = true;
+    score += 20;
+    scoreText.textContent = score + "점";
+    msgBox.textContent = `딩동댕! ${o.base} + ${added} = ${o.target}! 따뜻한 핫초코 대성공!`;
+    idx++;
+    if(idx >= ORDERS.length){
+      doneText.textContent = ORDERS.length + "컵";
+      setTimeout(() => {
+        winDesc.textContent = `손님 ${ORDERS.length}명의 덧셈 주문을 모두 맞혀 ${score}점을 모았어요!`;
+        winModal.classList.add("show");
+      }, 550);
+    } else {
+      setTimeout(() => {
+        added = 0;
+        locked = false;
+        msgBox.textContent = "다음 손님 주문이 도착했어요!";
+        renderCup();
+      }, 650);
+    }
+  } else if(total < o.target){
+    msgBox.textContent = `조금 부족해요! 지금은 ${total}개예요. 마시멜로를 더 넣어 볼까요?`;
+  } else {
+    msgBox.textContent = `조금 많아요! 지금은 ${total}개예요. 마시멜로를 빼 볼까요?`;
+  }
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  idx = 0; added = 0; score = 0; locked = false;
+  winModal.classList.remove("show");
+  msgBox.textContent = "마시멜로를 알맞게 더 넣어 목표 숫자를 맞추고 '완성!'을 눌러요!";
+  renderCup();
+});
+
+renderCup();
+</script>
+</body>
+</html>

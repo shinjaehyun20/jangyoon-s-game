@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>겨울 벙어리장갑 짝짓기</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#e0f2fe 0%,#f0f9ff 60%,#fff7ed 100%);color:#1e293b}
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:10px 14px 12px;gap:8px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+  .home-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #bae6fd;color:#0369a1;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(14,116,144,.12)}
+  .title{font-size:18px;font-weight:900;color:#0c4a6e;letter-spacing:-.02em}
+  .hud{display:flex;gap:8px;justify-content:space-between;background:#fff;border:2px solid #bae6fd;border-radius:16px;padding:8px 12px;flex-shrink:0;box-shadow:0 3px 10px rgba(2,132,199,.08)}
+  .stat{display:flex;flex-direction:column;align-items:center;flex:1}
+  .stat-lbl{font-size:11px;font-weight:700;color:#64748b}
+  .stat-val{font-size:17px;font-weight:900;color:#0369a1}
+  .msg{text-align:center;font-size:15px;font-weight:800;color:#0f172a;background:#fef3c7;border:2px solid #fde68a;border-radius:14px;padding:7px 10px;flex-shrink:0}
+  .board-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .board{display:grid;gap:9px;width:100%;height:100%;max-height:460px;align-content:center}
+  .board.cols-3{grid-template-columns:repeat(3,1fr)}
+  .board.cols-4{grid-template-columns:repeat(4,1fr)}
+  .card{position:relative;aspect-ratio:1/1.08;border:none;border-radius:18px;background:transparent;cursor:pointer;perspective:700px}
+  .card-inner{position:relative;width:100%;height:100%;transition:transform .34s ease;transform-style:preserve-3d}
+  .card.flipped .card-inner,.card.matched .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 10px rgba(15,23,42,.12)}
+  .back{background:linear-gradient(145deg,#38bdf8,#0284c7);border:3px solid #fff;color:#fff;font-size:28px;font-weight:900}
+  .front{background:#fff;border:3px solid #fb923c;transform:rotateY(180deg)}
+  .card.matched .front{background:#ecfdf5;border-color:#10b981}
+  .mitten-icon{font-size:34px;line-height:1}
+  .mitten-name{font-size:13px;font-weight:800;color:#334155}
+  .controls{display:flex;gap:8px;flex-shrink:0}
+  .btn{flex:1;padding:11px 10px;border:none;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(15,23,42,.12)}
+  .btn-lv{background:#fff;color:#0369a1;border:2px solid #7dd3fc}
+  .btn-lv.active{background:#0284c7;color:#fff;border-color:#0284c7}
+  .btn-reset{background:#f97316;color:#fff}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:340px;text-align:center;box-shadow:0 16px 36px rgba(15,23,42,.25);border:3px solid #fde047}
+  .modal h2{font-size:23px;color:#0c4a6e;margin-bottom:8px}
+  .modal p{font-size:15px;color:#475569;margin-bottom:16px;line-height:1.5}
+  .modal button{width:100%;padding:13px;border:none;border-radius:16px;background:#0284c7;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="title">🧤 겨울 벙어리장갑 짝짓기</div>
+    <div style="width:74px"></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><span class="stat-lbl">단계</span><span class="stat-val" id="lvText">1단계</span></div>
+    <div class="stat"><span class="stat-lbl">찾은 짝</span><span class="stat-val" id="pairText">0 / 3</span></div>
+    <div class="stat"><span class="stat-lbl">시도</span><span class="stat-val" id="tryText">0번</span></div>
+  </div>
+  <div class="msg" id="msgBox">똑같은 무늬의 벙어리장갑 짝꿍을 찾아주세요!</div>
+  <div class="board-wrap"><div class="board cols-3" id="board"></div></div>
+  <div class="controls">
+    <button class="btn btn-lv active" data-lv="1">1단계 (6장)</button>
+    <button class="btn btn-lv" data-lv="2">2단계 (8장)</button>
+    <button class="btn btn-lv" data-lv="3">3단계 (12장)</button>
+    <button class="btn btn-reset" id="resetBtn">다시하기</button>
+  </div>
+</div>
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <h2>🎉 장갑 짝꿍 모두 완성!</h2>
+    <p id="winDesc">정말 잘 찾았어요!</p>
+    <button id="nextBtn">다음 단계 도전하기</button>
+  </div>
+</div>
+<script>
+const MITTENS = [
+  {id:"star", icon:"⭐", label:"별 장갑", bg:"#fef9c3"},
+  {id:"snow", icon:"❄️", label:"눈꽃 장갑", bg:"#e0f2fe"},
+  {id:"heart", icon:"❤️", label:"하트 장갑", bg:"#ffe4e6"},
+  {id:"tree", icon:"🌲", label:"나무 장갑", bg:"#dcfce7"},
+  {id:"bear", icon:"🐻", label:"곰돌이 장갑", bg:"#ffedd5"},
+  {id:"moon", icon:"🌙", label:"초승달 장갑", bg:"#f3e8ff"}
+];
+const LEVELS = {1:{pairs:3,cols:3}, 2:{pairs:4,cols:4}, 3:{pairs:6,cols:4}};
+let curLv = 1, cards = [], flipped = [], matched = 0, tries = 0, lock = false;
+
+const board = document.getElementById("board");
+const lvText = document.getElementById("lvText");
+const pairText = document.getElementById("pairText");
+const tryText = document.getElementById("tryText");
+const msgBox = document.getElementById("msgBox");
+const winModal = document.getElementById("winModal");
+const winDesc = document.getElementById("winDesc");
+const nextBtn = document.getElementById("nextBtn");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startLevel(lv){
+  curLv = lv;
+  const cfg = LEVELS[lv];
+  matched = 0; tries = 0; flipped = []; lock = false;
+  winModal.classList.remove("show");
+  document.querySelectorAll(".btn-lv").forEach(b=>b.classList.toggle("active", Number(b.dataset.lv)===lv));
+  const picked = shuffle(MITTENS).slice(0, cfg.pairs);
+  cards = shuffle([...picked, ...picked]);
+  board.className = "board cols-" + cfg.cols;
+  board.innerHTML = "";
+  lvText.textContent = lv + "단계";
+  pairText.textContent = "0 / " + cfg.pairs;
+  tryText.textContent = "0번";
+  msgBox.textContent = "카드를 두 장 눌러 똑같은 벙어리장갑을 찾아요!";
+
+  cards.forEach((item, idx)=>{
+    const btn = document.createElement("button");
+    btn.className = "card";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "장갑 카드 " + (idx+1));
+    btn.innerHTML = `
+      <div class="card-inner">
+        <div class="face back">🧤</div>
+        <div class="face front" style="background:${item.bg}">
+          <div class="mitten-icon">${item.icon}</div>
+          <div class="mitten-name">${item.label}</div>
+        </div>
+      </div>`;
+    btn.addEventListener("click", ()=>onFlip(btn, item));
+    board.appendChild(btn);
+  });
+}
+
+function onFlip(btn, item){
+  if(lock || btn.classList.contains("flipped") || btn.classList.contains("matched")) return;
+  btn.classList.add("flipped");
+  flipped.push({btn, item});
+  if(flipped.length === 2){
+    lock = true;
+    tries++;
+    tryText.textContent = tries + "번";
+    const [a, b] = flipped;
+    if(a.item.id === b.item.id){
+      a.btn.classList.add("matched");
+      b.btn.classList.add("matched");
+      matched++;
+      const total = LEVELS[curLv].pairs;
+      pairText.textContent = matched + " / " + total;
+      msgBox.textContent = "정답! " + a.item.label + " 짝꿍을 찾았어요!";
+      flipped = [];
+      lock = false;
+      if(matched === total){
+        setTimeout(()=>{
+          winDesc.textContent = curLv + "단계 장갑 " + total + "쌍을 " + tries + "번 만에 모두 찾았어요!";
+          nextBtn.textContent = curLv < 3 ? (curLv + 1) + "단계로 넘어가기" : "1단계부터 다시 놀기";
+          winModal.classList.add("show");
+        }, 380);
+      }
+    } else {
+      msgBox.textContent = "아쉬워요! 무늬 위치를 잘 기억해 보세요.";
+      setTimeout(()=>{
+        a.btn.classList.remove("flipped");
+        b.btn.classList.remove("flipped");
+        flipped = [];
+        lock = false;
+      }, 720);
+    }
+  }
+}
+
+document.querySelectorAll(".btn-lv").forEach(b=>b.addEventListener("click", ()=>startLevel(Number(b.dataset.lv))));
+document.getElementById("resetBtn").addEventListener("click", ()=>startLevel(curLv));
+nextBtn.addEventListener("click", ()=>startLevel(curLv < 3 ? curLv + 1 : 1));
+startLevel(1);
+</script>
+</body>
+</html>

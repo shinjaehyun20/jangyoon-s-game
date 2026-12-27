@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (433개)
+# 📚 장윤이 게임 놀이터 전체 도감 (440개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **433개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **440개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -422,7 +422,7 @@
 | 414 | [네온 벽돌깨기 3D (`neon-brick-breaker-3d`)](./neon-brick-breaker-3d/index.html) | 네온 3D 아케이드 경기장에서 공을 튕겨 벽돌을 부수고 파워업과 보스전을 돌파하는 짜릿한 3D 벽돌깨기 게임입니다. | 3D 아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/neon-brick-breaker-3d/) |
 | 415 | [별길 요새 (`starweave`)](./starweave/index.html) | 탑 카드 8장을 고르고 길을 꺾어 드론을 막아 보세요. 같은 탑을 합치고 루미를 움직여 10번째 파도에서 고리왕을 물리치세요! | 3D 전략 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/starweave/) |
 | 416 | [🎮 반대말 열기구 탐험 (`jangyoon-opposite-hotair-balloon`)](./jangyoon-opposite-hotair-balloon/index.html) | 파란 하늘에 떠오른 그림·낱말 열기구를 보고 네 개의 구름 보기 중 뜻이 반대인 낱말 구름을 터치해 8개의 열기구를 무지개 구름 위로 높이 띄우는 초등 1학년 국어 어휘 탐험 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-opposite-hotair-balloon/) |
-| 417 | [🎮 시계 빵집 30분 오븐 (`jangyoon-clock-halfhour-bakery`)](./jangyoon-clock-halfhour-bakery/index.html) | 빵집 오븐 아날로그 시계의 빨간 짧은 바늘(시)과 파란 긴 바늘(12 정각·6 삼십 분)을 관찰해 알맞은 시각 버튼을 눌러 크루아상·식빵·딸기 머핀 8가지를 제시간에 구워 내는 초등 1학년 시계 읽기 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-clock-halfhour-bakery/) |
+| 417 | [🎮 시계 바늘 빵집 오븐 (`jangyoon-clock-halfhour-bakery`)](./jangyoon-clock-halfhour-bakery/index.html) | 곰돌이·토끼·펭귄 등 동물 손님 6명의 주문 시각에 맞춰 오븐 시계 바늘을 조절해 빵을 구워 내는 시계 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-clock-halfhour-bakery/) |
 | 418 | [솔라 코스트 그랑프리 3D (`solar-coast-gp-3d`)](./solar-coast-gp-3d/index.html) | Blender 3D 카트와 황금빛 해안 현수교·에메랄드 바다 위를 달리는 3D 아케이드 레이싱 게임입니다. 7세 자동조향 보조와 3단계 드리프트 미니부스트를 지원합니다. | 3D 레이싱 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/solar-coast-gp-3d/) |
 | 419 | [🎮 요일 기차 달력 여행 (`jangyoon-calendar-week-train`)](./jangyoon-calendar-week-train/index.html) | 월요일부터 일요일까지 7칸으로 이어진 요일 기차를 보면서 기준 요일을 중심으로 어제·오늘·내일·모레·그저께에 해당하는 물음표 기차 칸을 찾아 10문제를 완주하는 초등 1학년 달력·요일 학습 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-calendar-week-train/) |
 | 420 | [🎮 초성 퀴즈 과일·동물 시장 (`jangyoon-initial-sound-market`)](./jangyoon-initial-sound-market/index.html) | 과일 가게와 동물 친구 시장에서 그림 이모지, 초성 자음 타일(ㅅㄱ, ㅌㄲ, ㅋㄲㄹ 등), 쉬운 특징 힌트를 함께 읽고 알맞은 2~3글자 한글 낱말을 골라 장바구니 별 10개를 모으는 초등 1학년 국어 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-initial-sound-market/) |
@@ -439,3 +439,10 @@
 | 431 | [🎮 반대말 구름다리 건너기 (`jangyoon-opposite-word-bridge`)](./jangyoon-opposite-word-bridge/index.html) | 크다↔작다, 높다↔낮다 같은 초1 필수 반대말 짝꿍 구름을 골라 강아지가 10칸 구름다리를 건너게 돕는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-opposite-word-bridge/) |
 | 432 | [🎮 산타 썰매 시계 특급 (`jangyoon-santa-clock-express`)](./jangyoon-santa-clock-express/index.html) | 빨간 짧은바늘과 파란 긴바늘을 보고 몇 시·몇 시 30분 시각을 정확히 골라 8곳의 마을에 크리스마스 선물을 배달하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-santa-clock-express/) |
 | 433 | [🎮 겨울 초성 눈사람 퀴즈 (`jangyoon-winter-chosung-snowman`)](./jangyoon-winter-chosung-snowman/index.html) | 크리스마스와 겨울철 낱말의 그림 힌트와 초성(ㅅㅌ, ㄴㅅㄹ, ㅈㄱ 등)을 보고 알맞은 낱말을 골라 눈사람 8개를 완성하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-winter-chosung-snowman/) |
+| 434 | [🎮 크리스마스 트리 규칙 꾸미기 (`jangyoon-xmas-tree-pattern`)](./jangyoon-xmas-tree-pattern/index.html) | 트리 전구 장식의 AB·AAB·ABC 반복 규칙을 찾아 물음표 자리에 알맞은 장식을 고르는 7세 맞춤 패턴 추론 게임 | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-xmas-tree-pattern/) |
+| 435 | [🎮 산타 선물 상자 10 만들기 (`jangyoon-gift-box-make-ten`)](./jangyoon-gift-box-make-ten/index.html) | 10칸 선물 상자(텐프레임)에서 빈 칸을 세어 두 수의 합이 10이 되는 짝꿍 수를 찾는 초1 기초 연산 게임 | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-gift-box-make-ten/) |
+| 436 | [🎮 겨울 벙어리장갑 짝짓기 (`jangyoon-winter-mitten-pairs`)](./jangyoon-winter-mitten-pairs/index.html) | 별·눈꽃·하트·곰돌이 무늬의 벙어리장갑 카드를 두 장씩 뒤집어 짝꿍을 완성하는 3단계 기억력 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-winter-mitten-pairs/) |
+| 437 | [🎮 눈사람 끝말잇기 기차 (`jangyoon-snowman-word-train`)](./jangyoon-snowman-word-train/index.html) | 겨울 나라·동물 친구·맛있는 간식 3개 노선에서 끝 글자로 시작하는 낱말을 골라 눈사람 기차 5칸을 완성합니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-snowman-word-train/) |
+| 438 | [🎮 연말 달력 요일 점프 (`jangyoon-year-end-calendar-hop`)](./jangyoon-year-end-calendar-hop/index.html) | 노란 출발 날짜에서 앞뒤로 칸을 세어 크리스마스·12월 마지막 날·새해 첫날까지 6개 달력 미션을 통과하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-year-end-calendar-hop/) |
+| 439 | [🎮 핫초코 마시멜로 덧셈 카페 (`jangyoon-hot-choco-math-cafe`)](./jangyoon-hot-choco-math-cafe/index.html) | 곰돌이·토끼·펭귄 등 동물 손님 6명의 주문에 맞춰 마시멜로를 알맞게 채워 따뜻한 핫초코를 완성하는 연산 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-hot-choco-math-cafe/) |
+| 440 | [🎮 겨울 단어 기차 잇기 (`jangyoon-winter-syllable-train`)](./jangyoon-winter-syllable-train/index.html) | 기관차의 빨간 끝 글자와 이어지는 겨울 낱말 카드를 골라 6칸짜리 눈꽃 기차를 완성하는 한글 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-winter-syllable-train/) |

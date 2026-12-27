@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg1)"/>
+  <rect x="95" y="48" width="450" height="218" rx="24" fill="#ffffff" stroke="#fb923c" stroke-width="6"/>
+  <rect x="95" y="48" width="450" height="52" rx="20" fill="#ea580c"/>
+  <text x="320" y="82" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="sans-serif">12월 마지막 주 달력</text>
+  <rect x="125" y="122" width="78" height="78" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+  <text x="164" y="168" font-size="28" font-weight="900" fill="#dc2626" text-anchor="middle" font-family="sans-serif">27</text>
+  <text x="164" y="191" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle" font-family="sans-serif">오늘</text>
+  <rect x="225" y="122" width="78" height="78" rx="14" fill="#dcfce7" stroke="#10b981" stroke-width="4"/>
+  <text x="264" y="168" font-size="28" font-weight="900" fill="#065f46" text-anchor="middle" font-family="sans-serif">28</text>
+  <text x="264" y="191" font-size="13" font-weight="800" fill="#047857" text-anchor="middle" font-family="sans-serif">내일</text>
+  <rect x="325" y="122" width="78" height="78" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
+  <text x="364" y="168" font-size="28" font-weight="900" fill="#1e293b" text-anchor="middle" font-family="sans-serif">31</text>
+  <text x="364" y="191" font-size="13" font-weight="800" fill="#64748b" text-anchor="middle" font-family="sans-serif">끝날</text>
+  <rect x="425" y="122" width="88" height="78" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+  <text x="469" y="168" font-size="26" font-weight="900" fill="#0369a1" text-anchor="middle" font-family="sans-serif">1/1</text>
+  <text x="469" y="191" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle" font-family="sans-serif">새해</text>
+  <text x="320" y="316" font-size="30" font-weight="900" fill="#9a3412" text-anchor="middle" font-family="sans-serif">연말 달력 요일 점프</text>
+</svg>

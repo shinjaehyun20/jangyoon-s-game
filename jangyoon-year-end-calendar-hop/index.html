@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>연말 달력 요일 점프</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#fff7ed 0%,#fefce8 55%,#ecfeff 100%);color:#1e293b}
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:10px 14px 12px;gap:8px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+  .home-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #fdba74;color:#c2410c;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(194,65,12,.12)}
+  .title{font-size:18px;font-weight:900;color:#9a3412;letter-spacing:-.02em}
+  .hud{display:flex;gap:8px;background:#fff;border:2px solid #fed7aa;border-radius:16px;padding:8px 12px;flex-shrink:0}
+  .stat{flex:1;text-align:center}
+  .stat-lbl{font-size:11px;font-weight:700;color:#64748b;display:block}
+  .stat-val{font-size:17px;font-weight:900;color:#ea580c}
+  .quiz-box{background:#fff;border:3px solid #fb923c;border-radius:18px;padding:10px 12px;text-align:center;flex-shrink:0;box-shadow:0 4px 10px rgba(234,88,12,.1)}
+  .quiz-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#ffedd5;color:#c2410c;font-size:12px;font-weight:900;margin-bottom:4px}
+  .quiz-text{font-size:18px;font-weight:900;color:#0f172a;line-height:1.35;word-break:keep-all}
+  .cal-wrap{flex:1;min-height:0;background:#fff;border:2px solid #bae6fd;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 12px rgba(2,132,199,.08)}
+  .cal-head{text-align:center;font-size:15px;font-weight:900;color:#0369a1}
+  .dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:13px;font-weight:900}
+  .dow-sun{color:#dc2626}.dow-sat{color:#2563eb}.dow-wk{color:#475569}
+  .cal-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-content:center}
+  .day-btn{aspect-ratio:1/1.05;border-radius:14px;border:2px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-weight:900;color:#1e293b;transition:transform .12s}
+  .day-btn:active{transform:scale(.94)}
+  .day-btn.sun{color:#dc2626}.day-btn.sat{color:#2563eb}
+  .day-btn.anchor{background:#fef3c7;border-color:#f59e0b;box-shadow:0 0 0 2px #fde68a}
+  .day-btn.ok{background:#dcfce7;border-color:#10b981;color:#065f46}
+  .day-btn.no{background:#fee2e2;border-color:#ef4444}
+  .day-num{font-size:17px;line-height:1}
+  .day-tag{font-size:10px;font-weight:800;color:#b45309}
+  .msg{text-align:center;font-size:14px;font-weight:800;padding:8px 10px;border-radius:14px;background:#e0f2fe;border:2px solid #7dd3fc;color:#0c4a6e;flex-shrink:0}
+  .footer{display:flex;gap:8px;flex-shrink:0}
+  .btn-reset{flex:1;padding:11px;border:none;border-radius:14px;background:#ea580c;color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:340px;text-align:center;border:3px solid #fb923c}
+  .modal h2{font-size:23px;color:#c2410c;margin-bottom:8px}
+  .modal p{font-size:15px;color:#475569;margin-bottom:16px;line-height:1.5}
+  .modal button{width:100%;padding:13px;border:none;border-radius:16px;background:#ea580c;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="title">📅 연말 달력 요일 점프</div>
+    <div style="width:74px"></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><span class="stat-lbl">문제</span><span class="stat-val" id="qText">1 / 6</span></div>
+    <div class="stat"><span class="stat-lbl">별점</span><span class="stat-val" id="scoreText">0점</span></div>
+    <div class="stat"><span class="stat-lbl">연속 정답</span><span class="stat-val" id="streakText">0연속</span></div>
+  </div>
+  <div class="quiz-box">
+    <div class="quiz-badge" id="badgeText">토끼 점프 미션</div>
+    <div class="quiz-text" id="quizText">문제를 불러오는 중...</div>
+  </div>
+  <div class="cal-wrap">
+    <div class="cal-head">❄️ 12월 마지막 달력 (20일 ~ 31일 + 1월 2일)</div>
+    <div class="dow-row">
+      <div class="dow-sun">일</div><div class="dow-wk">월</div><div class="dow-wk">화</div>
+      <div class="dow-wk">수</div><div class="dow-wk">목</div><div class="dow-wk">금</div><div class="dow-sat">토</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+  <div class="msg" id="msgBox">노란 칸(기준 날)에서 앞뒤로 몇 칸 점프하는지 세어 눌러 보세요!</div>
+  <div class="footer">
+    <button class="btn-reset" id="resetBtn">처음부터 다시 도전</button>
+  </div>
+</div>
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <h2>🎉 달력 박사님 완성!</h2>
+    <p id="winDesc">12월 달력 요일 점프를 모두 통과했어요!</p>
+    <button id="nextBtn">한 번 더 놀기</button>
+  </div>
+</div>
+<script>
+const DAYS = [
+  {id:"12-20", label:"20", dow:0, sub:""},
+  {id:"12-21", label:"21", dow:1, sub:""},
+  {id:"12-22", label:"22", dow:2, sub:""},
+  {id:"12-23", label:"23", dow:3, sub:""},
+  {id:"12-24", label:"24", dow:4, sub:"이브"},
+  {id:"12-25", label:"25", dow:5, sub:"성탄"},
+  {id:"12-26", label:"26", dow:6, sub:""},
+  {id:"12-27", label:"27", dow:0, sub:"오늘"},
+  {id:"12-28", label:"28", dow:1, sub:""},
+  {id:"12-29", label:"29", dow:2, sub:""},
+  {id:"12-30", label:"30", dow:3, sub:""},
+  {id:"12-31", label:"31", dow:4, sub:"끝날"},
+  {id:"01-01", label:"1/1", dow:5, sub:"새해"},
+  {id:"01-02", label:"1/2", dow:6, sub:""}
+];
+
+const QUIZZES = [
+  {anchor:"12-27", target:"12-28", badge:"내일 찾기", text:"오늘(27일 일요일)의 '내일'은 며칠일까요?"},
+  {anchor:"12-27", target:"12-26", badge:"어제 찾기", text:"오늘(27일 일요일)의 '어제'는 며칠일까요?"},
+  {anchor:"12-27", target:"12-29", badge:"모레 찾기", text:"오늘(27일)에서 2칸 뒤인 '모레'를 눌러 주세요!"},
+  {anchor:"12-25", target:"12-28", badge:"3일 뒤 점프", text:"크리스마스(25일)에서 3일 뒤는 며칠일까요?"},
+  {anchor:"12-27", target:"12-31", badge:"12월 마지막 날", text:"27일에서 4일 뒤, 12월의 마지막 날을 찾아보세요!"},
+  {anchor:"12-31", target:"01-01", badge:"새해 첫날", text:"12월 31일 다음 날인 '새해 첫날'을 눌러 주세요!"}
+];
+
+let idx = 0, score = 0, streak = 0, locked = false;
+const qText = document.getElementById("qText");
+const scoreText = document.getElementById("scoreText");
+const streakText = document.getElementById("streakText");
+const badgeText = document.getElementById("badgeText");
+const quizText = document.getElementById("quizText");
+const calGrid = document.getElementById("calGrid");
+const msgBox = document.getElementById("msgBox");
+const winModal = document.getElementById("winModal");
+const winDesc = document.getElementById("winDesc");
+
+function render(){
+  const q = QUIZZES[idx];
+  qText.textContent = (idx + 1) + " / " + QUIZZES.length;
+  scoreText.textContent = score + "점";
+  streakText.textContent = streak + "연속";
+  badgeText.textContent = "🐰 " + q.badge;
+  quizText.textContent = q.text;
+  msgBox.textContent = "노란 기준 칸에서 요일과 날짜를 세어 알맞은 칸을 눌러요!";
+  locked = false;
+
+  calGrid.innerHTML = "";
+  DAYS.forEach(d => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day-btn" + (d.dow === 0 ? " sun" : d.dow === 6 ? " sat" : "") + (d.id === q.anchor ? " anchor" : "");
+    btn.innerHTML = `<span class="day-num">${d.label}</span><span class="day-tag">${d.id === q.anchor ? "출발" : (d.sub || " ")}</span>`;
+    btn.addEventListener("click", () => {
+      if(locked) return;
+      if(d.id === q.target){
+        locked = true;
+        btn.classList.add("ok");
+        score += 20;
+        streak++;
+        scoreText.textContent = score + "점";
+        streakText.textContent = streak + "연속";
+        msgBox.textContent = `딩동댕! 정답은 ${d.label}일이에요! 다음 점프로 출발!`;
+        idx++;
+        if(idx >= QUIZZES.length){
+          setTimeout(() => {
+            winDesc.textContent = `6개의 달력 미션을 모두 맞혀 ${score}점을 얻었어요! 요일과 날짜 계산 천재예요!`;
+            winModal.classList.add("show");
+          }, 550);
+        } else {
+          setTimeout(render, 650);
+        }
+      } else {
+        streak = 0;
+        streakText.textContent = "0연속";
+        btn.classList.add("no");
+        msgBox.textContent = "아쉬워요! 노란 출발 칸에서 한 칸씩 다시 세어 볼까요?";
+        setTimeout(() => btn.classList.remove("no"), 450);
+      }
+    });
+    calGrid.appendChild(btn);
+  });
+}
+
+function restart(){
+  idx = 0; score = 0; streak = 0;
+  winModal.classList.remove("show");
+  render();
+}
+
+document.getElementById("resetBtn").addEventListener("click", restart);
+document.getElementById("nextBtn").addEventListener("click", restart);
+render();
+</script>
+</body>
+</html>

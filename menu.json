@@ -60,6 +60,41 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-year-end-calendar-hop",
+        "title": "연말 달력 요일 점프",
+        "path": "jangyoon-year-end-calendar-hop/index.html"
+      },
+      {
+        "id": "jangyoon-hot-choco-math-cafe",
+        "title": "핫초코 마시멜로 덧셈 카페",
+        "path": "jangyoon-hot-choco-math-cafe/index.html"
+      },
+      {
+        "id": "jangyoon-winter-mitten-pairs",
+        "title": "겨울 벙어리장갑 짝짓기",
+        "path": "jangyoon-winter-mitten-pairs/index.html"
+      },
+      {
+        "id": "jangyoon-snowman-word-train",
+        "title": "눈사람 끝말잇기 기차",
+        "path": "jangyoon-snowman-word-train/index.html"
+      },
+      {
+        "id": "jangyoon-xmas-tree-pattern",
+        "title": "크리스마스 트리 규칙 꾸미기",
+        "path": "jangyoon-xmas-tree-pattern/index.html"
+      },
+      {
+        "id": "jangyoon-gift-box-make-ten",
+        "title": "산타 선물 상자 10 만들기",
+        "path": "jangyoon-gift-box-make-ten/index.html"
+      },
+      {
+        "id": "jangyoon-winter-syllable-train",
+        "title": "🎮 겨울 단어 기차 잇기",
+        "path": "jangyoon-winter-syllable-train/index.html"
+      },
+      {
         "id": "jangyoon-santa-clock-express",
         "title": "🎮 산타 썰매 시계 특급",
         "path": "jangyoon-santa-clock-express/index.html"

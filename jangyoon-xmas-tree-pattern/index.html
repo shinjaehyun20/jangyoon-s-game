@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>크리스마스 트리 규칙 꾸미기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100dvh; overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #ECFDF5 0%, #FEF2F2 100%);
+    color: #1E293B; display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: rgba(255,255,255,0.94);
+    border-bottom: 2px solid #16A34A; flex-shrink: 0;
+  }
+  .home-btn {
+    text-decoration: none; background: #F0FDF4; color: #166534;
+    border: 2px solid #4ADE80; border-radius: 12px;
+    padding: 6px 12px; font-weight: 800; font-size: 14px;
+  }
+  .title { font-size: 17px; font-weight: 900; color: #14532D; }
+  .score-pill {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B;
+    border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  }
+  main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 10px 14px 16px; min-height: 0;
+  }
+  .mission-card {
+    width: 100%; max-width: 440px; background: #FFFFFF;
+    border: 3px solid #16A34A; border-radius: 22px; padding: 10px 14px;
+    text-align: center; box-shadow: 0 6px 14px rgba(22,163,74,0.12);
+    flex-shrink: 0;
+  }
+  .round-tag { font-size: 13px; font-weight: 800; color: #15803D; margin-bottom: 2px; }
+  .mission-text { font-size: 18px; font-weight: 900; color: #1E293B; }
+  .tree-stage {
+    flex: 1; min-height: 0; width: 100%; max-width: 440px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .garland {
+    width: 100%; background: #14532D; border: 4px solid #15803D;
+    border-radius: 24px; padding: 16px 10px;
+    display: flex; align-items: center; justify-content: space-around;
+    box-shadow: 0 8px 18px rgba(20,83,45,0.2);
+  }
+  .ornament {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; transition: transform 0.2s;
+  }
+  .ornament.blank {
+    background: #FEF3C7; border: 3px dashed #F59E0B;
+    color: #B45309; font-size: 26px; font-weight: 900;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .hint-chip {
+    background: #FFFFFF; border: 2px solid #86EFAC; border-radius: 999px;
+    padding: 6px 16px; font-size: 14px; font-weight: 800; color: #166534;
+  }
+  .feedback {
+    height: 28px; font-size: 15px; font-weight: 900; color: #B91C1C;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    flex-shrink: 0;
+  }
+  .choices {
+    width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; flex-shrink: 0;
+  }
+  .choice-btn {
+    background: #FFFFFF; color: #1E293B; border: 3px solid #DC2626;
+    border-radius: 20px; padding: 14px 6px; font-size: 32px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #B91C1C; transition: transform 0.08s;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .choice-label { font-size: 13px; font-weight: 800; color: #334155; }
+  .choice-btn:active { transform: translateY(2px); }
+  .choice-btn.ok { background: #DCFCE7; border-color: #16A34A; box-shadow: 0 4px 0 #15803D; }
+  .choice-btn.no { background: #FEE2E2; border-color: #DC2626; box-shadow: 0 4px 0 #991B1B; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+  }
+  .modal.show { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 360px; background: #FFFBEB; border: 4px solid #16A34A;
+    border-radius: 26px; padding: 24px 20px; text-align: center;
+  }
+  .modal-emoji { font-size: 56px; margin-bottom: 8px; }
+  .modal-title { font-size: 24px; font-weight: 900; color: #14532D; margin-bottom: 8px; }
+  .modal-desc { font-size: 16px; font-weight: 700; color: #334155; margin-bottom: 18px; line-height: 1.5; }
+  .btn-again {
+    width: 100%; background: #16A34A; color: #FFFFFF; border: none;
+    border-radius: 16px; padding: 14px; font-size: 18px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 4px 0 #15803D;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="home-btn" href="../index.html">🏠 홈으로</a>
+  <div class="title">🎄 트리 규칙 꾸미기</div>
+  <div class="score-pill" id="scorePill">⭐ 0 / 8</div>
+</header>
+<main>
+  <div class="mission-card">
+    <div class="round-tag" id="roundTag">1단계 규칙</div>
+    <div class="mission-text">물음표 자리에 들어갈 장식을 골라요!</div>
+  </div>
+  <div class="tree-stage">
+    <div class="garland" id="garland"></div>
+    <div class="hint-chip" id="hintChip">앞에서부터 차례대로 읽어 보아요!</div>
+  </div>
+  <div class="feedback" id="feedback">규칙을 찾아 트리를 반짝이게 꾸며요!</div>
+  <div class="choices" id="choices"></div>
+</main>
+<div class="modal" id="winModal">
+  <div class="modal-card">
+    <div class="modal-emoji">🎄⭐🎁</div>
+    <div class="modal-title">반짝반짝 트리 완성!</div>
+    <div class="modal-desc">장윤이가 모든 규칙을 척척 찾아내어<br>멋진 크리스마스 트리를 꾸몄어요!</div>
+    <button class="btn-again" id="againBtn">다시 꾸미기</button>
+  </div>
+</div>
+<script>
+const ITEMS = {
+  star: { emoji: "⭐", name: "별" },
+  bell: { emoji: "🔔", name: "종" },
+  candy: { emoji: "🍬", name: "사탕" },
+  gift: { emoji: "🎁", name: "선물" },
+  sock: { emoji: "🧦", name: "양말" },
+  snow: { emoji: "❄️", name: "눈꽃" }
+};
+const ROUNDS = [
+  { label: "가-나 반복", seq: ["star","bell","star","bell","star","?"], ans: "bell", opts: ["star","bell","gift"] },
+  { label: "가-나 반복", seq: ["candy","gift","candy","gift","?","gift"], ans: "candy", opts: ["candy","gift","sock"] },
+  { label: "가-가-나 반복", seq: ["star","star","sock","star","star","?"], ans: "sock", opts: ["star","sock","bell"] },
+  { label: "가-나-나 반복", seq: ["gift","snow","snow","gift","snow","?"], ans: "snow", opts: ["gift","snow","candy"] },
+  { label: "가-나-다 반복", seq: ["bell","candy","star","bell","candy","?"], ans: "star", opts: ["bell","candy","star"] },
+  { label: "가-나-다 반복", seq: ["sock","gift","snow","sock","?","snow"], ans: "gift", opts: ["sock","gift","snow"] },
+  { label: "가-가-나 반복", seq: ["bell","bell","candy","bell","?","candy"], ans: "bell", opts: ["bell","candy","star"] },
+  { label: "가-나-다 반복", seq: ["star","gift","bell","star","gift","?"], ans: "bell", opts: ["star","gift","bell"] }
+];
+let idx = 0, score = 0, locked = false;
+const garlandEl = document.getElementById("garland");
+const choicesEl = document.getElementById("choices");
+const feedbackEl = document.getElementById("feedback");
+const scorePill = document.getElementById("scorePill");
+const roundTag = document.getElementById("roundTag");
+const hintChip = document.getElementById("hintChip");
+const winModal = document.getElementById("winModal");
+
+function playTone(freq, dur) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function renderRound() {
+  locked = false;
+  const r = ROUNDS[idx];
+  roundTag.textContent = (idx + 1) + "단계 · " + r.label;
+  scorePill.textContent = "⭐ " + score + " / " + ROUNDS.length;
+  hintChip.textContent = "어떤 순서로 반복되는지 소리 내어 읽어 보아요!";
+  feedbackEl.textContent = "물음표 자리에 알맞은 장식을 눌러요!";
+  feedbackEl.style.color = "#15803D";
+  garlandEl.innerHTML = "";
+  r.seq.forEach(k => {
+    const d = document.createElement("div");
+    if (k === "?") {
+      d.className = "ornament blank";
+      d.textContent = "?";
+    } else {
+      d.className = "ornament";
+      d.textContent = ITEMS[k].emoji;
+    }
+    garlandEl.appendChild(d);
+  });
+  choicesEl.innerHTML = "";
+  r.opts.forEach(opt => {
+    const b = document.createElement("button");
+    b.className = "choice-btn";
+    b.innerHTML = "<span>" + ITEMS[opt].emoji + "</span><span class='choice-label'>" + ITEMS[opt].name + "</span>";
+    b.onclick = () => pick(opt, b);
+    choicesEl.appendChild(b);
+  });
+}
+
+function pick(opt, btn) {
+  if (locked) return;
+  const r = ROUNDS[idx];
+  if (opt === r.ans) {
+    locked = true;
+    btn.classList.add("ok");
+    score++;
+    scorePill.textContent = "⭐ " + score + " / " + ROUNDS.length;
+    feedbackEl.textContent = "정답이에요! " + ITEMS[opt].name + " 장식이 딱 맞아요!";
+    feedbackEl.style.color = "#15803D";
+    const blankEl = garlandEl.querySelector(".blank");
+    if (blankEl) {
+      blankEl.classList.remove("blank");
+      blankEl.textContent = ITEMS[opt].emoji;
+    }
+    playTone(660, 0.18);
+    setTimeout(() => {
+      idx++;
+      if (idx >= ROUNDS.length) {
+        winModal.classList.add("show");
+        playTone(880, 0.3);
+      } else {
+        renderRound();
+      }
+    }, 750);
+  } else {
+    btn.classList.add("no");
+    feedbackEl.textContent = "다시 한 번 앞의 순서를 살펴볼까요?";
+    feedbackEl.style.color = "#DC2626";
+    playTone(240, 0.15);
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+
+document.getElementById("againBtn").onclick = () => {
+  idx = 0; score = 0;
+  winModal.classList.remove("show");
+  renderRound();
+};
+renderRound();
+</script>
+</body>
+</html>

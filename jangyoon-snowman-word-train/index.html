@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>눈사람 끝말잇기 기차</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#ede9fe 0%,#f0f9ff 55%,#ecfdf5 100%);color:#1e293b}
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:10px 14px 12px;gap:9px}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+  .home-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #c4b5fd;color:#5b21b6;text-decoration:none;font-weight:800;font-size:14px}
+  .title{font-size:18px;font-weight:900;color:#4c1d95}
+  .hud{display:flex;gap:8px;background:#fff;border:2px solid #ddd6fe;border-radius:16px;padding:8px 12px;flex-shrink:0}
+  .stat{flex:1;text-align:center}
+  .stat-lbl{font-size:11px;font-weight:700;color:#64748b;display:block}
+  .stat-val{font-size:17px;font-weight:900;color:#6d28d9}
+  .train-box{background:#fff;border:2px solid #bae6fd;border-radius:18px;padding:10px;flex-shrink:0}
+  .train-lbl{font-size:12px;font-weight:800;color:#0369a1;margin-bottom:6px;text-align:center}
+  .train{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+  .car{padding:7px 10px;border-radius:12px;background:#e0f2fe;border:2px solid #38bdf8;font-size:15px;font-weight:900;color:#0c4a6e}
+  .car.cur{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+  .car.empty{background:#f8fafc;border:2px dashed #cbd5e1;color:#94a3b8}
+  .prompt-card{flex:1;min-height:0;background:#fff;border:3px solid #a78bfa;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 16px rgba(109,40,217,.1)}
+  .cur-word{font-size:36px;font-weight:900;letter-spacing:.06em;color:#1e293b}
+  .cur-word .hl{color:#dc2626;background:#fee2e2;padding:2px 8px;border-radius:10px}
+  .guide{font-size:15px;font-weight:800;color:#475569;text-align:center}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:4px}
+  .choice{padding:14px 8px;border-radius:16px;border:3px solid #c4b5fd;background:#f5f3ff;font-size:20px;font-weight:900;color:#3b0764;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
+  .choice:active{transform:scale(.96)}
+  .choice.ok{background:#dcfce7;border-color:#10b981;color:#065f46}
+  .choice.no{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+  .msg{text-align:center;font-size:15px;font-weight:800;padding:8px 10px;border-radius:14px;background:#fef3c7;border:2px solid #fde68a;color:#92400e;flex-shrink:0}
+  .footer{display:flex;gap:8px;flex-shrink:0}
+  .btn-reset{flex:1;padding:11px;border:none;border-radius:14px;background:#7c3aed;color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:340px;text-align:center;border:3px solid #a78bfa}
+  .modal h2{font-size:23px;color:#5b21b6;margin-bottom:8px}
+  .modal p{font-size:15px;color:#475569;margin-bottom:16px;line-height:1.5}
+  .modal button{width:100%;padding:13px;border:none;border-radius:16px;background:#7c3aed;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="title">⛄ 눈사람 끝말잇기 기차</div>
+    <div style="width:74px"></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><span class="stat-lbl">기차 노선</span><span class="stat-val" id="routeText">1번 노선</span></div>
+    <div class="stat"><span class="stat-lbl">연결한 칸</span><span class="stat-val" id="stepText">1 / 5</span></div>
+    <div class="stat"><span class="stat-lbl">점수</span><span class="stat-val" id="scoreText">0점</span></div>
+  </div>
+  <div class="train-box">
+    <div class="train-lbl">🚂 눈사람 기차 연결 현황</div>
+    <div class="train" id="train"></div>
+  </div>
+  <div class="prompt-card">
+    <div class="cur-word" id="curWord"></div>
+    <div class="guide" id="guideText">빨간 글자로 시작하는 낱말을 골라 기차를 이어 주세요!</div>
+    <div class="choices" id="choices"></div>
+  </div>
+  <div class="msg" id="msgBox">마지막 글자를 잘 보고 낱말을 눌러 보세요!</div>
+  <div class="footer">
+    <button class="btn-reset" id="resetBtn">새 기차 노선 출발하기</button>
+  </div>
+</div>
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <h2>🚂 눈사람 기차 5칸 완성!</h2>
+    <p id="winDesc">끝말잇기 박사님이에요!</p>
+    <button id="nextBtn">다음 노선 출발하기</button>
+  </div>
+</div>
+<script>
+const ROUTES = [
+  {
+    start: {w:"눈사람", icon:"⛄"},
+    steps: [
+      {ans:{w:"람쥐", icon:"🐿️", full:"람쥐"}, opts:[{w:"사과",icon:"🍎"},{w:"구름",icon:"☁️"},{w:"모자",icon:"🧢"}], real:{w:"람프",icon:"🪔"}},
+    ]
+  }
+];
+const CLEAN_ROUTES = [
+  {
+    name: "겨울 나라 노선",
+    chain: [
+      {w:"눈꽃", icon:"❄️"},
+      {w:"꽃잎", icon:"🌸", wrong:[{w:"구름",icon:"☁️"},{w:"사과",icon:"🍎"},{w:"바다",icon:"🌊"}]},
+      {w:"잎새", icon:"🍃", wrong:[{w:"나비",icon:"🦋"},{w:"모자",icon:"🧢"},{w:"포도",icon:"🍇"}]},
+      {w:"새싹", icon:"🌱", wrong:[{w:"하늘",icon:"🌤️"},{w:"기차",icon:"🚂"},{w:"수박",icon:"🍉"}]},
+      {w:"싹둑", icon:"✂️", wrong:[{w:"장갑",icon:"🧤"},{w:"연필",icon:"✏️"},{w:"딸기",icon:"🍓"}]}
+    ]
+  },
+  {
+    name: "동물 친구 노선",
+    chain: [
+      {w:"사자", icon:"🦁"},
+      {w:"자전거", icon:"🚲", wrong:[{w:"코끼리",icon:"🐘"},{w:"바나나",icon:"🍌"},{w:"우산",icon:"☂️"}]},
+      {w:"거북이", icon:"🐢", wrong:[{w:"호랑이",icon:"🐯"},{w:"고래",icon:"🐳"},{w:"별빛",icon:"⭐"}]},
+      {w:"이불", icon:"🛏️", wrong:[{w:"사탕",icon:"🍬"},{w:"가방",icon:"🎒"},{w:"도토리",icon:"🌰"}]},
+      {w:"불꽃", icon:"🎆", wrong:[{w:"신발",icon:"👟"},{w:"시계",icon:"⏰"},{w:"풍선",icon:"🎈"}]}
+    ]
+  },
+  {
+    name: "맛있는 간식 노선",
+    chain: [
+      {w:"사과", icon:"🍎"},
+      {w:"과자", icon:"🍪", wrong:[{w:"우유",icon:"🥛"},{w:"치즈",icon:"🧀"},{w:"토마토",icon:"🍅"}]},
+      {w:"자두", icon:"🍑", wrong:[{w:"딸기",icon:"🍓"},{w:"수박",icon:"🍉"},{w:"오이",icon:"🥒"}]},
+      {w:"두부", icon:"🧊", wrong:[{w:"고구마",icon:"🍠"},{w:"옥수수",icon:"🌽"},{w:"당근",icon:"🥕"}]},
+      {w:"부채", icon:"🪭", wrong:[{w:"모자",icon:"👒"},{w:"양말",icon:"🧦"},{w:"장갑",icon:"🧤"}]}
+    ]
+  }
+];
+
+let routeIdx = 0, stepIdx = 1, score = 0, locked = false;
+const routeText = document.getElementById("routeText");
+const stepText = document.getElementById("stepText");
+const scoreText = document.getElementById("scoreText");
+const trainEl = document.getElementById("train");
+const curWordEl = document.getElementById("curWord");
+const choicesEl = document.getElementById("choices");
+const msgBox = document.getElementById("msgBox");
+const winModal = document.getElementById("winModal");
+const winDesc = document.getElementById("winDesc");
+
+function shuffle(a){
+  const b = a.slice();
+  for(let i=b.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [b[i],b[j]] = [b[j],b[i]];
+  }
+  return b;
+}
+
+function render(){
+  const route = CLEAN_ROUTES[routeIdx];
+  const prev = route.chain[stepIdx - 1];
+  const target = route.chain[stepIdx];
+  routeText.textContent = (routeIdx + 1) + "번 노선";
+  stepText.textContent = stepIdx + " / " + route.chain.length;
+  scoreText.textContent = score + "점";
+
+  trainEl.innerHTML = "";
+  route.chain.forEach((c, i)=>{
+    const div = document.createElement("div");
+    if(i < stepIdx){
+      div.className = "car" + (i === stepIdx - 1 ? " cur" : "");
+      div.textContent = c.icon + " " + c.w;
+    } else {
+      div.className = "car empty";
+      div.textContent = (i + 1) + "칸 ?";
+    }
+    trainEl.appendChild(div);
+  });
+
+  const head = prev.w.slice(0, -1);
+  const tail = prev.w.slice(-1);
+  curWordEl.innerHTML = `${prev.icon} ${head}<span class="hl">${tail}</span>`;
+  msgBox.textContent = `'${tail}'(으)로 시작하는 낱말을 찾아 눌러 주세요!`;
+
+  const opts = shuffle([{w:target.w, icon:target.icon, ok:true}, ...target.wrong.map(x=>({...x, ok:false}))]);
+  choicesEl.innerHTML = "";
+  locked = false;
+  opts.forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.type = "button";
+    btn.textContent = opt.icon + " " + opt.w;
+    btn.addEventListener("click", ()=>{
+      if(locked) return;
+      if(opt.ok){
+        locked = true;
+        btn.classList.add("ok");
+        score += 20;
+        scoreText.textContent = score + "점";
+        msgBox.textContent = `딩동댕! '${opt.w}' 기차 칸이 연결되었어요!`;
+        stepIdx++;
+        if(stepIdx >= route.chain.length){
+          stepText.textContent = route.chain.length + " / " + route.chain.length;
+          setTimeout(()=>{
+            winDesc.textContent = `${route.name} 기차 5칸을 모두 이어서 ${score}점을 모았어요!`;
+            winModal.classList.add("show");
+          }, 500);
+        } else {
+          setTimeout(render, 550);
+        }
+      } else {
+        btn.classList.add("no");
+        msgBox.textContent = `아쉬워요! '${tail}' 글자로 시작하는 낱말을 다시 찾아봐요.`;
+        setTimeout(()=>btn.classList.remove("no"), 450);
+      }
+    });
+    choicesEl.appendChild(btn);
+  });
+}
+
+function startRoute(idx){
+  routeIdx = idx % CLEAN_ROUTES.length;
+  stepIdx = 1;
+  winModal.classList.remove("show");
+  render();
+}
+
+document.getElementById("resetBtn").addEventListener("click", ()=>startRoute(routeIdx + 1));
+document.getElementById("nextBtn").addEventListener("click", ()=>startRoute(routeIdx + 1));
+startRoute(0);
+</script>
+</body>
+</html>
