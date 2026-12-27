@@ -60,6 +60,11 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "2026-12-28-starlight-clock-bakery",
+        "title": "별빛 시계 빵집",
+        "path": "2026-12-28-starlight-clock-bakery/index.html"
+      },
+      {
         "id": "jangyoon-year-end-calendar-hop",
         "title": "연말 달력 요일 점프",
         "path": "jangyoon-year-end-calendar-hop/index.html"

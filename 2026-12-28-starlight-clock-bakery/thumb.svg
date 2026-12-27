@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101738"/>
+      <stop offset="65%" stop-color="#232c68"/>
+      <stop offset="100%" stop-color="#3a2861"/>
+    </linearGradient>
+    <linearGradient id="goldBezel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="ovenFire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="180" rx="18" fill="url(#nightSky)"/>
+  <rect x="6" y="6" width="308" height="168" rx="14" fill="none" stroke="#fbbf24" stroke-width="3"/>
+
+  <!-- Twinkling Stars -->
+  <circle cx="34" cy="36" r="2.2" fill="#fef08a"/>
+  <circle cx="62" cy="24" r="1.5" fill="#fde68a"/>
+  <circle cx="272" cy="34" r="2.4" fill="#fef08a"/>
+  <circle cx="292" cy="54" r="1.8" fill="#bae6fd"/>
+  <circle cx="192" cy="30" r="1.6" fill="#fef08a"/>
+
+  <!-- Title Ribbon -->
+  <rect x="26" y="14" width="268" height="28" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="160" y="33" font-family="sans-serif" font-size="15" font-weight="bold" fill="#78350f" text-anchor="middle">✨ 별빛 시계 빵집 (시계 읽기 · 맞추기)</text>
+
+  <!-- Analog Clock -->
+  <circle cx="96" cy="100" r="44" fill="url(#goldBezel)"/>
+  <circle cx="96" cy="100" r="38" fill="#fffdf5"/>
+  <text x="96" y="73" font-family="sans-serif" font-size="11" font-weight="bold" fill="#78350f" text-anchor="middle">12</text>
+  <text x="124" y="104" font-family="sans-serif" font-size="11" font-weight="bold" fill="#78350f" text-anchor="middle">3</text>
+  <text x="96" y="132" font-family="sans-serif" font-size="11" font-weight="bold" fill="#78350f" text-anchor="middle">6</text>
+  <text x="68" y="104" font-family="sans-serif" font-size="11" font-weight="bold" fill="#78350f" text-anchor="middle">9</text>
+  <line x1="96" y1="100" x2="115" y2="100" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="96" y1="100" x2="96" y2="75" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="96" cy="100" r="4" fill="#78350f"/>
+
+  <!-- Digital Timer & Oven -->
+  <rect x="158" y="56" width="134" height="36" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="225" y="80" font-family="monospace" font-size="20" font-weight="bold" fill="#fde047" text-anchor="middle">03:00 · 3시</text>
+
+  <rect x="166" y="100" width="118" height="44" rx="12" fill="#c2410c" stroke="#fde68a" stroke-width="2.5"/>
+  <path d="M 192 142 L 192 124 A 33 22 0 0 1 258 124 L 258 142 Z" fill="url(#ovenFire)"/>
+  <text x="225" y="132" font-family="sans-serif" font-size="22" text-anchor="middle">🥐</text>
+
+  <!-- Footer Subtitle -->
+  <text x="160" y="164" font-family="sans-serif" font-size="12" font-weight="bold" fill="#fef08a" text-anchor="middle">정시 · 30분 · 15분 시계를 맞춰 별빛 빵을 구워요!</text>
+</svg>

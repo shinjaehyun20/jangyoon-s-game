@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (440개)
+# 📚 장윤이 게임 놀이터 전체 도감 (441개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **440개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **441개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -446,3 +446,4 @@
 | 438 | [🎮 연말 달력 요일 점프 (`jangyoon-year-end-calendar-hop`)](./jangyoon-year-end-calendar-hop/index.html) | 노란 출발 날짜에서 앞뒤로 칸을 세어 크리스마스·12월 마지막 날·새해 첫날까지 6개 달력 미션을 통과하는 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-year-end-calendar-hop/) |
 | 439 | [🎮 핫초코 마시멜로 덧셈 카페 (`jangyoon-hot-choco-math-cafe`)](./jangyoon-hot-choco-math-cafe/index.html) | 곰돌이·토끼·펭귄 등 동물 손님 6명의 주문에 맞춰 마시멜로를 알맞게 채워 따뜻한 핫초코를 완성하는 연산 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-hot-choco-math-cafe/) |
 | 440 | [🎮 겨울 단어 기차 잇기 (`jangyoon-winter-syllable-train`)](./jangyoon-winter-syllable-train/index.html) | 기관차의 빨간 끝 글자와 이어지는 겨울 낱말 카드를 골라 6칸짜리 눈꽃 기차를 완성하는 한글 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-winter-syllable-train/) |
+| 441 | [별빛 시계 빵집 (`2026-12-28-starlight-clock-bakery`)](./2026-12-28-starlight-clock-bakery/index.html) | 별빛 빵집에서 시계 바늘을 맞춰 맛있는 빵을 굽는 초등 1학년 시계 읽기 놀이입니다. | 생활·시간 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/2026-12-28-starlight-clock-bakery/) |

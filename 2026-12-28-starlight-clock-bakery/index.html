@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>별빛 시계 빵집 (Starlight Clock Bakery)</title>
+<style>
+  :root {
+    --sky-top: #101738;
+    --sky-mid: #1d2759;
+    --sky-bot: #2b2459;
+    --gold: #fbbf24;
+    --gold-light: #fef08a;
+    --gold-deep: #d97706;
+    --cream: #fffbeb;
+    --cream-card: #fffdf5;
+    --ink: #291d14;
+    --ink-soft: #6b4e38;
+    --coral: #f97316;
+    --cyan: #0ea5e9;
+    --mint: #10b981;
+    --rose: #f43f5e;
+    --panel-bg: rgba(255, 251, 235, 0.96);
+    --panel-border: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    background: radial-gradient(circle at 50% 12%, #29367a 0%, var(--sky-mid) 45%, var(--sky-top) 100%);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 760px;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px 10px;
+    gap: 8px;
+    position: relative;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--panel-bg);
+    border: 2.5px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 6px 10px;
+    box-shadow: 0 4px 0 rgba(180, 83, 9, 0.45);
+    flex-shrink: 0;
+  }
+
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .home-btn {
+    text-decoration: none;
+    background: #fef3c7;
+    color: #9a3412;
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    padding: 4px 9px;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: clamp(14px, 3.6vw, 18px);
+    font-weight: 900;
+    color: #78350f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .stat-pill {
+    background: #fef9c3;
+    border: 2px solid #eab308;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #854d0e;
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    background: #eff6ff;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #0369a1;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .icon-btn[aria-pressed="true"] {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #475569;
+  }
+
+  /* Order Banner */
+  .order-banner {
+    background: var(--panel-bg);
+    border: 2.5px solid #fbbf24;
+    border-radius: 16px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .order-text-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .order-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  .level-chip {
+    display: inline-block;
+    background: #312e81;
+    color: #fef08a;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .round-chip {
+    font-size: 12px;
+    font-weight: 800;
+    color: #b45309;
+  }
+
+  .order-prompt {
+    font-size: clamp(14px, 3.6vw, 17px);
+    font-weight: 900;
+    color: #451a03;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+
+  .target-digital-pill {
+    display: none;
+    background: #0f172a;
+    color: #fde047;
+    border: 2.5px solid #fbbf24;
+    border-radius: 12px;
+    padding: 5px 10px;
+    text-align: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.25);
+  }
+
+  .target-digital-pill.show {
+    display: block;
+  }
+
+  .target-digital-time {
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .target-digital-ko {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #bae6fd;
+  }
+
+  /* Canvas Stage */
+  .stage-wrap {
+    flex: 1;
+    min-height: 180px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(251, 191, 36, 0.72);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(251, 191, 36, 0.14);
+    background: #141c42;
+  }
+
+  #bakeryCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  .stage-badge {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    background: rgba(15, 23, 42, 0.76);
+    border: 1.5px solid rgba(253, 224, 71, 0.6);
+    color: #fef9c3;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    pointer-events: none;
+  }
+
+  .stage-legend {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+    pointer-events: none;
+    display: flex;
+    gap: 10px;
+  }
+
+  .dot-hour { color: #fb923c; }
+  .dot-min { color: #38bdf8; }
+
+  /* Feedback Strip */
+  .feedback-bar {
+    background: rgba(255, 251, 235, 0.95);
+    border: 2px solid #fcd34d;
+    border-radius: 13px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .feedback-msg {
+    font-size: clamp(12.5px, 3.3vw, 14.5px);
+    font-weight: 800;
+    color: #78350f;
+    line-height: 1.3;
+    flex: 1;
+    word-break: keep-all;
+  }
+
+  .feedback-msg.good { color: #047857; }
+  .feedback-msg.bad { color: #be123c; }
+
+  .hint-btn {
+    background: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+    min-height: 36px;
+  }
+
+  .hint-btn.active {
+    background: #f59e0b;
+    color: #ffffff;
+  }
+
+  /* Controls Area */
+  .controls-area {
+    flex-shrink: 0;
+  }
+
+  /* Quiz Choice Grid */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .choice-btn {
+    background: var(--cream-card);
+    border: 3px solid #fbbf24;
+    border-radius: 16px;
+    padding: 10px 8px;
+    min-height: 62px;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 4px 0 #d97706;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .choice-btn:hover {
+    background: #fef9c3;
+  }
+
+  .choice-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #d97706;
+  }
+
+  .choice-digital {
+    font-family: "Courier New", monospace;
+    font-size: clamp(18px, 4.8vw, 22px);
+    font-weight: 900;
+    color: #1e1b4b;
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 1px 10px;
+    line-height: 1.2;
+  }
+
+  .choice-ko {
+    font-size: clamp(14px, 3.6vw, 16px);
+    font-weight: 900;
+    color: #78350f;
+  }
+
+  .choice-btn.correct {
+    background: #d1fae5;
+    border-color: #10b981;
+    box-shadow: 0 4px 0 #047857;
+  }
+
+  .choice-btn.wrong {
+    background: #ffe4e6;
+    border-color: #f43f5e;
+    box-shadow: 0 4px 0 #be123c;
+  }
+
+  /* Interactive Clock Setter Controls */
+  .setter-panel {
+    display: none;
+    background: var(--panel-bg);
+    border: 3px solid #38bdf8;
+    border-radius: 16px;
+    padding: 9px 10px;
+    box-shadow: 0 4px 0 rgba(3, 105, 161, 0.45);
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .setter-panel.show {
+    display: flex;
+  }
+
+  .setter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .dial-group {
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .dial-group.min-group {
+    background: #f0f9ff;
+    border-color: #7dd3fc;
+  }
+
+  .dial-label {
+    font-size: 16px;
+    font-weight: 900;
+    color: #9a3412;
+    text-align: center;
+    min-width: 58px;
+  }
+
+  .dial-group.min-group .dial-label {
+    color: #0369a1;
+  }
+
+  .step-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 11px;
+    border: 2px solid #f97316;
+    background: #ffffff;
+    color: #c2410c;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 3px 0 #ea580c;
+  }
+
+  .dial-group.min-group .step-btn {
+    border-color: #0ea5e9;
+    color: #0369a1;
+    box-shadow: 0 3px 0 #0284c7;
+  }
+
+  .step-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #9a3412;
+  }
+
+  .bake-submit-btn {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #f59e0b 0%, #ea580c 100%);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 4px 0 #9a3412;
+  }
+
+  .bake-submit-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #9a3412;
+  }
+
+  /* Overlay Modals (Start & Finish) */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 16, 40, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 40;
+  }
+
+  .overlay.show {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
+    border: 4px solid #fbbf24;
+    border-radius: 24px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .modal-icon {
+    font-size: 46px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #78350f;
+    margin-bottom: 6px;
+  }
+
+  .modal-sub {
+    font-size: 14px;
+    font-weight: 700;
+    color: #57534e;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .diff-btn {
+    background: #ffffff;
+    border: 2.5px solid #fcd34d;
+    border-radius: 14px;
+    padding: 9px 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+    text-align: center;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .diff-btn.selected {
+    background: #312e81;
+    border-color: #fbbf24;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(49, 46, 129, 0.35);
+  }
+
+  .diff-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #78350f;
+  }
+
+  .diff-desc {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #78716c;
+    margin-top: 2px;
+  }
+
+  .diff-btn.selected .diff-name { color: #fef08a; }
+  .diff-btn.selected .diff-desc { color: #e0e7ff; }
+
+  .primary-btn {
+    width: 100%;
+    min-height: 50px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f59e0b 0%, #ea580c 100%);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 5px 0 #9a3412;
+  }
+
+  .primary-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #9a3412;
+  }
+
+  .secondary-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 2.5px solid #d97706;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #9a3412;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .star-showcase {
+    font-size: 36px;
+    letter-spacing: 6px;
+    margin: 6px 0 10px;
+  }
+
+  .tray-box {
+    background: #ffffff;
+    border: 2px dashed #f59e0b;
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+
+  .tray-emojis {
+    font-size: 26px;
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tray-stats {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #78350f;
+  }
+
+  @media (max-width: 420px) {
+    .app-shell {
+      padding: 6px 8px 8px;
+      gap: 6px;
+    }
+    .top-bar {
+      padding: 5px 8px;
+    }
+    .home-btn {
+      padding: 4px 7px;
+      font-size: 12px;
+    }
+    .stat-pill {
+      padding: 3px 7px;
+      font-size: 11.5px;
+    }
+    .choice-btn {
+      min-height: 56px;
+      padding: 8px 6px;
+    }
+    .step-btn {
+      min-width: 38px;
+      min-height: 40px;
+      font-size: 14px;
+    }
+    .dial-label {
+      font-size: 12px;
+      min-width: 44px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-left">
+        <a class="home-btn" href="../index.html">🏠 홈</a>
+        <div class="brand-title">✨ 별빛 시계 빵집</div>
+      </div>
+      <div class="top-right">
+        <span class="stat-pill" id="scorePill">⭐ 0점</span>
+        <span class="stat-pill" id="starPill">🌟 0/6</span>
+        <button class="icon-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="소리 켜기 또는 끄기">🔊</button>
+      </div>
+    </header>
+
+    <section class="order-banner" aria-live="polite">
+      <div class="order-text-wrap">
+        <div class="order-meta">
+          <span class="level-chip" id="levelChip">1단계 · 정시</span>
+          <span class="round-chip" id="roundChip">1 / 6 주문</span>
+        </div>
+        <div class="order-prompt" id="orderPrompt">별빛 크루아상이 구워졌어요! 시계가 가리키는 시각을 골라주세요.</div>
+      </div>
+      <div class="target-digital-pill" id="targetDigitalPill">
+        <div class="target-digital-time" id="targetDigitalTime">06:30</div>
+        <div class="target-digital-ko" id="targetDigitalKo">6시 30분</div>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="bakeryCanvas" aria-label="별빛 시계 빵집 아날로그 시계와 오븐 무대"></canvas>
+      <div class="stage-badge" id="pastryBadge">🥐 별빛 크루아상</div>
+      <div class="stage-legend">
+        <span><strong class="dot-hour">●</strong> 짧은 바늘 = 시</span>
+        <span><strong class="dot-min">●</strong> 긴 바늘 = 분</span>
+      </div>
+    </section>
+
+    <section class="feedback-bar" aria-live="polite">
+      <div class="feedback-msg" id="feedbackMsg">짧은 주황 바늘과 긴 파랑 바늘을 보고 알맞은 시계 카드를 눌러요!</div>
+      <button class="hint-btn" id="hintBtn" type="button">💡 힌트</button>
+    </section>
+
+    <section class="controls-area">
+      <div class="choice-grid" id="choiceGrid" role="group" aria-label="시각 선택 카드"></div>
+
+      <div class="setter-panel" id="setterPanel" role="group" aria-label="시계 바늘 맞추기 조작">
+        <div class="setter-row">
+          <div class="dial-group">
+            <button class="step-btn" id="hourMinusBtn" type="button" aria-label="1시간 줄이기">-1시</button>
+            <div class="dial-label" id="hourReadout">12시</div>
+            <button class="step-btn" id="hourPlusBtn" type="button" aria-label="1시간 늘리기">+1시</button>
+          </div>
+          <div class="dial-group min-group">
+            <button class="step-btn" id="minMinusBtn" type="button" aria-label="15분 줄이기">-15분</button>
+            <div class="dial-label" id="minReadout">00분</div>
+            <button class="step-btn" id="minPlusBtn" type="button" aria-label="15분 늘리기">+15분</button>
+          </div>
+        </div>
+        <button class="bake-submit-btn" id="bakeSubmitBtn" type="button">🔔 이 시각으로 별빛 빵 굽기!</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Start Modal -->
+  <div class="overlay show" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <div class="modal-card">
+      <div class="modal-icon">🌙🥐⏰</div>
+      <h1 class="modal-title" id="startTitle">별빛 시계 빵집에 어서 오세요!</h1>
+      <p class="modal-sub">
+        반짝이는 밤하늘 오븐에서 맛있는 빵이 구워져요.<br />
+        시계를 정확히 읽고 바늘을 맞춰 6개의 별빛 빵을 완성해 보세요!
+      </p>
+      <div class="diff-grid" id="diffGrid">
+        <button class="diff-btn selected" type="button" data-diff="progressive">
+          <div class="diff-name">🌟 단계별 도전</div>
+          <div class="diff-desc">정시 → 30분 → 15분</div>
+        </button>
+        <button class="diff-btn" type="button" data-diff="hour">
+          <div class="diff-name">⭐ 1단계 정시</div>
+          <div class="diff-desc">딱 떨어지는 00분</div>
+        </button>
+        <button class="diff-btn" type="button" data-diff="half">
+          <div class="diff-name">🌙 2단계 30분</div>
+          <div class="diff-desc">정시와 반(30분)</div>
+        </button>
+        <button class="diff-btn" type="button" data-diff="quarter">
+          <div class="diff-name">✨ 3단계 15분</div>
+          <div class="diff-desc">15분·30분·45분</div>
+        </button>
+      </div>
+      <button class="primary-btn" id="startBtn" type="button">✨ 빵집 문 열기 · 시작!</button>
+    </div>
+  </div>
+
+  <!-- End Modal -->
+  <div class="overlay" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="modal-card">
+      <div class="modal-icon">🏆✨🧁</div>
+      <h2 class="modal-title" id="endTitle">별빛 시계 제빵사 대성공!</h2>
+      <div class="star-showcase" id="endStars">⭐⭐⭐</div>
+      <div class="tray-box">
+        <div class="tray-emojis" id="bakedTray">🥐🍩🧁🍞🍪🍰</div>
+        <div class="tray-stats" id="endStats">총점 600점 · 첫 시도 정답 6 / 6</div>
+      </div>
+      <p class="modal-sub" id="endMessage">아날로그 시계와 디지털 시계를 척척 맞추어 밤하늘 빵집 손님들이 모두 행복해졌어요!</p>
+      <button class="primary-btn" id="replayBtn" type="button">🔄 새 주문으로 다시 굽기</button>
+      <button class="secondary-btn" id="changeDiffBtn" type="button">🎯 다른 난이도 고르기</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_BEST = "2026-12-28-starlight-clock-bakery_best";
+  const STORAGE_MUTE = "2026-12-28-starlight-clock-bakery_mute";
+
+  const PASTRIES = [
+    { name: "별빛 크루아상", emoji: "🥐", color: "#f59e0b", accent: "#fde68a", shape: "croissant" },
+    { name: "달빛 글레이즈 도넛", emoji: "🍩", color: "#ec4899", accent: "#fbcfe8", shape: "donut" },
+    { name: "은하수 블루베리 머핀", emoji: "🧁", color: "#8b5cf6", accent: "#ddd6fe", shape: "muffin" },
+    { name: "반짝 황금 식빵", emoji: "🍞", color: "#d97706", accent: "#fef3c7", shape: "loaf" },
+    { name: "혜성 초코 쿠키", emoji: "🍪", color: "#b45309", accent: "#fcd34d", shape: "cookie" },
+    { name: "별사탕 생크림 케이크", emoji: "🍰", color: "#f43f5e", accent: "#fff1f2", shape: "cake" }
+  ];
+
+  /* -------------------- Web Audio Sound Engine -------------------- */
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.muted = false;
+      try {
+        this.muted = localStorage.getItem(STORAGE_MUTE) === "1";
+      } catch (e) {}
+    }
+
+    ensureContext() {
+      if (this.muted) return null;
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    tone(freq, dur, type, vol, delay) {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol || 0.14, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    tick() {
+      this.tone(740, 0.05, "triangle", 0.08, 0);
+    }
+
+    hint() {
+      this.tone(587.33, 0.1, "sine", 0.1, 0);
+      this.tone(880, 0.14, "sine", 0.09, 0.08);
+    }
+
+    correct() {
+      this.tone(523.25, 0.13, "triangle", 0.15, 0);
+      this.tone(659.25, 0.13, "triangle", 0.15, 0.09);
+      this.tone(783.99, 0.16, "triangle", 0.16, 0.18);
+      this.tone(1046.5, 0.28, "sine", 0.16, 0.27);
+    }
+
+    wrong() {
+      this.tone(280, 0.14, "sawtooth", 0.09, 0);
+      this.tone(215, 0.2, "sawtooth", 0.09, 0.12);
+    }
+
+    start() {
+      this.tone(440, 0.1, "triangle", 0.12, 0);
+      this.tone(554.37, 0.1, "triangle", 0.12, 0.08);
+      this.tone(659.25, 0.18, "triangle", 0.14, 0.16);
+    }
+
+    fanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5];
+      const times = [0, 0.1, 0.2, 0.3, 0.44, 0.56];
+      notes.forEach((n, i) => this.tone(n, i === notes.length - 1 ? 0.45 : 0.16, "triangle", 0.15, times[i]));
+    }
+
+    toggleMute() {
+      this.muted = !this.muted;
+      try {
+        localStorage.setItem(STORAGE_MUTE, this.muted ? "1" : "0");
+      } catch (e) {}
+      if (!this.muted) this.tick();
+      return this.muted;
+    }
+  }
+
+  /* -------------------- Time Formatting & Round Builder -------------------- */
+  function formatDigital(h, m) {
+    const hh = String(h).padStart(2, "0");
+    const mm = String(m).padStart(2, "0");
+    return `${hh}:${mm}`;
+  }
+
+  function formatKorean(h, m) {
+    return m === 0 ? `${h}시` : `${h}시 ${m}분`;
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function pickHour(exclude) {
+    const pool = [1,2,3,4,5,6,7,8,9,10,11,12].filter(h => !exclude.includes(h));
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function buildRounds(difficulty) {
+    const usedHours = [];
+    const specs = [];
+
+    if (difficulty === "progressive") {
+      specs.push(
+        { levelLabel: "1단계 · 정시", mode: "read", mins: [0], stepMin: 30 },
+        { levelLabel: "1단계 · 정시", mode: "read", mins: [0], stepMin: 30 },
+        { levelLabel: "2단계 · 30분", mode: "read", mins: [30], stepMin: 30 },
+        { levelLabel: "2단계 · 30분 맞추기", mode: "set", mins: [0, 30], stepMin: 30 },
+        { levelLabel: "3단계 · 15분", mode: "read", mins: [15, 45], stepMin: 15 },
+        { levelLabel: "3단계 · 15분 맞추기", mode: "set", mins: [15, 45], stepMin: 15 }
+      );
+    } else if (difficulty === "hour") {
+      for (let i = 0; i < 6; i++) {
+        specs.push({
+          levelLabel: i === 3 || i === 5 ? "1단계 · 정시 맞추기" : "1단계 · 정시",
+          mode: i === 3 || i === 5 ? "set" : "read",
+          mins: [0],
+          stepMin: 30
+        });
+      }
+    } else if (difficulty === "half") {
+      for (let i = 0; i < 6; i++) {
+        specs.push({
+          levelLabel: i === 3 || i === 5 ? "2단계 · 30분 맞추기" : "2단계 · 30분",
+          mode: i === 3 || i === 5 ? "set" : "read",
+          mins: i % 2 === 0 ? [30] : [0, 30],
+          stepMin: 30
+        });
+      }
+    } else {
+      for (let i = 0; i < 6; i++) {
+        specs.push({
+          levelLabel: i === 3 || i === 5 ? "3단계 · 15분 맞추기" : "3단계 · 15분",
+          mode: i === 3 || i === 5 ? "set" : "read",
+          mins: i % 2 === 0 ? [15, 45] : [15, 30, 45],
+          stepMin: 15
+        });
+      }
+    }
+
+    return specs.map((sp, i) => {
+      const h = pickHour(usedHours.slice(-3));
+      usedHours.push(h);
+      const m = sp.mins[Math.floor(Math.random() * sp.mins.length)];
+      const pastry = PASTRIES[i % PASTRIES.length];
+      let initH = (h + 3) % 12 || 12;
+      let initM = 0;
+      if (initH === h && initM === m) initH = (h % 12) + 1;
+      return {
+        index: i,
+        levelLabel: sp.levelLabel,
+        mode: sp.mode,
+        hour: h,
+        minute: m,
+        stepMin: sp.stepMin,
+        initHour: initH,
+        initMinute: initM,
+        pastry
+      };
+    });
+  }
+
+  function makeChoices(round) {
+    const correctKey = `${round.hour}:${round.minute}`;
+    const list = [{ h: round.hour, m: round.minute, key: correctKey }];
+    const altMins = round.minute === 0 ? [30, 15, 45]
+      : round.minute === 30 ? [0, 15, 45]
+      : round.minute === 15 ? [45, 30, 0]
+      : [15, 30, 0];
+
+    const candidates = [
+      { h: round.hour, m: altMins[0] },
+      { h: (round.hour % 12) + 1, m: round.minute },
+      { h: round.hour === 1 ? 12 : round.hour - 1, m: round.minute },
+      { h: (round.hour % 12) + 1, m: altMins[0] },
+      { h: round.hour, m: altMins[1] },
+      { h: ((round.hour + 5) % 12) + 1, m: round.minute }
+    ];
+
+    for (const c of candidates) {
+      const key = `${c.h}:${c.m}`;
+      if (!list.some(item => item.key === key)) {
+        list.push({ h: c.h, m: c.m, key });
+      }
+      if (list.length >= 4) break;
+    }
+    return shuffle(list);
+  }
+
+  /* -------------------- DOM Refs -------------------- */
+  const canvas = document.getElementById("bakeryCanvas");
+  const ctx = canvas.getContext("2d");
+  const scorePill = document.getElementById("scorePill");
+  const starPill = document.getElementById("starPill");
+  const muteBtn = document.getElementById("muteBtn");
+  const levelChip = document.getElementById("levelChip");
+  const roundChip = document.getElementById("roundChip");
+  const orderPrompt = document.getElementById("orderPrompt");
+  const targetDigitalPill = document.getElementById("targetDigitalPill");
+  const targetDigitalTime = document.getElementById("targetDigitalTime");
+  const targetDigitalKo = document.getElementById("targetDigitalKo");
+  const pastryBadge = document.getElementById("pastryBadge");
+  const feedbackMsg = document.getElementById("feedbackMsg");
+  const hintBtn = document.getElementById("hintBtn");
+  const choiceGrid = document.getElementById("choiceGrid");
+  const setterPanel = document.getElementById("setterPanel");
+  const hourReadout = document.getElementById("hourReadout");
+  const minReadout = document.getElementById("minReadout");
+  const hourMinusBtn = document.getElementById("hourMinusBtn");
+  const hourPlusBtn = document.getElementById("hourPlusBtn");
+  const minMinusBtn = document.getElementById("minMinusBtn");
+  const minPlusBtn = document.getElementById("minPlusBtn");
+  const bakeSubmitBtn = document.getElementById("bakeSubmitBtn");
+  const startOverlay = document.getElementById("startOverlay");
+  const diffGrid = document.getElementById("diffGrid");
+  const startBtn = document.getElementById("startBtn");
+  const endOverlay = document.getElementById("endOverlay");
+  const endStars = document.getElementById("endStars");
+  const bakedTray = document.getElementById("bakedTray");
+  const endStats = document.getElementById("endStats");
+  const endMessage = document.getElementById("endMessage");
+  const replayBtn = document.getElementById("replayBtn");
+  const changeDiffBtn = document.getElementById("changeDiffBtn");
+
+  const sfx = new SoundEngine();
+
+  /* -------------------- Game State -------------------- */
+  const state = {
+    screen: "start", // start | playing | complete
+    difficulty: "progressive",
+    rounds: [],
+    roundIndex: 0,
+    score: 0,
+    stars: 0,
+    streak: 0,
+    firstTryClean: true,
+    locked: false,
+    hintActive: false,
+    userHour: 12,
+    userMinute: 0,
+    bakedEmojis: [],
+    // Visual animation state
+    displayHourAngle: 0,
+    displayMinAngle: 0,
+    targetHourAngle: 0,
+    targetMinAngle: 0,
+    pastryPop: 0,
+    ovenGlow: 0,
+    shakeTimer: 0,
+    particles: [],
+    floatingTexts: [],
+    starsBg: [],
+    shootingStar: null,
+    steamPuffs: [],
+    lastTime: 0,
+    clockGeom: { cx: 200, cy: 130, r: 90 }
+  };
+
+  function initStarfield() {
+    state.starsBg = [];
+    for (let i = 0; i < 48; i++) {
+      state.starsBg.push({
+        x: Math.random(),
+        y: Math.random() * 0.72,
+        r: 0.8 + Math.random() * 2.1,
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.2 + Math.random() * 2.4
+      });
+    }
+  }
+
+  function updateMuteUI() {
+    muteBtn.textContent = sfx.muted ? "🔇" : "🔊";
+    muteBtn.setAttribute("aria-pressed", sfx.muted ? "true" : "false");
+    muteBtn.title = sfx.muted ? "소리 켜기" : "소리 끄기";
+  }
+
+  function computeAngles(h, m) {
+    const hAngle = (((h % 12) + m / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+    const mAngle = (m / 60) * Math.PI * 2 - Math.PI / 2;
+    return { hAngle, mAngle };
+  }
+
+  function setClockTarget(h, m, immediate) {
+    const { hAngle, mAngle } = computeAngles(h, m);
+    state.targetHourAngle = hAngle;
+    state.targetMinAngle = mAngle;
+    if (immediate) {
+      state.displayHourAngle = hAngle;
+      state.displayMinAngle = mAngle;
+    }
+  }
+
+  function spawnCelebration(x, y, text) {
+    const colors = ["#fbbf24", "#fef08a", "#38bdf8", "#f472b6", "#34d399", "#fb923c"];
+    for (let i = 0; i < 36; i++) {
+      const ang = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.35;
+      const spd = 75 + Math.random() * 170;
+      state.particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 45,
+        size: 3.5 + Math.random() * 4.5,
+        color: colors[i % colors.length],
+        life: 0.9 + Math.random() * 0.55,
+        maxLife: 1.45,
+        star: i % 2 === 0,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 7
+      });
+    }
+    if (text) {
+      state.floatingTexts.push({
+        x, y: y - 16,
+        text,
+        life: 1.2,
+        maxLife: 1.2
+      });
+    }
+  }
+
+  function updateHUD() {
+    scorePill.textContent = `⭐ ${state.score}점`;
+    starPill.textContent = `🌟 ${state.stars}/${state.rounds.length || 6}`;
+  }
+
+  function currentRound() {
+    return state.rounds[state.roundIndex] || null;
+  }
+
+  function renderSetterReadout() {
+    hourReadout.textContent = `${state.userHour}시`;
+    minReadout.textContent = `${String(state.userMinute).padStart(2, "0")}분`;
+    setClockTarget(state.userHour, state.userMinute, false);
+  }
+
+  function updateHintButton() {
+    hintBtn.classList.toggle("active", state.hintActive);
+    hintBtn.textContent = state.hintActive ? "💡 힌트 켜짐" : "💡 힌트";
+  }
+
+  function loadRound(index) {
+    state.roundIndex = index;
+    state.locked = false;
+    state.firstTryClean = true;
+    state.hintActive = false;
+    state.pastryPop = 0;
+    updateHintButton();
+
+    const r = currentRound();
+    if (!r) return;
+
+    updateHUD();
+    levelChip.textContent = r.levelLabel;
+    roundChip.textContent = `${index + 1} / ${state.rounds.length} 주문`;
+    pastryBadge.textContent = `${r.pastry.emoji} ${r.pastry.name}`;
+
+    feedbackMsg.className = "feedback-msg";
+
+    if (r.mode === "read") {
+      targetDigitalPill.classList.remove("show");
+      orderPrompt.textContent = `${r.pastry.name}이 노릇노릇 구워졌어요! 지금 몇 시일까요?`;
+      feedbackMsg.textContent = "짧은 주황 바늘(시)과 긴 파랑 바늘(분)을 보고 알맞은 카드를 눌러요!";
+      choiceGrid.style.display = "grid";
+      setterPanel.classList.remove("show");
+      setClockTarget(r.hour, r.minute, false);
+
+      const choices = makeChoices(r);
+      choiceGrid.innerHTML = "";
+      choices.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.dataset.hour = String(c.h);
+        btn.dataset.minute = String(c.m);
+        btn.dataset.correct = (c.h === r.hour && c.m === r.minute) ? "1" : "0";
+        btn.innerHTML =
+          `<span class="choice-digital">${formatDigital(c.h, c.m)}</span>` +
+          `<span class="choice-ko">${formatKorean(c.h, c.m)}</span>`;
+        btn.addEventListener("click", () => handleChoiceClick(btn, c.h, c.m));
+        choiceGrid.appendChild(btn);
+      });
+    } else {
+      targetDigitalPill.classList.add("show");
+      targetDigitalTime.textContent = formatDigital(r.hour, r.minute);
+      targetDigitalKo.textContent = formatKorean(r.hour, r.minute);
+      orderPrompt.textContent = `손님 주문! 오븐 시계를 ${formatKorean(r.hour, r.minute)}으로 맞춰 주세요!`;
+      feedbackMsg.textContent = "아래 시·분 버튼(또는 시계 위 터치)으로 바늘을 맞춘 뒤 굽기 버튼을 눌러요!";
+      choiceGrid.style.display = "none";
+      choiceGrid.innerHTML = "";
+      setterPanel.classList.add("show");
+
+      const stepLabel = r.stepMin === 30 ? "30분" : "15분";
+      minMinusBtn.textContent = `-${stepLabel}`;
+      minPlusBtn.textContent = `+${stepLabel}`;
+      state.userHour = r.initHour;
+      state.userMinute = r.initMinute;
+      renderSetterReadout();
+    }
+  }
+
+  function handleSuccess(r) {
+    state.locked = true;
+    state.streak += 1;
+    const bonus = state.firstTryClean ? 20 * Math.min(state.streak, 3) : 0;
+    const gained = 100 + bonus;
+    state.score += gained;
+    if (state.firstTryClean) state.stars += 1;
+    state.bakedEmojis.push(r.pastry.emoji);
+    state.pastryPop = 1;
+    state.ovenGlow = 1;
+
+    try {
+      const prev = Number(localStorage.getItem(STORAGE_BEST) || "0");
+      if (state.score > prev) localStorage.setItem(STORAGE_BEST, String(state.score));
+    } catch (e) {}
+
+    updateHUD();
+    sfx.correct();
+    spawnCelebration(state.clockGeom.cx, state.clockGeom.cy, `+${gained}점 ✨`);
+
+    feedbackMsg.className = "feedback-msg good";
+    feedbackMsg.textContent = `⭕ 정답! ${formatKorean(r.hour, r.minute)}에 따끈한 ${r.pastry.name} 완성!`;
+
+    window.setTimeout(() => {
+      if (state.roundIndex + 1 < state.rounds.length) {
+        loadRound(state.roundIndex + 1);
+      } else {
+        finishGame();
+      }
+    }, 1050);
+  }
+
+  function handleWrong(reason) {
+    state.firstTryClean = false;
+    state.streak = 0;
+    state.shakeTimer = 0.36;
+    sfx.wrong();
+    feedbackMsg.className = "feedback-msg bad";
+    feedbackMsg.textContent = reason;
+  }
+
+  function handleChoiceClick(btn, h, m) {
+    if (state.locked || state.screen !== "playing") return;
+    const r = currentRound();
+    if (!r || r.mode !== "read") return;
+
+    if (h === r.hour && m === r.minute) {
+      btn.classList.add("correct");
+      handleSuccess(r);
+    } else {
+      btn.classList.add("wrong");
+      const tip = h !== r.hour
+        ? "앗! 짧은 주황 바늘이 가리키는 숫자(시)를 다시 살펴볼까요?"
+        : "거의 맞았어요! 긴 파랑 바늘이 가리키는 분(00·15·30·45분)을 확인해 봐요!";
+      handleWrong(tip);
+    }
+  }
+
+  function handleSetterSubmit() {
+    if (state.locked || state.screen !== "playing") return;
+    const r = currentRound();
+    if (!r || r.mode !== "set") return;
+
+    if (state.userHour === r.hour && state.userMinute === r.minute) {
+      handleSuccess(r);
+    } else {
+      const curText = formatKorean(state.userHour, state.userMinute);
+      const tgtText = formatKorean(r.hour, r.minute);
+      handleWrong(`지금은 ${curText}이에요! 목표 시각 ${tgtText}으로 조금만 더 돌려볼까요?`);
+    }
+  }
+
+  function startGame() {
+    state.screen = "playing";
+    state.score = 0;
+    state.stars = 0;
+    state.streak = 0;
+    state.bakedEmojis = [];
+    state.rounds = buildRounds(state.difficulty);
+    startOverlay.classList.remove("show");
+    endOverlay.classList.remove("show");
+    sfx.start();
+    loadRound(0);
+  }
+
+  function finishGame() {
+    state.screen = "complete";
+    sfx.fanfare();
+    const total = state.rounds.length;
+    const starRank = state.stars >= total - 1 ? "⭐⭐⭐" : state.stars >= Math.ceil(total / 2) ? "⭐⭐☆" : "⭐☆☆";
+    endStars.textContent = starRank;
+    bakedTray.textContent = state.bakedEmojis.join(" ");
+    endStats.textContent = `총점 ${state.score}점 · 한 번에 성공 ${state.stars} / ${total}`;
+    endMessage.textContent = state.stars === total
+      ? "와! 단 한 번의 실수도 없이 별빛 시계 빵집 주문을 완벽하게 해냈어요!"
+      : "멋져요! 아날로그 시계와 디지털 시계를 익혀 6개의 별빛 빵을 모두 구워냈어요!";
+    endOverlay.classList.add("show");
+  }
+
+  /* -------------------- Interactive Canvas Touch/Click for Set Mode -------------------- */
+  function handleCanvasPointer(ev) {
+    if (state.screen !== "playing" || state.locked) return;
+    const r = currentRound();
+    if (!r || r.mode !== "set") return;
+
+    const rect = canvas.getBoundingClientRect();
+    const px = ev.clientX - rect.left;
+    const py = ev.clientY - rect.top;
+    const dx = px - state.clockGeom.cx;
+    const dy = py - state.clockGeom.cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 14 || dist > state.clockGeom.r * 1.15) return;
+
+    let angle = Math.atan2(dy, dx) + Math.PI / 2;
+    if (angle < 0) angle += Math.PI * 2;
+
+    if (dist < state.clockGeom.r * 0.62) {
+      // Inner zone adjusts hour
+      const h = Math.round((angle / (Math.PI * 2)) * 12) % 12 || 12;
+      if (h !== state.userHour) {
+        state.userHour = h;
+        sfx.tick();
+        renderSetterReadout();
+      }
+    } else {
+      // Outer zone adjusts minute snapped to stepMin
+      const step = r.stepMin;
+      const rawMin = (angle / (Math.PI * 2)) * 60;
+      const snapped = (Math.round(rawMin / step) * step) % 60;
+      if (snapped !== state.userMinute) {
+        state.userMinute = snapped;
+        sfx.tick();
+        renderSetterReadout();
+      }
+    }
+  }
+
+  canvas.addEventListener("pointerdown", handleCanvasPointer);
+
+  /* -------------------- Wire DOM Events -------------------- */
+  diffGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".diff-btn");
+    if (!btn) return;
+    diffGrid.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    state.difficulty = btn.dataset.diff || "progressive";
+    sfx.tick();
+  });
+
+  startBtn.addEventListener("click", startGame);
+  replayBtn.addEventListener("click", startGame);
+  changeDiffBtn.addEventListener("click", () => {
+    endOverlay.classList.remove("show");
+    startOverlay.classList.add("show");
+    state.screen = "start";
+    sfx.tick();
+  });
+
+  muteBtn.addEventListener("click", () => {
+    sfx.toggleMute();
+    updateMuteUI();
+  });
+
+  hintBtn.addEventListener("click", () => {
+    if (state.screen !== "playing") return;
+    state.hintActive = !state.hintActive;
+    updateHintButton();
+    sfx.hint();
+    const r = currentRound();
+    if (!r) return;
+    if (state.hintActive) {
+      const minDesc = r.minute === 0 ? "12(정시 · 00분)"
+        : r.minute === 15 ? "3(15분)"
+        : r.minute === 30 ? "6(30분)"
+        : "9(45분)";
+      feedbackMsg.className = "feedback-msg";
+      if (r.mode === "read") {
+        feedbackMsg.textContent = `💡 힌트: 짧은 주황 바늘은 ${r.hour} 근처, 긴 파랑 바늘은 숫자 ${minDesc}을 가리켜요!`;
+      } else {
+        feedbackMsg.textContent = `💡 힌트: 짧은 바늘을 ${r.hour}시로, 긴 바늘을 ${minDesc} 위치에 맞춰 보세요!`;
+      }
+    } else {
+      feedbackMsg.textContent = r.mode === "read"
+        ? "시계를 보고 알맞은 디지털 카드를 골라보세요!"
+        : "버튼으로 시·분을 맞춘 뒤 굽기 버튼을 눌러요!";
+    }
+  });
+
+  hourMinusBtn.addEventListener("click", () => {
+    if (state.locked) return;
+    state.userHour = state.userHour === 1 ? 12 : state.userHour - 1;
+    sfx.tick();
+    renderSetterReadout();
+  });
+
+  hourPlusBtn.addEventListener("click", () => {
+    if (state.locked) return;
+    state.userHour = (state.userHour % 12) + 1;
+    sfx.tick();
+    renderSetterReadout();
+  });
+
+  minMinusBtn.addEventListener("click", () => {
+    if (state.locked) return;
+    const r = currentRound();
+    const step = r ? r.stepMin : 15;
+    state.userMinute = (state.userMinute - step + 60) % 60;
+    sfx.tick();
+    renderSetterReadout();
+  });
+
+  minPlusBtn.addEventListener("click", () => {
+    if (state.locked) return;
+    const r = currentRound();
+    const step = r ? r.stepMin : 15;
+    state.userMinute = (state.userMinute + step) % 60;
+    sfx.tick();
+    renderSetterReadout();
+  });
+
+  bakeSubmitBtn.addEventListener("click", handleSetterSubmit);
+
+  /* -------------------- Canvas Drawing Helpers -------------------- */
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(240, Math.floor(rect.width));
+    const h = Math.max(180, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h };
+  }
+
+  function shortestAngleLerp(cur, tgt, t) {
+    let diff = (tgt - cur + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+    return cur + diff * t;
+  }
+
+  function drawStarShape(x, y, rOuter, rInner, points, color, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot || 0);
+    ctx.beginPath();
+    for (let i = 0; i < points * 2; i++) {
+      const r = i % 2 === 0 ? rOuter : rInner;
+      const a = (i * Math.PI) / points - Math.PI / 2;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBakeryBackdrop(w, h, t) {
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+    skyGrad.addColorStop(0, "#0f173b");
+    skyGrad.addColorStop(0.65, "#1f2a64");
+    skyGrad.addColorStop(1, "#352659");
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Twinkling stars
+    for (const s of state.starsBg) {
+      const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      ctx.fillStyle = `rgba(254, 249, 195, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Shooting star occasionally
+    if (!state.shootingStar && Math.random() < 0.004) {
+      state.shootingStar = {
+        x: w * (0.15 + Math.random() * 0.5),
+        y: h * (0.08 + Math.random() * 0.2),
+        vx: 260,
+        vy: 90,
+        life: 0.75
+      };
+    }
+    if (state.shootingStar) {
+      const ss = state.shootingStar;
+      ctx.save();
+      const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - 56, ss.y - 20);
+      grad.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+      grad.addColorStop(1, "rgba(254, 240, 138, 0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(ss.x, ss.y);
+      ctx.lineTo(ss.x - 56, ss.y - 20);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Crescent Moon top-right
+    const mx = w - Math.min(54, w * 0.12);
+    const my = Math.min(46, h * 0.18);
+    ctx.save();
+    ctx.fillStyle = "#fde68a";
+    ctx.shadowColor = "rgba(253, 224, 71, 0.55)";
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(mx, my, 17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#17204d";
+    ctx.beginPath();
+    ctx.arc(mx + 7, my - 4, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Scalloped Bakery Awning at top
+    const stripeW = 34;
+    const awningH = 16;
+    const count = Math.ceil(w / stripeW) + 1;
+    for (let i = 0; i < count; i++) {
+      ctx.fillStyle = i % 2 === 0 ? "#d97706" : "#fef3c7";
+      ctx.beginPath();
+      ctx.rect(i * stripeW, 0, stripeW, awningH * 0.55);
+      ctx.arc(i * stripeW + stripeW / 2, awningH * 0.55, stripeW / 2, 0, Math.PI);
+      ctx.fill();
+    }
+
+    // Warm Wooden Bakery Counter at bottom
+    const counterY = h - 34;
+    const woodGrad = ctx.createLinearGradient(0, counterY, 0, h);
+    woodGrad.addColorStop(0, "#7c2d12");
+    woodGrad.addColorStop(1, "#451a03");
+    ctx.fillStyle = woodGrad;
+    ctx.fillRect(0, counterY, w, 34);
+    ctx.fillStyle = "#b45309";
+    ctx.fillRect(0, counterY, w, 4);
+  }
+
+  function drawOvenAndPastry(w, h, t, clockR) {
+    // Only draw side oven & pastry when canvas is wide enough, else place subtle decorative badges
+    const wide = w >= 430;
+    if (!wide) {
+      // Compact mobile: draw glowing pastry emblem on bottom-right corner above counter
+      const r = currentRound();
+      if (!r) return;
+      const px = w - 42;
+      const py = h - 68 + Math.sin(t * 3.5) * 3 - state.pastryPop * 10;
+      ctx.save();
+      ctx.shadowColor = "rgba(251, 191, 36, 0.45)";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = "rgba(255, 251, 235, 0.94)";
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(px, py, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+      ctx.font = "28px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(r.pastry.emoji, px, py + 2);
+      ctx.restore();
+      return;
+    }
+
+    // Desktop / tablet wide layout: Cozy Starlight Oven on the right
+    const ox = w * 0.78;
+    const oy = h * 0.53;
+    const ow = Math.min(138, w * 0.22);
+    const oh = Math.min(126, h * 0.56);
+
+    ctx.save();
+    // Chimney
+    ctx.fillStyle = "#9a3412";
+    ctx.fillRect(ox - ow * 0.16, oy - oh * 0.74, ow * 0.32, oh * 0.28);
+
+    // Oven dome body
+    ctx.fillStyle = "#c2410c";
+    ctx.strokeStyle = "#fde68a";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(ox - ow / 2, oy - oh / 2, ow, oh, [ow * 0.42, ow * 0.42, 14, 14]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Oven inner hearth glow
+    const flicker = 0.85 + 0.15 * Math.sin(t * 7.2) + state.ovenGlow * 0.3;
+    const innerR = ow * 0.33;
+    const glowGrad = ctx.createRadialGradient(ox, oy + oh * 0.1, 4, ox, oy + oh * 0.1, innerR * 1.4);
+    glowGrad.addColorStop(0, `rgba(254, 240, 138, ${Math.min(1, flicker)})`);
+    glowGrad.addColorStop(0.55, `rgba(249, 115, 22, ${Math.min(0.95, flicker * 0.85)})`);
+    glowGrad.addColorStop(1, "rgba(124, 45, 18, 0.95)");
+    ctx.fillStyle = glowGrad;
+    ctx.beginPath();
+    ctx.arc(ox, oy + oh * 0.12, innerR, Math.PI, 0);
+    ctx.lineTo(ox + innerR, oy + oh * 0.36);
+    ctx.lineTo(ox - innerR, oy + oh * 0.36);
+    ctx.closePath();
+    ctx.fill();
+
+    // Current pastry bouncing inside / above oven tray
+    const r = currentRound();
+    if (r) {
+      const bounce = Math.sin(t * 3.4) * 3.5 - state.pastryPop * 18;
+      ctx.font = `${Math.round(Math.min(44, ow * 0.34))}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(r.pastry.emoji, ox, oy + oh * 0.16 + bounce);
+    }
+
+    // Little decorative star on oven arch
+    drawStarShape(ox, oy - oh * 0.32, 9, 4, 5, "#fef08a", t * 0.6);
+
+    // Steam puffs rising from chimney
+    for (const puff of state.steamPuffs) {
+      ctx.fillStyle = `rgba(255, 251, 235, ${(puff.life / puff.maxLife) * 0.45})`;
+      ctx.beginPath();
+      ctx.arc(ox + puff.dx, oy - oh * 0.78 - puff.dy, puff.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawAnalogClock(cx, cy, radius, t) {
+    const r = currentRound();
+    const shakeX = state.shakeTimer > 0 ? Math.sin(t * 58) * 6 * (state.shakeTimer / 0.36) : 0;
+
+    ctx.save();
+    ctx.translate(cx + shakeX, cy);
+
+    // Outer magical golden halo
+    const haloGrad = ctx.createRadialGradient(0, 0, radius * 0.85, 0, 0, radius * 1.24);
+    haloGrad.addColorStop(0, "rgba(251, 191, 36, 0.38)");
+    haloGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+    ctx.fillStyle = haloGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 1.24, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bezel
+    const bezelGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
+    bezelGrad.addColorStop(0, "#fde68a");
+    bezelGrad.addColorStop(0.5, "#f59e0b");
+    bezelGrad.addColorStop(1, "#b45309");
+    ctx.fillStyle = bezelGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius + 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cream Dial
+    ctx.fillStyle = "#fffdf5";
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle inner starlight ring
+    ctx.strokeStyle = "#fde68a";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.91, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Hint visual highlight (hour sector + 00/15/30/45 minute tags)
+    if (state.hintActive && r) {
+      const targetH = r.mode === "read" ? r.hour : r.hour;
+      const startA = ((targetH % 12) / 12) * Math.PI * 2 - Math.PI / 2 - Math.PI / 12;
+      const endA = startA + Math.PI / 6;
+      ctx.fillStyle = "rgba(249, 115, 22, 0.16)";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius * 0.88, startA, endA);
+      ctx.closePath();
+      ctx.fill();
+
+      const minBadges = [
+        { a: -Math.PI / 2, txt: "00분" },
+        { a: 0, txt: "15분" },
+        { a: Math.PI / 2, txt: "30분" },
+        { a: Math.PI, txt: "45분" }
+      ];
+      ctx.font = `900 ${Math.max(10, Math.round(radius * 0.12))}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const mb of minBadges) {
+        const bx = Math.cos(mb.a) * (radius + 20);
+        const by = Math.sin(mb.a) * (radius + 20);
+        ctx.fillStyle = "#0ea5e9";
+        ctx.beginPath();
+        ctx.roundRect(bx - 19, by - 9, 38, 18, 8);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(mb.txt, bx, by + 0.5);
+      }
+    }
+
+    // 60 Minute Ticks
+    for (let i = 0; i < 60; i++) {
+      const ang = (i / 60) * Math.PI * 2 - Math.PI / 2;
+      const isHour = i % 5 === 0;
+      const r1 = isHour ? radius * 0.84 : radius * 0.89;
+      const r2 = radius * 0.94;
+      ctx.strokeStyle = isHour ? "#b45309" : "#d6d3d1";
+      ctx.lineWidth = isHour ? 3 : 1.3;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      ctx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+      ctx.stroke();
+    }
+
+    // 1-12 Numbers
+    const numFontSize = Math.max(13, Math.round(radius * 0.195));
+    ctx.font = `900 ${numFontSize}px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let n = 1; n <= 12; n++) {
+      const ang = (n / 12) * Math.PI * 2 - Math.PI / 2;
+      const nr = radius * 0.73;
+      const nx = Math.cos(ang) * nr;
+      const ny = Math.sin(ang) * nr;
+      ctx.fillStyle = (n % 3 === 0) ? "#78350f" : "#92400e";
+      ctx.fillText(String(n), nx, ny);
+    }
+
+    // Subtle decorative star at center backdrop
+    drawStarShape(0, 0, radius * 0.18, radius * 0.08, 5, "rgba(251, 191, 36, 0.25)", t * 0.35);
+
+    // Hour Hand (short coral-orange)
+    ctx.save();
+    ctx.rotate(state.displayHourAngle);
+    ctx.strokeStyle = "#ea580c";
+    ctx.lineWidth = Math.max(7, radius * 0.092);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-radius * 0.1, 0);
+    ctx.lineTo(radius * 0.43, 0);
+    ctx.stroke();
+    ctx.strokeStyle = "#fdba74";
+    ctx.lineWidth = Math.max(2.5, radius * 0.03);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(radius * 0.38, 0);
+    ctx.stroke();
+    ctx.restore();
+
+    // Minute Hand (long sky-cyan)
+    ctx.save();
+    ctx.rotate(state.displayMinAngle);
+    ctx.strokeStyle = "#0284c7";
+    ctx.lineWidth = Math.max(5, radius * 0.062);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-radius * 0.12, 0);
+    ctx.lineTo(radius * 0.62, 0);
+    ctx.stroke();
+    ctx.strokeStyle = "#bae6fd";
+    ctx.lineWidth = Math.max(2, radius * 0.02);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(radius * 0.56, 0);
+    ctx.stroke();
+    // Little star tip on minute hand
+    drawStarShape(radius * 0.62, 0, 5.5, 2.5, 5, "#38bdf8", 0);
+    ctx.restore();
+
+    // Center Pin
+    ctx.fillStyle = "#78350f";
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(6.5, radius * 0.08), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(3, radius * 0.036), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function updateAndDrawEffects(dt) {
+    // Steam puffs
+    if (Math.random() < dt * 2.4) {
+      state.steamPuffs.push({
+        dx: (Math.random() - 0.5) * 14,
+        dy: 0,
+        r: 6 + Math.random() * 6,
+        life: 1.5,
+        maxLife: 1.5
+      });
+    }
+    for (let i = state.steamPuffs.length - 1; i >= 0; i--) {
+      const p = state.steamPuffs[i];
+      p.dy += dt * 24;
+      p.dx += Math.sin(p.dy * 0.12) * dt * 8;
+      p.r += dt * 3.5;
+      p.life -= dt;
+      if (p.life <= 0) state.steamPuffs.splice(i, 1);
+    }
+
+    // Shooting star update
+    if (state.shootingStar) {
+      state.shootingStar.x += state.shootingStar.vx * dt;
+      state.shootingStar.y += state.shootingStar.vy * dt;
+      state.shootingStar.life -= dt;
+      if (state.shootingStar.life <= 0) state.shootingStar = null;
+    }
+
+    // Celebration particles
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 240 * dt;
+      p.rot += p.vrot * dt;
+      p.life -= dt;
+      if (p.life <= 0) {
+        state.particles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+      if (p.star) {
+        drawStarShape(p.x, p.y, p.size * 1.25, p.size * 0.55, 5, p.color, p.rot);
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Floating score texts
+    for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = state.floatingTexts[i];
+      ft.y -= 42 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) {
+        state.floatingTexts.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+      ctx.font = '900 22px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      ctx.textAlign = "center";
+      ctx.strokeStyle = "#451a03";
+      ctx.lineWidth = 5;
+      ctx.strokeText(ft.text, ft.x, ft.y);
+      ctx.fillStyle = "#fef08a";
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+  }
+
+  function frame(ts) {
+    const dt = state.lastTime ? Math.min(0.05, (ts - state.lastTime) / 1000) : 0.016;
+    state.lastTime = ts;
+    const t = ts / 1000;
+
+    const { w, h } = resizeCanvas();
+
+    // Smooth clock hand easing
+    const ease = 1 - Math.exp(-11 * dt);
+    state.displayHourAngle = shortestAngleLerp(state.displayHourAngle, state.targetHourAngle, ease);
+    state.displayMinAngle = shortestAngleLerp(state.displayMinAngle, state.targetMinAngle, ease);
+    if (state.pastryPop > 0) state.pastryPop = Math.max(0, state.pastryPop - dt * 1.5);
+    if (state.ovenGlow > 0) state.ovenGlow = Math.max(0, state.ovenGlow - dt * 1.4);
+    if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+
+    // Geometry
+    const wide = w >= 430;
+    const maxR = Math.min((h - 68) * 0.44, wide ? w * 0.25 : w * 0.36);
+    const radius = Math.max(58, Math.min(118, maxR));
+    const cx = wide ? w * 0.36 : w * 0.5;
+    const cy = h * 0.49;
+    state.clockGeom = { cx, cy, r: radius };
+
+    drawBakeryBackdrop(w, h, t);
+    drawOvenAndPastry(w, h, t, radius);
+    drawAnalogClock(cx, cy, radius, t);
+    updateAndDrawEffects(dt);
+
+    window.requestAnimationFrame(frame);
+  }
+
+  /* -------------------- QA Inspection Hook -------------------- */
+  window.__GAME_STATE__ = function() {
+    const r = currentRound();
+    return {
+      screen: state.screen,
+      difficulty: state.difficulty,
+      roundIndex: state.roundIndex,
+      totalRounds: state.rounds.length,
+      mode: r ? r.mode : null,
+      targetHour: r ? r.hour : null,
+      targetMinute: r ? r.minute : null,
+      userHour: state.userHour,
+      userMinute: state.userMinute,
+      score: state.score,
+      stars: state.stars,
+      streak: state.streak,
+      muted: sfx.muted,
+      hintActive: state.hintActive,
+      bakedCount: state.bakedEmojis.length,
+      canvasWidth: canvas.width,
+      canvasHeight: canvas.height
+    };
+  };
+
+  /* -------------------- Boot -------------------- */
+  initStarfield();
+  updateMuteUI();
+  setClockTarget(3, 0, true);
+  window.requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

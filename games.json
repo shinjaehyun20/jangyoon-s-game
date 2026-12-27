@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-28-starlight-clock-bakery",
+    "title": "Starlight Clock Bakery",
+    "title_ko": "별빛 시계 빵집",
+    "description": "별빛 빵집에서 시계 바늘을 맞춰 맛있는 빵을 굽는 초등 1학년 시계 읽기 놀이입니다.",
+    "category": "생활·시간",
+    "collections": [
+      "family"
+    ],
+    "spotlight": true,
+    "created": "2026-12-28",
+    "thumbnail": "2026-12-28-starlight-clock-bakery/thumb.svg",
+    "path": "2026-12-28-starlight-clock-bakery/index.html"
+  },
+  {
     "id": "jangyoon-winter-syllable-train",
     "number": 139,
     "title": "겨울 단어 기차 잇기",
