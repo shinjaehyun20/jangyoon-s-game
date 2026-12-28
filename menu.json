@@ -65,6 +65,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-ten-split-snowball",
+        "title": "🎮 눈송이 10 가르기 눈사람",
+        "path": "jangyoon-ten-split-snowball/index.html"
+      },
+      {
+        "id": "jangyoon-batchim-magnet-fish",
+        "title": "🎮 받침 자석 낚시터",
+        "path": "jangyoon-batchim-magnet-fish/index.html"
+      },
+      {
         "id": "2026-12-28-starlight-clock-bakery",
         "title": "별빛 시계 빵집",
         "path": "2026-12-28-starlight-clock-bakery/index.html"

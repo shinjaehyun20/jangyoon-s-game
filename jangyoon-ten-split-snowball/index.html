@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>눈송이 10 가르기 눈사람</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 55%,#f0fdf4 100%);color:#0f172a}
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:10px 14px 12px;gap:8px}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+  .home-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #60a5fa;color:#1d4ed8;text-decoration:none;font-weight:800;font-size:14px}
+  .title{font-size:18px;font-weight:900;color:#1e3a8a}
+  .hud{display:flex;gap:8px;background:#fff;border:2px solid #bfdbfe;border-radius:16px;padding:8px 12px;flex-shrink:0}
+  .stat{flex:1;text-align:center}
+  .stat-lbl{font-size:11px;font-weight:700;color:#64748b;display:block}
+  .stat-val{font-size:17px;font-weight:900;color:#2563eb}
+  .stage-card{background:#fff;border:3px solid #60a5fa;border-radius:20px;padding:12px 14px;flex-shrink:0;box-shadow:0 4px 12px rgba(37,99,235,.1)}
+  .stage-q{text-align:center;font-size:16px;font-weight:900;color:#1e40af;margin-bottom:8px}
+  .ten-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:290px;margin:0 auto 10px}
+  .cell{height:40px;border-radius:12px;border:2px dashed #93c5fd;background:#f8fafc;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .cell.filled{border-style:solid;border-color:#3b82f6;background:#dbeafe}
+  .cell.added{border-style:solid;border-color:#10b981;background:#d1fae5}
+  .eq-row{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:900;color:#0f172a}
+  .eq-box{min-width:44px;height:40px;border-radius:12px;background:#eff6ff;border:2px solid #3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#1d4ed8}
+  .eq-box.blank{background:#fef3c7;border:3px dashed #f59e0b;color:#b45309}
+  .choices{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+  .num-btn{border-radius:20px;border:3px solid #cbd5e1;background:#fff;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 10px rgba(15,23,42,.06);transition:transform .12s}
+  .num-btn:active{transform:scale(.95)}
+  .num-btn.ok{background:#dcfce7;border-color:#10b981}
+  .num-btn.no{background:#fee2e2;border-color:#ef4444}
+  .num-big{font-size:32px;font-weight:900;color:#1e293b;line-height:1}
+  .num-sub{font-size:13px;font-weight:800;color:#64748b}
+  .msg{text-align:center;font-size:14px;font-weight:800;padding:8px 10px;border-radius:14px;background:#fef9c3;border:2px solid #fde047;color:#854d0e;flex-shrink:0}
+  .footer{display:flex;flex-shrink:0}
+  .btn-reset{width:100%;padding:11px;border:none;border-radius:14px;background:#2563eb;color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:340px;text-align:center;border:3px solid #60a5fa}
+  .modal h2{font-size:23px;color:#1d4ed8;margin-bottom:8px}
+  .modal p{font-size:15px;color:#475569;margin-bottom:16px;line-height:1.5}
+  .modal button{width:100%;padding:13px;border:none;border-radius:16px;background:#2563eb;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="title">⛄ 눈송이 10 가르기</div>
+    <div style="width:74px"></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><span class="stat-lbl">눈사람</span><span class="stat-val" id="qText">1 / 6</span></div>
+    <div class="stat"><span class="stat-lbl">별점</span><span class="stat-val" id="scoreText">0점</span></div>
+    <div class="stat"><span class="stat-lbl">연속 정답</span><span class="stat-val" id="streakText">0연속</span></div>
+  </div>
+  <div class="stage-card">
+    <div class="stage-q" id="stageQ">눈송이 10개를 채우려면 몇 개가 더 필요할까요?</div>
+    <div class="ten-grid" id="tenGrid"></div>
+    <div class="eq-row">
+      <span class="eq-box" id="leftNum">6</span>
+      <span>+</span>
+      <span class="eq-box blank" id="blankNum">?</span>
+      <span>=</span>
+      <span class="eq-box">10</span>
+    </div>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="msg" id="msgBox">빈칸에 들어갈 눈송이 개수를 골라 큰 눈사람을 만들어 보세요!</div>
+  <div class="footer">
+    <button class="btn-reset" id="resetBtn">처음부터 다시 만들기</button>
+  </div>
+</div>
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <h2>⛄ 눈사람 6명 완성!</h2>
+    <p id="winSummary">10 가르기와 모으기를 모두 척척 해냈어요!</p>
+    <button id="replayBtn">다시 놀이하기</button>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  { have: 7, need: 3, opts: [2, 3, 4, 5] },
+  { have: 4, need: 6, opts: [4, 5, 6, 7] },
+  { have: 8, need: 2, opts: [1, 2, 3, 4] },
+  { have: 5, need: 5, opts: [3, 4, 5, 6] },
+  { have: 3, need: 7, opts: [6, 7, 8, 9] },
+  { have: 9, need: 1, opts: [1, 2, 3, 4] }
+];
+let idx = 0, score = 0, streak = 0, locked = false;
+const qText = document.getElementById("qText");
+const scoreText = document.getElementById("scoreText");
+const streakText = document.getElementById("streakText");
+const tenGrid = document.getElementById("tenGrid");
+const leftNum = document.getElementById("leftNum");
+const blankNum = document.getElementById("blankNum");
+const choices = document.getElementById("choices");
+const msgBox = document.getElementById("msgBox");
+const winModal = document.getElementById("winModal");
+const winSummary = document.getElementById("winSummary");
+
+function renderRound(showAdded = false) {
+  const r = ROUNDS[idx];
+  qText.textContent = `${idx + 1} / ${ROUNDS.length}`;
+  scoreText.textContent = `${score}점`;
+  streakText.textContent = `${streak}연속`;
+  leftNum.textContent = r.have;
+  blankNum.textContent = showAdded ? r.need : "?";
+  tenGrid.innerHTML = "";
+  for (let i = 0; i < 10; i++) {
+    const c = document.createElement("div");
+    if (i < r.have) {
+      c.className = "cell filled";
+      c.textContent = "❄️";
+    } else if (showAdded) {
+      c.className = "cell added";
+      c.textContent = "⛄";
+    } else {
+      c.className = "cell";
+      c.textContent = "";
+    }
+    tenGrid.appendChild(c);
+  }
+  if (showAdded) return;
+  choices.innerHTML = "";
+  r.opts.forEach((n) => {
+    const btn = document.createElement("button");
+    btn.className = "num-btn";
+    btn.innerHTML = `<span class="num-big">${n}</span><span class="num-sub">눈송이 ${n}개</span>`;
+    btn.addEventListener("click", () => pick(n, btn));
+    choices.appendChild(btn);
+  });
+}
+
+function pick(n, btn) {
+  if (locked) return;
+  const r = ROUNDS[idx];
+  if (n === r.need) {
+    locked = true;
+    btn.classList.add("ok");
+    score += 20;
+    streak += 1;
+    renderRound(true);
+    msgBox.textContent = `정답이에요! ${r.have} + ${r.need} = 10, 멋진 눈사람이 완성됐어요!`;
+    setTimeout(() => {
+      idx += 1;
+      locked = false;
+      if (idx >= ROUNDS.length) {
+        winSummary.textContent = `총 ${score}점으로 10 가르기 눈사람 6명을 모두 완성했어요!`;
+        winModal.classList.add("show");
+      } else {
+        msgBox.textContent = "다음 눈사람도 눈송이 10개를 맞춰 주세요!";
+        renderRound(false);
+      }
+    }, 800);
+  } else {
+    btn.classList.add("no");
+    streak = 0;
+    streakText.textContent = "0연속";
+    msgBox.textContent = `아쉬워요! 빈 점선 칸이 모두 몇 칸인지 하나씩 세어 볼까요?`;
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+
+function resetGame() {
+  idx = 0; score = 0; streak = 0; locked = false;
+  winModal.classList.remove("show");
+  msgBox.textContent = "빈칸에 들어갈 눈송이 개수를 골라 큰 눈사람을 만들어 보세요!";
+  renderRound(false);
+}
+
+document.getElementById("resetBtn").addEventListener("click", resetGame);
+document.getElementById("replayBtn").addEventListener("click", resetGame);
+renderRound(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>받침 자석 낚시터</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#ccfbf1 0%,#ecfeff 55%,#fef9c3 100%);color:#0f172a}
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:10px 14px 12px;gap:8px}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+  .home-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#fff;border:2px solid #14b8a6;color:#0f766e;text-decoration:none;font-weight:800;font-size:14px}
+  .title{font-size:18px;font-weight:900;color:#115e59}
+  .hud{display:flex;gap:8px;background:#fff;border:2px solid #99f6e4;border-radius:16px;padding:8px 12px;flex-shrink:0}
+  .stat{flex:1;text-align:center}
+  .stat-lbl{font-size:11px;font-weight:700;color:#64748b;display:block}
+  .stat-val{font-size:17px;font-weight:900;color:#0d9488}
+  .word-card{background:#fff;border:3px solid #14b8a6;border-radius:20px;padding:14px;text-align:center;flex-shrink:0;box-shadow:0 4px 12px rgba(13,148,136,.1)}
+  .emoji-big{font-size:48px;line-height:1.1;margin-bottom:4px}
+  .hint-txt{font-size:14px;font-weight:800;color:#0f766e;margin-bottom:8px}
+  .word-slots{display:inline-flex;align-items:center;gap:8px}
+  .syl{min-width:58px;height:62px;border-radius:16px;background:#f0fdfa;border:2px solid #5eead4;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#0f172a;padding:0 10px}
+  .syl.target{background:#fffbeb;border:3px dashed #f59e0b;color:#b45309}
+  .syl.solved{background:#dcfce7;border:3px solid #10b981;color:#065f46}
+  .pond{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+  .fish-btn{border-radius:22px;border:3px solid #99f6e4;background:#fff;padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 10px rgba(15,23,42,.06);transition:transform .12s}
+  .fish-btn:active{transform:scale(.95)}
+  .fish-btn.ok{background:#dcfce7;border-color:#10b981}
+  .fish-btn.no{background:#fee2e2;border-color:#ef4444}
+  .fish-icon{font-size:28px;line-height:1}
+  .fish-jamo{font-size:30px;font-weight:900;color:#0f172a;line-height:1.1}
+  .fish-lbl{font-size:12px;font-weight:800;color:#64748b}
+  .msg{text-align:center;font-size:14px;font-weight:800;padding:8px 10px;border-radius:14px;background:#fef9c3;border:2px solid #fde047;color:#854d0e;flex-shrink:0}
+  .footer{display:flex;flex-shrink:0}
+  .btn-reset{width:100%;padding:11px;border:none;border-radius:14px;background:#0d9488;color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:340px;text-align:center;border:3px solid #14b8a6}
+  .modal h2{font-size:23px;color:#0f766e;margin-bottom:8px}
+  .modal p{font-size:15px;color:#475569;margin-bottom:16px;line-height:1.5}
+  .modal button{width:100%;padding:13px;border:none;border-radius:16px;background:#0d9488;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home-btn" href="../index.html">🏠 홈으로</a>
+    <div class="title">🎣 받침 자석 낚시터</div>
+    <div style="width:74px"></div>
+  </div>
+  <div class="hud">
+    <div class="stat"><span class="stat-lbl">낚은 낱말</span><span class="stat-val" id="qText">1 / 6</span></div>
+    <div class="stat"><span class="stat-lbl">별점</span><span class="stat-val" id="scoreText">0점</span></div>
+    <div class="stat"><span class="stat-lbl">연속 정답</span><span class="stat-val" id="streakText">0연속</span></div>
+  </div>
+  <div class="word-card">
+    <div class="emoji-big" id="emojiBox">🐻</div>
+    <div class="hint-txt" id="hintTxt">숲속에 사는 커다란 동물</div>
+    <div class="word-slots" id="wordSlots"></div>
+  </div>
+  <div class="pond" id="pond"></div>
+  <div class="msg" id="msgBox">빈 받침 자리에 알맞은 자석 물고기를 낚아 올려 보세요!</div>
+  <div class="footer">
+    <button class="btn-reset" id="resetBtn">처음부터 다시 낚기</button>
+  </div>
+</div>
+<div class="overlay" id="winModal">
+  <div class="modal">
+    <h2>🎣 받침 물고기 6마리 성공!</h2>
+    <p id="winSummary">ㄱ, ㄴ, ㄹ, ㅁ, ㅂ, ㅇ 받침을 모두 정확하게 낚았어요!</p>
+    <button id="replayBtn">다시 낚시하기</button>
+  </div>
+</div>
+<script>
+const ITEMS = [
+  { emoji: "🐻", hint: "숲속에 사는 듬직한 동물", prefix: "", base: "고", answer: "ㅁ", full: "곰", opts: ["ㄱ", "ㄴ", "ㅁ", "ㅇ"] },
+  { emoji: "🌙", hint: "밤하늘에 환하게 떠요", prefix: "", base: "다", answer: "ㄹ", full: "달", opts: ["ㄴ", "ㄹ", "ㅂ", "ㅇ"] },
+  { emoji: "🍉", hint: "여름에 먹는 초록빛 큰 과일", prefix: "수", base: "바", answer: "ㄱ", full: "박", opts: ["ㄱ", "ㄹ", "ㅁ", "ㅂ"] },
+  { emoji: "🏠", hint: "우리 가족이 함께 사는 곳", prefix: "", base: "지", answer: "ㅂ", full: "집", opts: ["ㄱ", "ㄴ", "ㅂ", "ㅇ"] },
+  { emoji: "👀", hint: "세상을 바라보는 얼굴 기관", prefix: "", base: "누", answer: "ㄴ", full: "눈", opts: ["ㄴ", "ㄹ", "ㅁ", "ㅂ"] },
+  { emoji: "⚽", hint: "발로 차며 노는 동그란 놀이 도구", prefix: "", base: "고", answer: "ㅇ", full: "공", opts: ["ㄱ", "ㄹ", "ㅁ", "ㅇ"] }
+];
+const NAMES = { "ㄱ": "기역 받침", "ㄴ": "니은 받침", "ㄹ": "리을 받침", "ㅁ": "미음 받침", "ㅂ": "비읍 받침", "ㅇ": "이응 받침" };
+let idx = 0, score = 0, streak = 0, locked = false;
+const qText = document.getElementById("qText");
+const scoreText = document.getElementById("scoreText");
+const streakText = document.getElementById("streakText");
+const emojiBox = document.getElementById("emojiBox");
+const hintTxt = document.getElementById("hintTxt");
+const wordSlots = document.getElementById("wordSlots");
+const pond = document.getElementById("pond");
+const msgBox = document.getElementById("msgBox");
+const winModal = document.getElementById("winModal");
+const winSummary = document.getElementById("winSummary");
+
+function renderItem(solved = false) {
+  const it = ITEMS[idx];
+  qText.textContent = `${idx + 1} / ${ITEMS.length}`;
+  scoreText.textContent = `${score}점`;
+  streakText.textContent = `${streak}연속`;
+  emojiBox.textContent = it.emoji;
+  hintTxt.textContent = it.hint;
+  wordSlots.innerHTML = "";
+  if (it.prefix) {
+    const p = document.createElement("div");
+    p.className = "syl";
+    p.textContent = it.prefix;
+    wordSlots.appendChild(p);
+  }
+  const t = document.createElement("div");
+  t.className = solved ? "syl solved" : "syl target";
+  t.textContent = solved ? it.full : `${it.base} + ?`;
+  wordSlots.appendChild(t);
+  if (solved) return;
+  pond.innerHTML = "";
+  it.opts.forEach((jamo) => {
+    const btn = document.createElement("button");
+    btn.className = "fish-btn";
+    btn.innerHTML = `<span class="fish-icon">🐟</span><span class="fish-jamo">${jamo}</span><span class="fish-lbl">${NAMES[jamo]}</span>`;
+    btn.addEventListener("click", () => catchFish(jamo, btn));
+    pond.appendChild(btn);
+  });
+}
+
+function catchFish(jamo, btn) {
+  if (locked) return;
+  const it = ITEMS[idx];
+  if (jamo === it.answer) {
+    locked = true;
+    btn.classList.add("ok");
+    score += 20;
+    streak += 1;
+    renderItem(true);
+    msgBox.textContent = `척척 낚았어요! '${it.prefix}${it.full}' 완성!`;
+    setTimeout(() => {
+      idx += 1;
+      locked = false;
+      if (idx >= ITEMS.length) {
+        winSummary.textContent = `총 ${score}점으로 받침 자석 물고기 6마리를 모두 낚았어요!`;
+        winModal.classList.add("show");
+      } else {
+        msgBox.textContent = "다음 그림에 어울리는 받침 물고기를 찾아 주세요!";
+        renderItem(false);
+      }
+    }, 800);
+  } else {
+    btn.classList.add("no");
+    streak = 0;
+    streakText.textContent = "0연속";
+    msgBox.textContent = `살짝 달라요! 낱말을 소리 내어 읽어 보고 끝소리를 들어 볼까요?`;
+    setTimeout(() => btn.classList.remove("no"), 450);
+  }
+}
+
+function resetGame() {
+  idx = 0; score = 0; streak = 0; locked = false;
+  winModal.classList.remove("show");
+  msgBox.textContent = "빈 받침 자리에 알맞은 자석 물고기를 낚아 올려 보세요!";
+  renderItem(false);
+}
+
+document.getElementById("resetBtn").addEventListener("click", resetGame);
+document.getElementById("replayBtn").addEventListener("click", resetGame);
+renderItem(false);
+</script>
+</body>
+</html>

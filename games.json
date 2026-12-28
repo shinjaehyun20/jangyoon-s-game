@@ -1,5 +1,51 @@
 [
   {
+    "id": "jangyoon-batchim-magnet-fish",
+    "number": 142,
+    "title": "받침 자석 낚시터",
+    "category": "한글·받침",
+    "learning_goal": "그림과 힌트를 보고 알맞은 받침(ㄱ·ㄴ·ㄹ·ㅁ·ㅂ·ㅇ) 물고기를 낚으며 초1 한글 받침 구별 능력을 키워요.",
+    "description": "곰·달·수박·집·눈·공 6개 그림 낱말의 빈 받침 자리에 어울리는 자석 물고기를 낚아 올리는 한글 놀이입니다.",
+    "entry_html": "jangyoon-batchim-magnet-fish/index.html",
+    "thumb_svg": "jangyoon-batchim-magnet-fish/thumb.svg",
+    "added_date": "2026-12-29",
+    "tags": [
+      "한글",
+      "받침",
+      "어휘",
+      "초1"
+    ],
+    "path": "jangyoon-batchim-magnet-fish/index.html",
+    "thumb": "jangyoon-batchim-magnet-fish/thumb.svg",
+    "thumbnail": "jangyoon-batchim-magnet-fish/thumb.svg",
+    "date": "2026-12-29",
+    "created": "2026-12-29",
+    "title_ko": "🎮 받침 자석 낚시터"
+  },
+  {
+    "id": "jangyoon-ten-split-snowball",
+    "number": 141,
+    "title": "눈송이 10 가르기 눈사람",
+    "category": "수·연산",
+    "learning_goal": "두 수의 합이 10이 되도록 모자란 눈송이 개수를 고르며 초1 핵심 연산인 10 모으기와 가르기 감각을 길러요.",
+    "description": "10칸 눈송이 판에서 비어 있는 칸에 알맞은 수를 골라 겨울 눈사람 6명을 완성하는 덧셈 가르기 놀이입니다.",
+    "entry_html": "jangyoon-ten-split-snowball/index.html",
+    "thumb_svg": "jangyoon-ten-split-snowball/thumb.svg",
+    "added_date": "2026-12-29",
+    "tags": [
+      "10가르기",
+      "덧셈",
+      "수연산",
+      "초1"
+    ],
+    "path": "jangyoon-ten-split-snowball/index.html",
+    "thumb": "jangyoon-ten-split-snowball/thumb.svg",
+    "thumbnail": "jangyoon-ten-split-snowball/thumb.svg",
+    "date": "2026-12-29",
+    "created": "2026-12-29",
+    "title_ko": "🎮 눈송이 10 가르기 눈사람"
+  },
+  {
     "id": "cozy-3d-maze-maker",
     "title": "Meadow Drift — Cozy 3D Maze",
     "title_ko": "아기자기 3D 미로 드라이브 (Meadow Drift)",

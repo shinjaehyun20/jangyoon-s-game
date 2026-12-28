@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg1)"/>
+  <circle cx="210" cy="175" r="64" fill="#ffffff" stroke="#3b82f6" stroke-width="8"/>
+  <circle cx="210" cy="96" r="42" fill="#ffffff" stroke="#3b82f6" stroke-width="8"/>
+  <circle cx="198" cy="88" r="5" fill="#1e293b"/>
+  <circle cx="222" cy="88" r="5" fill="#1e293b"/>
+  <polygon points="210,96 234,102 210,108" fill="#f97316"/>
+  <rect x="315" y="92" width="235" height="122" rx="22" fill="#ffffff" stroke="#60a5fa" stroke-width="6"/>
+  <text x="432" y="168" font-size="48" font-weight="900" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">7 + ? = 10</text>
+  <text x="320" y="314" font-size="30" font-weight="900" fill="#1e3a8a" text-anchor="middle" font-family="sans-serif">눈송이 10 가르기 눈사람</text>
+</svg>

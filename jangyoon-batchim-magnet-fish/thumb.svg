@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <ellipse cx="320" cy="185" rx="220" ry="95" fill="#99f6e4" stroke="#14b8a6" stroke-width="8"/>
+  <rect x="195" y="128" width="96" height="96" rx="22" fill="#ffffff" stroke="#0d9488" stroke-width="6"/>
+  <text x="243" y="192" font-size="48" font-weight="900" fill="#0f766e" text-anchor="middle" font-family="sans-serif">곰</text>
+  <rect x="349" y="128" width="96" height="96" rx="22" fill="#fffbeb" stroke="#f59e0b" stroke-width="6"/>
+  <text x="397" y="192" font-size="48" font-weight="900" fill="#b45309" text-anchor="middle" font-family="sans-serif">ㅁ</text>
+  <text x="320" y="318" font-size="30" font-weight="900" fill="#115e59" text-anchor="middle" font-family="sans-serif">받침 자석 낚시터</text>
+</svg>
