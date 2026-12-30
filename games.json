@@ -1,5 +1,51 @@
 [
   {
+    "id": "jangyoon-antonym-seesaw-park",
+    "number": 144,
+    "title": "반대말 시소 놀이터",
+    "category": "한글·어휘",
+    "learning_goal": "'크다-작다', '높다-낮다', '뜨겁다-차갑다', '빠르다-느리다', '밝다-어둡다', '무겁다-가볍다' 6쌍의 반대말을 짝지으며 초1 어휘력을 키워요.",
+    "description": "시소 왼쪽에 앉은 낱말 친구를 보고 오른쪽에 앉을 알맞은 반대말 카드를 골라 시소 균형을 맞추는 한글 어휘 놀이입니다.",
+    "entry_html": "jangyoon-antonym-seesaw-park/index.html",
+    "thumb_svg": "jangyoon-antonym-seesaw-park/thumb.svg",
+    "added_date": "2026-12-30",
+    "tags": [
+      "한글",
+      "반대말",
+      "어휘",
+      "초1"
+    ],
+    "path": "jangyoon-antonym-seesaw-park/index.html",
+    "thumb": "jangyoon-antonym-seesaw-park/thumb.svg",
+    "thumbnail": "jangyoon-antonym-seesaw-park/thumb.svg",
+    "date": "2026-12-30",
+    "created": "2026-12-30",
+    "title_ko": "🎮 반대말 시소 놀이터"
+  },
+  {
+    "id": "jangyoon-clock-half-bakery",
+    "number": 143,
+    "title": "시계 빵집 30분 굽기",
+    "category": "시간·시계",
+    "learning_goal": "짧은 바늘과 긴 바늘이 6에 놓인 '몇 시 30분' 시계를 읽고, 주문 시각에 맞춰 빵 6개를 구워 내며 초1 시계 읽기 감각을 길러요.",
+    "description": "아날로그 시계 바늘을 보고 1시 30분·3시 30분·6시 30분·8시 30분·10시 30분·12시 30분 6개 시각을 맞혀 빵집 오븐을 완성하는 시간 놀이입니다.",
+    "entry_html": "jangyoon-clock-half-bakery/index.html",
+    "thumb_svg": "jangyoon-clock-half-bakery/thumb.svg",
+    "added_date": "2026-12-30",
+    "tags": [
+      "시계",
+      "30분",
+      "시간읽기",
+      "초1"
+    ],
+    "path": "jangyoon-clock-half-bakery/index.html",
+    "thumb": "jangyoon-clock-half-bakery/thumb.svg",
+    "thumbnail": "jangyoon-clock-half-bakery/thumb.svg",
+    "date": "2026-12-30",
+    "created": "2026-12-30",
+    "title_ko": "🎮 시계 빵집 30분 굽기"
+  },
+  {
     "id": "jangyoon-batchim-magnet-fish",
     "number": 142,
     "title": "받침 자석 낚시터",

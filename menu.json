@@ -65,6 +65,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-clock-half-bakery",
+        "title": "🎮 시계 빵집 30분 굽기",
+        "path": "jangyoon-clock-half-bakery/index.html"
+      },
+      {
+        "id": "jangyoon-antonym-seesaw-park",
+        "title": "🎮 반대말 시소 놀이터",
+        "path": "jangyoon-antonym-seesaw-park/index.html"
+      },
+      {
         "id": "jangyoon-ten-split-snowball",
         "title": "🎮 눈송이 10 가르기 눈사람",
         "path": "jangyoon-ten-split-snowball/index.html"

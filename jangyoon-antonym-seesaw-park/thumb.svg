@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6F8FF"/>
+      <stop offset="100%" stop-color="#C8F0E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg2)"/>
+  <polygon points="320,210 278,295 362,295" fill="#0F766E"/>
+  <rect x="95" y="196" width="450" height="18" rx="9" fill="#F59E0B"/>
+  <rect x="112" y="102" width="150" height="86" rx="20" fill="#E0F2FE" stroke="#0284C7" stroke-width="6"/>
+  <text x="187" y="156" text-anchor="middle" font-size="34" font-weight="900" fill="#0C4A6E" font-family="sans-serif">크다</text>
+  <rect x="378" y="102" width="150" height="86" rx="20" fill="#DCFCE7" stroke="#16A34A" stroke-width="6"/>
+  <text x="453" y="156" text-anchor="middle" font-size="34" font-weight="900" fill="#14532D" font-family="sans-serif">작다</text>
+  <text x="320" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#0F5A54" font-family="sans-serif">반대말 시소 놀이터</text>
+</svg>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>반대말 시소 놀이터</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#E8F7FF 0%,#D1F2EB 100%);color:#163B3A}
+.app{width:100%;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.home{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFF;border:2px solid #48B2A6;color:#14524C;font-weight:800;font-size:14px;text-decoration:none}
+.title{font-size:18px;font-weight:900;color:#0F5A54;text-align:center;flex:1}
+.prog{background:#FFF;border:2px solid #48B2A6;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;color:#0F6B62}
+.stage{flex:1 1 auto;min-height:0;background:#FFFFFF;border:3px solid #76CFC4;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px;box-shadow:0 8px 20px rgba(15,90,84,.12)}
+.prompt{font-size:17px;font-weight:800;color:#14524C;text-align:center;word-break:keep-all}
+.seesaw-box{width:100%;height:150px;position:relative;display:flex;align-items:center;justify-content:center}
+.beam{width:86%;height:14px;background:#F59E0B;border-radius:10px;position:relative;transition:transform .35s ease;transform:rotate(-11deg)}
+.beam.level{transform:rotate(0deg)}
+.seat{position:absolute;bottom:18px;width:112px;min-height:72px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;padding:6px}
+.seat.left{left:4px;background:#E0F2FE;border:3px solid #0284C7;color:#0C4A6E}
+.seat.right{right:4px;background:#FEF3C7;border:3px dashed #D97706;color:#92400E}
+.seat.right.filled{background:#DCFCE7;border:3px solid #16A34A;color:#14532D}
+.seat .ico{font-size:26px;line-height:1.1}
+.seat .wd{font-size:20px;margin-top:2px}
+.pivot{position:absolute;bottom:14px;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:44px solid #0F766E}
+.fb{min-height:24px;font-size:16px;font-weight:800;color:#0F766E;text-align:center}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;flex:0 0 auto}
+.btn{min-height:64px;border:3px solid #38A39B;background:#FFF;border-radius:18px;font-size:19px;font-weight:900;color:#114B46;cursor:pointer;box-shadow:0 4px 0 #38A39B;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #38A39B}
+.btn.ok{background:#DCFCE7;border-color:#22C55E;color:#14532D;box-shadow:0 4px 0 #22C55E}
+.btn.no{background:#FEE2E2;border-color:#EF4444;color:#7F1D1D;box-shadow:0 4px 0 #EF4444}
+.stars{display:flex;justify-content:center;gap:8px;flex:0 0 auto}
+.star{width:32px;height:32px;border-radius:50%;background:#E2F4F1;border:2px solid #99DDD4;display:flex;align-items:center;justify-content:center;font-size:17px}
+.star.on{background:#FDE68A;border-color:#D97706}
+.overlay{position:fixed;inset:0;background:rgba(15,65,60,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFF;border:4px solid #38A39B;border-radius:28px;padding:24px 20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-size:24px;color:#0F5A54}
+.modal p{font-size:16px;font-weight:700;color:#1E4E4A;line-height:1.5;word-break:keep-all}
+.retry{padding:14px;border-radius:16px;border:none;background:#0F766E;color:#FFF;font-size:18px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home" href="../index.html">🏠 홈</a>
+    <div class="title">반대말 시소 놀이터</div>
+    <div class="prog" id="prog">1 / 6</div>
+  </div>
+  <div class="stage">
+    <div class="prompt" id="prompt">왼쪽 낱말과 반대되는 말을 시소 오른쪽에 태워요!</div>
+    <div class="seesaw-box">
+      <div class="beam" id="beam">
+        <div class="seat left"><div class="ico" id="lIco">🐘</div><div class="wd" id="lWd">크다</div></div>
+        <div class="seat right" id="rSeat"><div class="ico" id="rIco">❓</div><div class="wd" id="rWd">?</div></div>
+      </div>
+      <div class="pivot"></div>
+    </div>
+    <div class="fb" id="fb">반대말을 고르면 시소가 반듯하게 균형을 잡아요!</div>
+  </div>
+  <div class="stars" id="stars"></div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🎉 반대말 박사 성공!</h2>
+    <p id="resText">반대말 6쌍으로 시소 균형을 모두 맞췄어요!</p>
+    <button class="retry" id="retryBtn">다시 놀기</button>
+    <a class="home" style="justify-content:center" href="../index.html">🏠 게임 목록으로</a>
+  </div>
+</div>
+<script>
+const PAIRS=[
+  {l:'크다',li:'🐘',r:'작다',ri:'🐜',d:['길다','높다']},
+  {l:'높다',li:'🏔️',r:'낮다',ri:'🌱',d:['멀다','빠르다']},
+  {l:'뜨겁다',li:'🔥',r:'차갑다',ri:'🧊',d:['밝다','달다']},
+  {l:'빠르다',li:'🐆',r:'느리다',ri:'🐢',d:['무겁다','넓다']},
+  {l:'밝다',li:'☀️',r:'어둡다',ri:'🌙',d:['작다','차갑다']},
+  {l:'무겁다',li:'🪨',r:'가볍다',ri:'🪶',d:['느리다','낮다']}
+];
+let idx=0,locked=false,tries=0;
+const beam=document.getElementById('beam');
+const lIco=document.getElementById('lIco'),lWd=document.getElementById('lWd');
+const rSeat=document.getElementById('rSeat'),rIco=document.getElementById('rIco'),rWd=document.getElementById('rWd');
+const fb=document.getElementById('fb'),prog=document.getElementById('prog');
+const choices=document.getElementById('choices'),stars=document.getElementById('stars');
+const overlay=document.getElementById('overlay');
+
+function tone(ok){
+  try{
+    const c=new(window.AudioContext||window.webkitAudioContext)();
+    const o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.frequency.value=ok?587:220;o.type=ok?'triangle':'sine';
+    g.gain.setValueAtTime(0.14,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.2);
+    o.start();o.stop(c.currentTime+0.2);
+  }catch(e){}
+}
+
+function drawStars(){
+  stars.innerHTML=PAIRS.map((_,i)=>`<div class="star ${i<idx?'on':''}">${i<idx?'⭐':'·'}</div>`).join('');
+}
+
+function load(){
+  locked=false;
+  const p=PAIRS[idx];
+  prog.textContent=`${idx+1} / ${PAIRS.length}`;
+  lIco.textContent=p.li;lWd.textContent=p.l;
+  rIco.textContent='❓';rWd.textContent='?';
+  rSeat.classList.remove('filled');
+  beam.classList.remove('level');
+  fb.textContent=`'${p.l}'의 반대말을 골라 보세요!`;
+  drawStars();
+  const opts=[p.r,...p.d].sort(()=>Math.random()-0.5);
+  choices.innerHTML='';
+  opts.forEach(w=>{
+    const b=document.createElement('button');
+    b.className='btn';b.textContent=w;
+    b.onclick=()=>{
+      if(locked)return;
+      tries++;
+      if(w===p.r){
+        locked=true;b.classList.add('ok');tone(true);
+        rIco.textContent=p.ri;rWd.textContent=p.r;
+        rSeat.classList.add('filled');beam.classList.add('level');
+        fb.textContent=`딩동댕! '${p.l}'의 반대말은 '${p.r}'예요!`;
+        setTimeout(()=>{
+          idx++;
+          if(idx>=PAIRS.length){
+            drawStars();
+            document.getElementById('resText').textContent=`총 ${tries}번 만에 반대말 6쌍을 모두 맞혔어요!`;
+            overlay.classList.add('show');
+          }else{load();}
+        },750);
+      }else{
+        b.classList.add('no');tone(false);
+        fb.textContent=`'${p.l}'와 반대되는 느낌의 낱말을 다시 골라 봐요!`;
+      }
+    };
+    choices.appendChild(b);
+  });
+}
+
+document.getElementById('retryBtn').onclick=()=>{idx=0;tries=0;overlay.classList.remove('show');load();};
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>시계 빵집 30분 굽기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#FFF8EB 0%,#FFE8C2 100%);color:#3D2614}
+.app{width:100%;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.home{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFF;border:2px solid #E2A76F;color:#5A3418;font-weight:800;font-size:14px;text-decoration:none}
+.title{font-size:18px;font-weight:900;color:#7A3B12;text-align:center;flex:1}
+.prog{background:#FFF;border:2px solid #E2A76F;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;color:#A44D12}
+.stage{flex:1 1 auto;min-height:0;background:#FFFDF8;border:3px solid #E9B982;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px;box-shadow:0 8px 20px rgba(122,59,18,.12)}
+.order{background:#FFF2D6;border:2px dashed #E09A48;border-radius:16px;padding:8px 16px;font-size:16px;font-weight:800;color:#6E3810;text-align:center;word-break:keep-all}
+.clock-wrap{width:min(46vw,200px);height:min(46vw,200px);display:flex;align-items:center;justify-content:center}
+svg.clock{width:100%;height:100%}
+.feedback{min-height:26px;font-size:16px;font-weight:800;color:#B85312;text-align:center}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;flex:0 0 auto}
+.btn{min-height:60px;border:3px solid #D9924A;background:#FFF;border-radius:18px;font-size:18px;font-weight:900;color:#4B280F;cursor:pointer;box-shadow:0 4px 0 #D9924A;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #D9924A}
+.btn.ok{background:#DCFCE7;border-color:#22C55E;color:#14532D;box-shadow:0 4px 0 #22C55E}
+.btn.no{background:#FEE2E2;border-color:#EF4444;color:#7F1D1D;box-shadow:0 4px 0 #EF4444}
+.tray{display:flex;justify-content:center;gap:8px;flex:0 0 auto;padding:4px 0}
+.bun{width:34px;height:34px;border-radius:50%;background:#F3E5D0;border:2px solid #D8B994;display:flex;align-items:center;justify-content:center;font-size:18px}
+.bun.done{background:#FDE68A;border-color:#D97706}
+.overlay{position:fixed;inset:0;background:rgba(61,38,20,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFDF8;border:4px solid #E59D4B;border-radius:28px;padding:24px 20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-size:24px;color:#8A3D0E}
+.modal p{font-size:16px;font-weight:700;color:#5D3A1A;line-height:1.5;word-break:keep-all}
+.retry{padding:14px;border-radius:16px;border:none;background:#EA7A26;color:#FFF;font-size:18px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home" href="../index.html">🏠 홈</a>
+    <div class="title">시계 빵집 30분 굽기</div>
+    <div class="prog" id="prog">1 / 6</div>
+  </div>
+  <div class="stage">
+    <div class="order" id="order">시계가 가리키는 시각을 맞춰 빵을 구워요!</div>
+    <div class="clock-wrap">
+      <svg class="clock" viewBox="0 0 200 200" id="clockSvg" aria-label="아날로그 시계"></svg>
+    </div>
+    <div class="feedback" id="feedback">짧은 바늘과 긴 바늘(6)을 잘 살펴보세요!</div>
+  </div>
+  <div class="tray" id="tray"></div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🥐 빵 6개 굽기 완성!</h2>
+    <p id="resultText">몇 시 30분 시계를 모두 정확하게 읽었어요!</p>
+    <button class="retry" id="retryBtn">다시 굽기</button>
+    <a class="home" style="justify-content:center" href="../index.html">🏠 게임 목록으로</a>
+  </div>
+</div>
+<script>
+const ROUNDS=[
+  {h:1,bread:'🥐',name:'크루아상',opts:[1,2,7]},
+  {h:3,bread:'🍞',name:'식빵',opts:[3,4,9]},
+  {h:6,bread:'🥨',name:'프레첼',opts:[5,6,12]},
+  {h:8,bread:'🧁',name:'컵케이크',opts:[7,8,2]},
+  {h:10,bread:'🍩',name:'도넛',opts:[9,10,4]},
+  {h:12,bread:'🍰',name:'딸기케이크',opts:[11,12,6]}
+];
+let idx=0,locked=false,tries=0;
+const svg=document.getElementById('clockSvg');
+const orderEl=document.getElementById('order');
+const fbEl=document.getElementById('feedback');
+const progEl=document.getElementById('prog');
+const choicesEl=document.getElementById('choices');
+const trayEl=document.getElementById('tray');
+const overlay=document.getElementById('overlay');
+
+function beep(ok){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.frequency.value=ok?660:240;o.type=ok?'triangle':'sine';
+    g.gain.setValueAtTime(0.15,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.22);
+    o.start();o.stop(ctx.currentTime+0.22);
+  }catch(e){}
+}
+
+function drawClock(hour){
+  let html='<circle cx="100" cy="100" r="92" fill="#FFF" stroke="#C87528" stroke-width="8"/>';
+  for(let n=1;n<=12;n++){
+    const ang=(n*30-90)*Math.PI/180;
+    const x=100+72*Math.cos(ang),y=100+72*Math.sin(ang);
+    html+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="900" fill="${n===6?'#D9531E':'#4B280F'}">${n}</text>`;
+  }
+  const hDeg=((hour%12)+0.5)*30-90;
+  const hRad=hDeg*Math.PI/180;
+  const hx=100+44*Math.cos(hRad),hy=100+44*Math.sin(hRad);
+  html+=`<line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="#3D2614" stroke-width="8" stroke-linecap="round"/>`;
+  html+=`<line x1="100" y1="100" x2="100" y2="164" stroke="#E05A2B" stroke-width="5" stroke-linecap="round"/>`;
+  html+='<circle cx="100" cy="100" r="7" fill="#C87528"/>';
+  svg.innerHTML=html;
+}
+
+function renderTray(){
+  trayEl.innerHTML=ROUNDS.map((r,i)=>`<div class="bun ${i<idx?'done':''}">${i<idx?r.bread:'•'}</div>`).join('');
+}
+
+function loadRound(){
+  locked=false;
+  const r=ROUNDS[idx];
+  progEl.textContent=`${idx+1} / ${ROUNDS.length}`;
+  orderEl.textContent=`${r.bread} ${r.name} 꺼낼 시각은 몇 시 30분일까요?`;
+  fbEl.textContent='짧은 바늘이 지난 숫자를 찾아보세요!';
+  drawClock(r.h);
+  renderTray();
+  const shuffled=[...r.opts].sort(()=>Math.random()-0.5);
+  choicesEl.innerHTML='';
+  shuffled.forEach(h=>{
+    const b=document.createElement('button');
+    b.className='btn';
+    b.textContent=`${h}시 30분`;
+    b.onclick=()=>{
+      if(locked)return;
+      tries++;
+      if(h===r.h){
+        locked=true;
+        b.classList.add('ok');
+        beep(true);
+        fbEl.textContent=`정답! ${r.h}시 30분에 맛있는 ${r.name} 완성!`;
+        setTimeout(()=>{
+          idx++;
+          if(idx>=ROUNDS.length){
+            renderTray();
+            document.getElementById('resultText').textContent=`총 ${tries}번 만에 빵 6개를 모두 제시간에 구웠어요!`;
+            overlay.classList.add('show');
+          }else{loadRound();}
+        },750);
+      }else{
+        b.classList.add('no');
+        beep(false);
+        fbEl.textContent='짧은 바늘이 어느 숫자 바로 다음인지 다시 봐요!';
+      }
+    };
+    choicesEl.appendChild(b);
+  });
+}
+
+document.getElementById('retryBtn').onclick=()=>{idx=0;tries=0;overlay.classList.remove('show');loadRound();};
+loadRound();
+</script>
+</body>
+</html>

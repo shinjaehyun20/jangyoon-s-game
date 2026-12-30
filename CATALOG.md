@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (444개)
+# 📚 장윤이 게임 놀이터 전체 도감 (446개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **444개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **446개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -450,3 +450,5 @@
 | 442 | [아기자기 3D 미로 드라이브 (Meadow Drift) (`cozy-3d-maze-maker`)](./cozy-3d-maze-maker/index.html) | 햇살 초원·가을 과수원·별빛 찻집 정원 3가지 3D 미로를 자동차로 달리며 황금 아이템을 모아 정자에 도착하는 아기자기한 3D 미로 드라이빙 게임입니다. (PC 키보드·모바일 터치 지원) | 3D 아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/cozy-3d-maze-maker/) |
 | 443 | [🎮 눈송이 10 가르기 눈사람 (`jangyoon-ten-split-snowball`)](./jangyoon-ten-split-snowball/index.html) | 10칸 눈송이 판에서 비어 있는 칸에 알맞은 수를 골라 겨울 눈사람 6명을 완성하는 덧셈 가르기 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-ten-split-snowball/) |
 | 444 | [🎮 받침 자석 낚시터 (`jangyoon-batchim-magnet-fish`)](./jangyoon-batchim-magnet-fish/index.html) | 곰·달·수박·집·눈·공 6개 그림 낱말의 빈 받침 자리에 어울리는 자석 물고기를 낚아 올리는 한글 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-batchim-magnet-fish/) |
+| 445 | [🎮 시계 빵집 30분 굽기 (`jangyoon-clock-half-bakery`)](./jangyoon-clock-half-bakery/index.html) | 아날로그 시계 바늘을 보고 1시 30분·3시 30분·6시 30분·8시 30분·10시 30분·12시 30분 6개 시각을 맞혀 빵집 오븐을 완성하는 시간 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-clock-half-bakery/) |
+| 446 | [🎮 반대말 시소 놀이터 (`jangyoon-antonym-seesaw-park`)](./jangyoon-antonym-seesaw-park/index.html) | 시소 왼쪽에 앉은 낱말 친구를 보고 오른쪽에 앉을 알맞은 반대말 카드를 골라 시소 균형을 맞추는 한글 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-antonym-seesaw-park/) |
