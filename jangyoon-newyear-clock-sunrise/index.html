@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>새해 해돋이 시계 맞추기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#FFF7ED 0%,#FEF3C7 55%,#E0F2FE 100%);color:#1E293B;user-select:none}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:12px 14px 14px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.home-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFFFFF;border:2px solid #F59E0B;color:#B45309;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #FDE68A}
+.title-wrap{text-align:center;flex:1}
+.title-wrap h1{font-size:19px;font-weight:900;color:#9A3412;letter-spacing:-0.4px}
+.badge{padding:6px 12px;border-radius:999px;background:#FEF08A;border:2px solid #EAB308;font-size:14px;font-weight:900;color:#854D0E}
+.progress{display:flex;gap:6px;justify-content:center;flex-shrink:0}
+.dot{width:24px;height:10px;border-radius:999px;background:#E2E8F0;transition:all .25s}
+.dot.done{background:#F59E0B}
+.dot.now{background:#EA580C;width:34px}
+.stage{flex:1;min-height:0;background:#FFFFFF;border-radius:24px;border:3px solid #FDBA74;box-shadow:0 8px 20px rgba(234,88,12,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 14px 12px}
+.prompt-box{width:100%;text-align:center;background:#FFF7ED;border:2px dashed #FB923C;border-radius:16px;padding:10px 12px}
+.prompt-sub{font-size:13px;font-weight:700;color:#C2410C;margin-bottom:2px}
+.prompt-main{font-size:18px;font-weight:900;color:#1E293B;word-break:keep-all}
+.clock-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;padding:4px 0}
+.clock-svg{height:min(100%,215px);width:auto;max-width:215px;filter:drop-shadow(0 6px 12px rgba(245,158,11,.22))}
+.feedback{min-height:24px;font-size:15px;font-weight:800;color:#0F766E;text-align:center}
+.feedback.err{color:#DC2626}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;flex-shrink:0}
+.choice-btn{padding:14px 8px;border-radius:18px;border:3px solid #FCD34D;background:#FFFBEB;font-size:20px;font-weight:900;color:#78350F;cursor:pointer;box-shadow:0 4px 0 #F59E0B;transition:transform .1s,background .15s}
+.choice-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #F59E0B}
+.choice-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#166534;box-shadow:0 4px 0 #16A34A}
+.choice-btn.no{background:#FEE2E2;border-color:#EF4444;color:#991B1B;box-shadow:0 4px 0 #EF4444}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFFFF;border-radius:26px;border:4px solid #F59E0B;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.modal .sun{font-size:54px;line-height:1.1;margin-bottom:8px}
+.modal h2{font-size:22px;font-weight:900;color:#9A3412;margin-bottom:8px}
+.modal p{font-size:15px;font-weight:700;color:#475569;line-height:1.5;margin-bottom:16px;word-break:keep-all}
+.modal-btns{display:flex;gap:10px}
+.btn-primary,.btn-sub{flex:1;padding:13px 10px;border-radius:16px;font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:#EA580C;color:#FFFFFF;border:none;box-shadow:0 4px 0 #9A3412}
+.btn-sub{background:#FFF7ED;color:#9A3412;border:2px solid #FB923C}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="title-wrap"><h1>🌅 새해 해돋이 시계</h1></div>
+    <div class="badge" id="scoreBadge">0 / 8</div>
+  </header>
+  <div class="progress" id="progressBar"></div>
+  <main class="stage">
+    <div class="prompt-box">
+      <div class="prompt-sub" id="sceneLabel">새해 아침 해가 떠올라요!</div>
+      <div class="prompt-main" id="promptMain">시계가 가리키는 시각을 골라 볼까요?</div>
+    </div>
+    <div class="clock-wrap">
+      <svg class="clock-svg" id="clockSvg" viewBox="0 0 220 220" aria-label="아날로그 시계"></svg>
+    </div>
+    <div class="feedback" id="feedback">짧은 바늘(시)과 긴 바늘(분)을 잘 보세요!</div>
+  </main>
+  <section class="choices" id="choices"></section>
+</div>
+<div class="overlay" id="winOverlay">
+  <div class="modal">
+    <div class="sun">🌅🎉</div>
+    <h2>새해 해돋이 시계 박사!</h2>
+    <p>정각과 30분 시계를 모두 정확하게 읽었어요!<br>새해에도 시간 약속을 멋지게 지켜 보아요.</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="replayBtn">다시 하기</button>
+      <a class="btn-sub" href="../index.html">홈으로</a>
+    </div>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {h:7, m:0,  scene:"🌅 동해 바다에 새해 첫 해가 떠요", opts:["7시","7시 30분","6시","12시"]},
+  {h:8, m:30, scene:"🥣 가족과 따뜻한 떡국을 먹어요", opts:["8시 30분","8시","9시 30분","6시 30분"]},
+  {h:10,m:0,  scene:"🙇 어른들께 새해 인사를 드려요", opts:["10시","10시 30분","2시","12시"]},
+  {h:11,m:30, scene:"🪁 공원에서 신나게 연을 날려요", opts:["11시 30분","11시","12시 30분","1시 30분"]},
+  {h:1, m:0,  scene:"🍎 맛있게 점심을 먹는 시간이에요", opts:["1시","1시 30분","12시","2시"]},
+  {h:3, m:30, scene:"📚 재미있는 그림책을 읽어요", opts:["3시 30분","3시","4시 30분","6시 30분"]},
+  {h:6, m:0,  scene:"🍲 저녁 식사를 준비해요", opts:["6시","6시 30분","12시","5시"]},
+  {h:9, m:30, scene:"🌙 양치하고 포근하게 잠자리에 들어요", opts:["9시 30분","9시","8시 30분","10시 30분"]}
+];
+let idx = 0, locked = false, audioCtx = null;
+
+function beep(freq, dur, type="sine") {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function drawClock(h, m) {
+  const svg = document.getElementById("clockSvg");
+  const hourAngle = ((h % 12) + m / 60) * 30 - 90;
+  const minAngle = m * 6 - 90;
+  const rad = a => a * Math.PI / 180;
+  const hx = 110 + 50 * Math.cos(rad(hourAngle));
+  const hy = 110 + 50 * Math.sin(rad(hourAngle));
+  const mx = 110 + 74 * Math.cos(rad(minAngle));
+  const my = 110 + 74 * Math.sin(rad(minAngle));
+
+  let marks = "";
+  for (let i = 1; i <= 12; i++) {
+    const a = rad(i * 30 - 90);
+    const tx = 110 + 78 * Math.cos(a);
+    const ty = 110 + 78 * Math.sin(a) + 6;
+    const x1 = 110 + 92 * Math.cos(a), y1 = 110 + 92 * Math.sin(a);
+    const x2 = 110 + 98 * Math.cos(a), y2 = 110 + 98 * Math.sin(a);
+    marks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>`;
+    marks += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="18" font-weight="900" fill="${i===12||i===6?'#EA580C':'#334155'}">${i}</text>`;
+  }
+  svg.innerHTML = `
+    <circle cx="110" cy="110" r="104" fill="#FEF3C7" stroke="#F59E0B" stroke-width="6"/>
+    <circle cx="110" cy="110" r="95" fill="#FFFFFF"/>
+    ${marks}
+    <line x1="110" y1="110" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+    <line x1="110" y1="110" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#EA580C" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="110" cy="110" r="8" fill="#1E293B"/>
+    <circle cx="110" cy="110" r="3.5" fill="#FDE047"/>
+  `;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function render() {
+  locked = false;
+  const q = QUESTIONS[idx];
+  const answer = q.m === 0 ? `${q.h}시` : `${q.h}시 30분`;
+  document.getElementById("scoreBadge").textContent = `${idx} / ${QUESTIONS.length}`;
+  document.getElementById("sceneLabel").textContent = q.scene;
+  document.getElementById("promptMain").textContent = "지금 시계는 몇 시일까요?";
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "주황 짧은 바늘은 '시', 파란 긴 바늘은 '분'이에요!";
+  drawClock(q.h, q.m);
+
+  const pb = document.getElementById("progressBar");
+  pb.innerHTML = QUESTIONS.map((_, i) => `<span class="dot ${i<idx?'done':i===idx?'now':''}"></span>`).join("");
+
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (locked) return;
+      if (opt === answer) {
+        locked = true;
+        btn.classList.add("ok");
+        fb.className = "feedback";
+        fb.textContent = `딩동댕! 정확히 ${answer}예요! 🌟`;
+        beep(587, 0.14); setTimeout(() => beep(880, 0.2), 110);
+        setTimeout(() => {
+          idx++;
+          if (idx >= QUESTIONS.length) {
+            document.getElementById("scoreBadge").textContent = `${QUESTIONS.length} / ${QUESTIONS.length}`;
+            document.getElementById("winOverlay").classList.add("show");
+          } else {
+            render();
+          }
+        }, 780);
+      } else {
+        btn.classList.add("no");
+        fb.className = "feedback err";
+        fb.textContent = q.m === 0 ? "긴 바늘이 12에 있으면 딱 정각이에요! 다시 골라 볼까요?" : "긴 바늘이 6에 있으면 30분이에요! 다시 골라 볼까요?";
+        beep(220, 0.18, "triangle");
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+
+document.getElementById("replayBtn").onclick = () => {
+  idx = 0;
+  document.getElementById("winOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

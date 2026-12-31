@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>신정 반대말 연날리기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#BAE6FD 0%,#E0F2FE 55%,#F0FDF4 100%);color:#0F172A;user-select:none}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:12px 14px 14px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.home-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFFFFF;border:2px solid #0284C7;color:#0369A1;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #7DD3FC}
+.title-wrap{text-align:center;flex:1}
+.title-wrap h1{font-size:19px;font-weight:900;color:#0C4A6E;letter-spacing:-0.4px}
+.badge{padding:6px 12px;border-radius:999px;background:#FFFFFF;border:2px solid #38BDF8;font-size:14px;font-weight:900;color:#0369A1}
+.progress{display:flex;gap:6px;justify-content:center;flex-shrink:0}
+.dot{width:24px;height:10px;border-radius:999px;background:#CBD5E1;transition:all .25s}
+.dot.done{background:#0EA5E9}
+.dot.now{background:#2563EB;width:34px}
+.sky-stage{flex:1;min-height:0;background:linear-gradient(180deg,#38BDF8 0%,#7DD3FC 48%,#E0F2FE 100%);border-radius:24px;border:3px solid #FFFFFF;box-shadow:0 8px 20px rgba(2,132,199,.16);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px;position:relative;overflow:hidden}
+.cloud{position:absolute;background:rgba(255,255,255,.78);border-radius:999px;pointer-events:none}
+.c1{width:84px;height:26px;top:16px;left:18px}
+.c2{width:68px;height:22px;top:36px;right:24px}
+.kite-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;gap:8px;transition:transform .45s ease}
+.kite-area.fly{transform:translateY(-24px) scale(1.06)}
+.kite-card{width:176px;height:150px;background:#FFFFFF;border:4px solid #EF4444;border-radius:22px;box-shadow:0 10px 20px rgba(15,23,42,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.kite-card::after{content:"";position:absolute;bottom:-22px;left:50%;width:4px;height:22px;background:#F59E0B;transform:translateX(-50%)}
+.kite-emoji{font-size:44px;line-height:1}
+.kite-word{font-size:28px;font-weight:900;color:#DC2626}
+.kite-hint{background:rgba(255,255,255,.92);padding:8px 16px;border-radius:999px;font-size:15px;font-weight:800;color:#0F172A;box-shadow:0 2px 8px rgba(15,23,42,.08);z-index:2;word-break:keep-all;text-align:center}
+.feedback{min-height:24px;font-size:15px;font-weight:900;color:#065F46;background:rgba(255,255,255,.88);padding:4px 14px;border-radius:999px;z-index:2}
+.feedback.err{color:#B91C1C}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;flex-shrink:0}
+.choice-btn{padding:14px 8px;border-radius:18px;border:3px solid #38BDF8;background:#FFFFFF;font-size:20px;font-weight:900;color:#0C4A6E;cursor:pointer;box-shadow:0 4px 0 #0284C7;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s}
+.choice-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0284C7}
+.choice-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#166534;box-shadow:0 4px 0 #16A34A}
+.choice-btn.no{background:#FEE2E2;border-color:#EF4444;color:#991B1B;box-shadow:0 4px 0 #EF4444}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFFFF;border-radius:26px;border:4px solid #0EA5E9;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.modal .icon{font-size:52px;margin-bottom:8px}
+.modal h2{font-size:22px;font-weight:900;color:#0369A1;margin-bottom:8px}
+.modal p{font-size:15px;font-weight:700;color:#475569;line-height:1.5;margin-bottom:16px;word-break:keep-all}
+.modal-btns{display:flex;gap:10px}
+.btn-primary,.btn-sub{flex:1;padding:13px 10px;border-radius:16px;font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:#0284C7;color:#FFFFFF;border:none;box-shadow:0 4px 0 #0369A1}
+.btn-sub{background:#E0F2FE;color:#0369A1;border:2px solid #38BDF8}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="title-wrap"><h1>🪁 신정 반대말 연날리기</h1></div>
+    <div class="badge" id="scoreBadge">0 / 8</div>
+  </header>
+  <div class="progress" id="progressBar"></div>
+  <main class="sky-stage">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="kite-area" id="kiteArea">
+      <div class="kite-card">
+        <div class="kite-emoji" id="kiteEmoji">🐘</div>
+        <div class="kite-word" id="kiteWord">크다</div>
+      </div>
+    </div>
+    <div class="kite-hint" id="kiteHint">이 낱말의 반대말을 골라 연을 높이 띄워요!</div>
+    <div class="feedback" id="feedback">알맞은 반대말 버튼을 눌러 보세요!</div>
+  </main>
+  <section class="choices" id="choices"></section>
+</div>
+<div class="overlay" id="winOverlay">
+  <div class="modal">
+    <div class="icon">🪁🌟</div>
+    <h2>반대말 방패연이 하늘 끝까지!</h2>
+    <p>8가지 반대말을 모두 척척 맞혔어요!<br>장윤이의 새해 어휘력이 쑥쑥 자랐어요.</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="replayBtn">다시 하기</button>
+      <a class="btn-sub" href="../index.html">홈으로</a>
+    </div>
+  </div>
+</div>
+<script>
+const ITEMS = [
+  {emoji:"🐘", word:"크다", ans:"작다", opts:["작다","길다","높다","밝다"]},
+  {emoji:"🔥", word:"뜨겁다", ans:"차갑다", opts:["차갑다","가볍다","넓다","빠르다"]},
+  {emoji:"🐇", word:"빠르다", ans:"느리다", opts:["느리다","짧다","낮다","적다"]},
+  {emoji:"⛰️", word:"높다", ans:"낮다", opts:["낮다","좁다","무겁다","어둡다"]},
+  {emoji:"☀️", word:"밝다", ans:"어둡다", opts:["어둡다","작다","차갑다","느리다"]},
+  {emoji:"🪨", word:"무겁다", ans:"가볍다", opts:["가볍다","길다","많다","깊다"]},
+  {emoji:"📏", word:"길다", ans:"짧다", opts:["짧다","넓다","높다","밝다"]},
+  {emoji:"🧺", word:"많다", ans:"적다", opts:["적다","크다","빠르다","뜨겁다"]}
+];
+let idx = 0, locked = false, audioCtx = null;
+
+function beep(freq, dur, type="sine") {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function render() {
+  locked = false;
+  const item = ITEMS[idx];
+  document.getElementById("scoreBadge").textContent = `${idx} / ${ITEMS.length}`;
+  document.getElementById("kiteEmoji").textContent = item.emoji;
+  document.getElementById("kiteWord").textContent = item.word;
+  document.getElementById("kiteHint").textContent = `'${item.word}'의 반대말을 골라 연을 띄워요!`;
+  const area = document.getElementById("kiteArea");
+  area.classList.remove("fly");
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "어떤 낱말이 반대 뜻일까요?";
+
+  document.getElementById("progressBar").innerHTML = ITEMS.map((_, i) =>
+    `<span class="dot ${i<idx?'done':i===idx?'now':''}"></span>`
+  ).join("");
+
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  shuffle(item.opts).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (locked) return;
+      if (opt === item.ans) {
+        locked = true;
+        btn.classList.add("ok");
+        area.classList.add("fly");
+        fb.className = "feedback";
+        fb.textContent = `정답! ${item.word} ↔ ${item.ans}! 연이 높이 날아요! 🪁`;
+        beep(523, 0.13); setTimeout(() => beep(784, 0.2), 110);
+        setTimeout(() => {
+          idx++;
+          if (idx >= ITEMS.length) {
+            document.getElementById("scoreBadge").textContent = `${ITEMS.length} / ${ITEMS.length}`;
+            document.getElementById("winOverlay").classList.add("show");
+          } else {
+            render();
+          }
+        }, 820);
+      } else {
+        btn.classList.add("no");
+        fb.className = "feedback err";
+        fb.textContent = `'${item.word}'와 반대되는 뜻을 한 번 더 생각해 볼까요?`;
+        beep(210, 0.18, "triangle");
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+
+document.getElementById("replayBtn").onclick = () => {
+  idx = 0;
+  document.getElementById("winOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

@@ -65,6 +65,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-newyear-clock-sunrise",
+        "title": "🎮 새해 해돋이 시계 맞추기",
+        "path": "jangyoon-newyear-clock-sunrise/index.html"
+      },
+      {
+        "id": "jangyoon-korean-antonym-kite",
+        "title": "🎮 신정 반대말 연날리기",
+        "path": "jangyoon-korean-antonym-kite/index.html"
+      },
+      {
         "id": "jangyoon-coin-snack-market",
         "title": "🎮 동전 간식 가게",
         "path": "jangyoon-coin-snack-market/index.html"

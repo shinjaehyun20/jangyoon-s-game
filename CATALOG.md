@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (448개)
+# 📚 장윤이 게임 놀이터 전체 도감 (450개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **448개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **450개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -454,3 +454,5 @@
 | 446 | [🎮 반대말 시소 놀이터 (`jangyoon-antonym-seesaw-park`)](./jangyoon-antonym-seesaw-park/index.html) | 시소 왼쪽에 앉은 낱말 친구를 보고 오른쪽에 앉을 알맞은 반대말 카드를 골라 시소 균형을 맞추는 한글 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-antonym-seesaw-park/) |
 | 447 | [🎮 동전 간식 가게 (`jangyoon-coin-snack-market`)](./jangyoon-coin-snack-market/index.html) | 떡볶이(150원)·붕어빵(120원)·사과주스(200원)·김밥(250원)·딸기우유(160원)·아이스크림(300원) 6개 간식 가격에 맞춰 10원·50원·100원 동전을 눌러 내는 생활 수학 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-coin-snack-market/) |
 | 448 | [🎮 받침 기차 연결하기 (`jangyoon-final-consonant-train`)](./jangyoon-final-consonant-train/index.html) | 그림과 초성·중성을 보고 알맞은 받침(ㄱ·ㄴ·ㄹ·ㅁ·ㅂ·ㅇ) 기차 칸을 연결해 6량 새해 기차를 출발시키는 한글 받침 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-final-consonant-train/) |
+| 449 | [🎮 새해 해돋이 시계 맞추기 (`jangyoon-newyear-clock-sunrise`)](./jangyoon-newyear-clock-sunrise/index.html) | 7시 해돋이부터 8시 30분 떡국, 11시 30분 연날리기, 9시 30분 취침까지 새해 하루 일과 8개 아날로그 시계를 읽고 맞추는 초1 시각 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-newyear-clock-sunrise/) |
+| 450 | [🎮 신정 반대말 연날리기 (`jangyoon-korean-antonym-kite`)](./jangyoon-korean-antonym-kite/index.html) | 방패연에 적힌 낱말의 반대말을 골라 새해 푸른 하늘로 연을 높이 띄우는 초1 국어 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-korean-antonym-kite/) |

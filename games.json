@@ -1,5 +1,51 @@
 [
   {
+    "id": "jangyoon-korean-antonym-kite",
+    "number": 148,
+    "title": "신정 반대말 연날리기",
+    "category": "한글·어휘",
+    "learning_goal": "'크다↔작다, 뜨겁다↔차갑다, 빠르다↔느리다, 높다↔낮다, 밝다↔어둡다, 무겁다↔가볍다, 길다↔짧다, 많다↔적다' 8쌍의 초1 필수 반대말을 익혀요.",
+    "description": "방패연에 적힌 낱말의 반대말을 골라 새해 푸른 하늘로 연을 높이 띄우는 초1 국어 어휘 놀이입니다.",
+    "entry_html": "jangyoon-korean-antonym-kite/index.html",
+    "thumb_svg": "jangyoon-korean-antonym-kite/thumb.svg",
+    "added_date": "2027-01-01",
+    "tags": [
+      "한글",
+      "반대말",
+      "어휘",
+      "초1"
+    ],
+    "path": "jangyoon-korean-antonym-kite/index.html",
+    "thumb": "jangyoon-korean-antonym-kite/thumb.svg",
+    "thumbnail": "jangyoon-korean-antonym-kite/thumb.svg",
+    "date": "2027-01-01",
+    "created": "2027-01-01",
+    "title_ko": "🎮 신정 반대말 연날리기"
+  },
+  {
+    "id": "jangyoon-newyear-clock-sunrise",
+    "number": 147,
+    "title": "새해 해돋이 시계 맞추기",
+    "category": "수·시각",
+    "learning_goal": "짧은 바늘(시)과 긴 바늘(분)의 위치를 보고 새해 하루 일과 8장면의 정각과 30분 시각을 정확히 읽고 짝지어요.",
+    "description": "7시 해돋이부터 8시 30분 떡국, 11시 30분 연날리기, 9시 30분 취침까지 새해 하루 일과 8개 아날로그 시계를 읽고 맞추는 초1 시각 놀이입니다.",
+    "entry_html": "jangyoon-newyear-clock-sunrise/index.html",
+    "thumb_svg": "jangyoon-newyear-clock-sunrise/thumb.svg",
+    "added_date": "2027-01-01",
+    "tags": [
+      "시계",
+      "정각",
+      "30분",
+      "초1"
+    ],
+    "path": "jangyoon-newyear-clock-sunrise/index.html",
+    "thumb": "jangyoon-newyear-clock-sunrise/thumb.svg",
+    "thumbnail": "jangyoon-newyear-clock-sunrise/thumb.svg",
+    "date": "2027-01-01",
+    "created": "2027-01-01",
+    "title_ko": "🎮 새해 해돋이 시계 맞추기"
+  },
+  {
     "id": "jangyoon-final-consonant-train",
     "number": 146,
     "title": "받침 기차 연결하기",
