@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>받침 기차 연결하기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#EEF8FF 0%,#D5EEFF 100%);color:#16324F}
+.app{width:100%;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.home{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFF;border:2px solid #60A5FA;color:#1D4ED8;font-weight:800;font-size:14px;text-decoration:none}
+.title{font-size:18px;font-weight:900;color:#1E40AF;text-align:center;flex:1}
+.prog{background:#FFF;border:2px solid #60A5FA;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;color:#1D4ED8}
+.stage{flex:1 1 auto;min-height:0;background:#FFFFFF;border:3px solid #93C5FD;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:14px;box-shadow:0 8px 20px rgba(30,64,175,.12)}
+.clue-box{display:flex;flex-direction:column;align-items:center;gap:6px}
+.clue-emoji{font-size:62px;line-height:1}
+.clue-hint{font-size:16px;font-weight:800;color:#3B5B84;background:#EFF6FF;border-radius:999px;padding:6px 14px}
+.syllable-card{display:flex;flex-direction:column;align-items:center;justify-content:center;width:136px;height:136px;border-radius:24px;background:#FFFBEB;border:3px solid #F59E0B;box-shadow:0 6px 0 #F59E0B}
+.syl-top{font-size:48px;font-weight:900;color:#1E293B;line-height:1.05}
+.syl-bot{margin-top:4px;width:54px;height:40px;border-radius:12px;border:2px dashed #D97706;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#B45309}
+.syl-bot.filled{border-style:solid;border-color:#16A34A;background:#DCFCE7;color:#15803D}
+.feedback{min-height:24px;font-size:15px;font-weight:800;color:#1D4ED8;text-align:center;word-break:keep-all}
+.train{display:flex;justify-content:center;align-items:center;gap:6px;flex:0 0 auto;padding:2px 0}
+.car{width:40px;height:32px;border-radius:10px;background:#E2E8F0;border:2px solid #94A3B8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#475569}
+.car.done{background:#BFDBFE;border-color:#2563EB;color:#1E3A8A}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;flex:0 0 auto}
+.btn{min-height:66px;border-radius:18px;border:3px solid #3B82F6;background:#FFF;font-size:28px;font-weight:900;color:#1E3A8A;cursor:pointer;box-shadow:0 4px 0 #3B82F6}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3B82F6}
+.btn.ok{background:#DCFCE7;border-color:#16A34A;color:#14532D;box-shadow:0 4px 0 #16A34A}
+.btn.no{background:#FEE2E2;border-color:#EF4444;color:#7F1D1D;box-shadow:0 4px 0 #EF4444}
+.overlay{position:fixed;inset:0;background:rgba(22,50,79,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFF;border:4px solid #3B82F6;border-radius:28px;padding:24px 20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-size:24px;color:#1E40AF}
+.modal p{font-size:16px;font-weight:700;color:#334155;line-height:1.5;word-break:keep-all}
+.retry{padding:14px;border-radius:16px;border:none;background:#2563EB;color:#FFF;font-size:18px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home" href="../index.html">🏠 홈</a>
+    <div class="title">받침 기차 연결하기</div>
+    <div class="prog" id="prog">1 / 6</div>
+  </div>
+  <div class="stage">
+    <div class="clue-box">
+      <div class="clue-emoji" id="clueEmoji">⭐</div>
+      <div class="clue-hint" id="clueHint">밤하늘에서 반짝이는 것!</div>
+    </div>
+    <div class="syllable-card">
+      <div class="syl-top" id="sylTop">벼</div>
+      <div class="syl-bot" id="sylBot">?</div>
+    </div>
+    <div class="feedback" id="feedback">그림에 어울리는 받침 기차 칸을 골라 주세요!</div>
+  </div>
+  <div class="train" id="train"></div>
+  <div class="choices" id="choices"></div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🚂 받침 기차 6량 출발!</h2>
+    <p id="resultText">별·밤·손·공·책·집 6개 받침을 모두 정확하게 연결했어요!</p>
+    <button class="retry" id="retryBtn">다시 타기</button>
+    <a class="home" style="justify-content:center" href="../index.html">🏠 게임 목록으로</a>
+  </div>
+</div>
+<script>
+const ROUNDS=[
+  {emoji:'⭐',hint:'밤하늘에서 반짝이는 것!',top:'벼',ans:'ㄹ',word:'별',opts:['ㄹ','ㅁ','ㄱ']},
+  {emoji:'🌰',hint:'가을에 따 먹는 고소한 열매!',top:'바',ans:'ㅁ',word:'밤',opts:['ㄴ','ㅁ','ㅂ']},
+  {emoji:'✋',hint:'다섯 손가락이 있는 신체!',top:'소',ans:'ㄴ',word:'손',opts:['ㄴ','ㅇ','ㄹ']},
+  {emoji:'⚽',hint:'운동장에서 뻥 차는 동그란 것!',top:'고',ans:'ㅇ',word:'공',opts:['ㄱ','ㅇ','ㅁ']},
+  {emoji:'📖',hint:'재미있는 이야기가 담긴 것!',top:'채',ans:'ㄱ',word:'책',opts:['ㄱ','ㅂ','ㄴ']},
+  {emoji:'🏠',hint:'우리 가족이 함께 사는 곳!',top:'지',ans:'ㅂ',word:'집',opts:['ㄹ','ㅇ','ㅂ']}
+];
+let idx=0,locked=false,tries=0;
+const progEl=document.getElementById('prog');
+const emojiEl=document.getElementById('clueEmoji');
+const hintEl=document.getElementById('clueHint');
+const topEl=document.getElementById('sylTop');
+const botEl=document.getElementById('sylBot');
+const fbEl=document.getElementById('feedback');
+const trainEl=document.getElementById('train');
+const choicesEl=document.getElementById('choices');
+const overlay=document.getElementById('overlay');
+
+function beep(ok){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.frequency.value=ok?700:240;o.type=ok?'triangle':'sine';
+    g.gain.setValueAtTime(0.14,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.22);
+    o.start();o.stop(ctx.currentTime+0.22);
+  }catch(e){}
+}
+
+function renderTrain(){
+  trainEl.innerHTML='<div class="car done">🚂</div>';
+  ROUNDS.forEach((r,i)=>{
+    const d=document.createElement('div');
+    d.className='car'+(i<idx?' done':'');
+    d.textContent=i<idx?r.word:(i+1);
+    trainEl.appendChild(d);
+  });
+}
+
+function renderRound(){
+  locked=false;
+  const cur=ROUNDS[idx];
+  progEl.textContent=`${idx+1} / ${ROUNDS.length}`;
+  emojiEl.textContent=cur.emoji;
+  hintEl.textContent=cur.hint;
+  topEl.textContent=cur.top;
+  botEl.textContent='?';
+  botEl.className='syl-bot';
+  fbEl.textContent='그림에 어울리는 받침 기차 칸을 골라 주세요!';
+  renderTrain();
+  choicesEl.innerHTML='';
+  cur.opts.forEach(opt=>{
+    const b=document.createElement('button');
+    b.className='btn';
+    b.textContent=opt;
+    b.onclick=()=>{
+      if(locked)return;
+      tries++;
+      if(opt===cur.ans){
+        locked=true;b.classList.add('ok');beep(true);
+        botEl.textContent=cur.ans;
+        botEl.classList.add('filled');
+        fbEl.textContent=`정답! '${cur.word}' 기차 칸이 찰칵 연결됐어요!`;
+        setTimeout(()=>{
+          idx++;
+          if(idx>=ROUNDS.length){
+            renderTrain();
+            document.getElementById('resultText').textContent=`총 ${tries}번 만에 별·밤·손·공·책·집 6량 기차를 모두 완성했어요!`;
+            overlay.classList.add('show');
+          }else{renderRound();}
+        },850);
+      }else{
+        b.classList.add('no');beep(false);
+        fbEl.textContent='아쉬워요! 소리 내어 읽어 보고 다시 골라 볼까요?';
+        setTimeout(()=>b.classList.remove('no'),450);
+      }
+    };
+    choicesEl.appendChild(b);
+  });
+}
+
+document.getElementById('retryBtn').onclick=()=>{
+  idx=0;tries=0;overlay.classList.remove('show');renderRound();
+};
+renderRound();
+</script>
+</body>
+</html>

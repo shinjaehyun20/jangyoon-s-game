@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>동전 간식 가게</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:linear-gradient(180deg,#FFFBF0 0%,#FFE9C6 100%);color:#3B2611}
+.app{width:100%;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.home{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFF;border:2px solid #E3A75A;color:#5A3418;font-weight:800;font-size:14px;text-decoration:none}
+.title{font-size:18px;font-weight:900;color:#8A420C;text-align:center;flex:1}
+.prog{background:#FFF;border:2px solid #E3A75A;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;color:#9A470E}
+.stage{flex:1 1 auto;min-height:0;background:#FFFDF9;border:3px solid #EAB56B;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:14px;box-shadow:0 8px 20px rgba(138,66,12,.12)}
+.snack-card{display:flex;align-items:center;gap:14px;background:#FFF5DF;border:2px dashed #E19B3E;border-radius:20px;padding:12px 18px;width:100%;justify-content:center}
+.snack-emoji{font-size:52px;line-height:1}
+.snack-info{display:flex;flex-direction:column;gap:4px;text-align:left}
+.snack-name{font-size:20px;font-weight:900;color:#6E340A}
+.snack-price{font-size:26px;font-weight:900;color:#D9531E}
+.tray-box{width:100%;background:#F7FAFC;border:2px solid #CBD5E1;border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tray-sum{font-size:20px;font-weight:900;color:#1E3A8A}
+.tray-coins{min-height:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.mini-coin{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:900;border:2px solid #D97706;background:#FEF3C7;color:#92400E}
+.mini-coin.c100{background:#E0F2FE;border-color:#0284C7;color:#075985}
+.mini-coin.c50{background:#FCE7F3;border-color:#DB2777;color:#9D174D}
+.feedback{min-height:24px;font-size:15px;font-weight:800;color:#B45309;text-align:center;word-break:keep-all}
+.coins-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;flex:0 0 auto}
+.coin-btn{min-height:68px;border-radius:20px;border:3px solid #D97706;background:#FFFBEB;font-size:18px;font-weight:900;color:#78350F;cursor:pointer;box-shadow:0 4px 0 #D97706;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.coin-btn.c100{border-color:#0284C7;background:#F0F9FF;color:#0C4A6E;box-shadow:0 4px 0 #0284C7}
+.coin-btn.c50{border-color:#DB2777;background:#FDF2F8;color:#831843;box-shadow:0 4px 0 #DB2777}
+.coin-btn:active{transform:translateY(3px);box-shadow:0 1px 0}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;width:100%;flex:0 0 auto}
+.act-btn{min-height:52px;border-radius:16px;border:none;font-size:17px;font-weight:900;cursor:pointer}
+.act-reset{background:#E2E8F0;color:#334155}
+.act-pay{background:#16A34A;color:#FFF;box-shadow:0 4px 0 #15803D}
+.act-pay:active{transform:translateY(2px)}
+.overlay{position:fixed;inset:0;background:rgba(59,38,17,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFDF9;border:4px solid #E59D4B;border-radius:28px;padding:24px 20px;width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-size:24px;color:#8A420C}
+.modal p{font-size:16px;font-weight:700;color:#5D3A1A;line-height:1.5;word-break:keep-all}
+.retry{padding:14px;border-radius:16px;border:none;background:#EA7A26;color:#FFF;font-size:18px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="home" href="../index.html">🏠 홈</a>
+    <div class="title">동전 간식 가게</div>
+    <div class="prog" id="prog">1 / 6</div>
+  </div>
+  <div class="stage">
+    <div class="snack-card">
+      <div class="snack-emoji" id="snackEmoji">🍢</div>
+      <div class="snack-info">
+        <div class="snack-name" id="snackName">떡볶이</div>
+        <div class="snack-price" id="snackPrice">150원</div>
+      </div>
+    </div>
+    <div class="tray-box">
+      <div class="tray-sum" id="traySum">낸 동전: 0원</div>
+      <div class="tray-coins" id="trayCoins"></div>
+    </div>
+    <div class="feedback" id="feedback">동전을 눌러 간식 값을 딱 맞춰 보세요!</div>
+  </div>
+  <div class="coins-row">
+    <button class="coin-btn c100" data-val="100"><span>🪙</span><span>100원</span></button>
+    <button class="coin-btn c50" data-val="50"><span>🪙</span><span>50원</span></button>
+    <button class="coin-btn c10" data-val="10"><span>🪙</span><span>10원</span></button>
+  </div>
+  <div class="actions">
+    <button class="act-btn act-reset" id="resetBtn">비우기</button>
+    <button class="act-btn act-pay" id="payBtn">계산하기</button>
+  </div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🎉 간식 6개 계산 완료!</h2>
+    <p id="resultText">10원·50원·100원 동전으로 간식 값을 모두 정확하게 냈어요!</p>
+    <button class="retry" id="retryBtn">다시 놀기</button>
+    <a class="home" style="justify-content:center" href="../index.html">🏠 게임 목록으로</a>
+  </div>
+</div>
+<script>
+const ITEMS=[
+  {emoji:'🍢',name:'떡볶이',price:150},
+  {emoji:'🐟',name:'붕어빵',price:120},
+  {emoji:'🧃',name:'사과주스',price:200},
+  {emoji:'🍙',name:'김밥',price:250},
+  {emoji:'🍓',name:'딸기우유',price:160},
+  {emoji:'🍦',name:'아이스크림',price:300}
+];
+let idx=0,coins=[],locked=false,tries=0;
+const progEl=document.getElementById('prog');
+const emojiEl=document.getElementById('snackEmoji');
+const nameEl=document.getElementById('snackName');
+const priceEl=document.getElementById('snackPrice');
+const sumEl=document.getElementById('traySum');
+const trayEl=document.getElementById('trayCoins');
+const fbEl=document.getElementById('feedback');
+const overlay=document.getElementById('overlay');
+
+function beep(ok){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.frequency.value=ok?680:250;o.type=ok?'triangle':'sine';
+    g.gain.setValueAtTime(0.14,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.2);
+    o.start();o.stop(ctx.currentTime+0.2);
+  }catch(e){}
+}
+
+function renderTray(){
+  const total=coins.reduce((a,b)=>a+b,0);
+  sumEl.textContent=`낸 동전: ${total}원`;
+  trayEl.innerHTML='';
+  coins.forEach((v,i)=>{
+    const sp=document.createElement('span');
+    sp.className='mini-coin '+(v===100?'c100':v===50?'c50':'c10');
+    sp.textContent=`${v}원`;
+    sp.onclick=()=>{if(locked)return;coins.splice(i,1);renderTray();};
+    trayEl.appendChild(sp);
+  });
+}
+
+function renderRound(){
+  locked=false;coins=[];
+  const cur=ITEMS[idx];
+  progEl.textContent=`${idx+1} / ${ITEMS.length}`;
+  emojiEl.textContent=cur.emoji;
+  nameEl.textContent=cur.name;
+  priceEl.textContent=`${cur.price}원`;
+  fbEl.textContent='동전을 눌러 간식 값을 딱 맞춰 보세요!';
+  renderTray();
+}
+
+document.querySelectorAll('.coin-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    if(locked)return;
+    const val=Number(btn.dataset.val);
+    if(coins.length>=12){fbEl.textContent='동전이 너무 많아요! 비우기를 눌러 보세요.';return;}
+    coins.push(val);
+    beep(true);
+    renderTray();
+  };
+});
+
+document.getElementById('resetBtn').onclick=()=>{
+  if(locked)return;
+  coins=[];
+  fbEl.textContent='동전을 다시 골라 보세요!';
+  renderTray();
+};
+
+document.getElementById('payBtn').onclick=()=>{
+  if(locked)return;
+  const cur=ITEMS[idx];
+  const total=coins.reduce((a,b)=>a+b,0);
+  tries++;
+  if(total===cur.price){
+    locked=true;beep(true);
+    fbEl.textContent=`정답! ${cur.name} ${cur.price}원 딱 맞았어요!`;
+    setTimeout(()=>{
+      idx++;
+      if(idx>=ITEMS.length){
+        document.getElementById('resultText').textContent=`총 ${tries}번 만에 간식 6개 값을 모두 딱 맞춰 계산했어요!`;
+        overlay.classList.add('show');
+      }else{renderRound();}
+    },850);
+  }else if(total<cur.price){
+    beep(false);
+    fbEl.textContent=`${cur.price-total}원이 더 필요해요! 동전을 더 넣어 보세요.`;
+  }else{
+    beep(false);
+    fbEl.textContent=`${total-cur.price}원이 넘었어요! 동전을 눌러 빼거나 비워 보세요.`;
+  }
+};
+
+document.getElementById('retryBtn').onclick=()=>{
+  idx=0;tries=0;overlay.classList.remove('show');renderRound();
+};
+renderRound();
+</script>
+</body>
+</html>

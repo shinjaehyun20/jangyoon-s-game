@@ -1,5 +1,51 @@
 [
   {
+    "id": "jangyoon-final-consonant-train",
+    "number": 146,
+    "title": "받침 기차 연결하기",
+    "category": "한글·받침",
+    "learning_goal": "'별(ㄹ)·밤(ㅁ)·손(ㄴ)·공(ㅇ)·책(ㄱ)·집(ㅂ)' 6개 낱말의 알맞은 받침 칸을 골라 기차를 완성하며 초1 한글 받침 원리를 익혀요.",
+    "description": "그림과 초성·중성을 보고 알맞은 받침(ㄱ·ㄴ·ㄹ·ㅁ·ㅂ·ㅇ) 기차 칸을 연결해 6량 새해 기차를 출발시키는 한글 받침 놀이입니다.",
+    "entry_html": "jangyoon-final-consonant-train/index.html",
+    "thumb_svg": "jangyoon-final-consonant-train/thumb.svg",
+    "added_date": "2026-12-31",
+    "tags": [
+      "한글",
+      "받침",
+      "낱말",
+      "초1"
+    ],
+    "path": "jangyoon-final-consonant-train/index.html",
+    "thumb": "jangyoon-final-consonant-train/thumb.svg",
+    "thumbnail": "jangyoon-final-consonant-train/thumb.svg",
+    "date": "2026-12-31",
+    "created": "2026-12-31",
+    "title_ko": "🎮 받침 기차 연결하기"
+  },
+  {
+    "id": "jangyoon-coin-snack-market",
+    "number": 145,
+    "title": "동전 간식 가게",
+    "category": "수·화폐",
+    "learning_goal": "10원·50원·100원 동전을 알맞게 골라 합쳐 6가지 간식 값을 정확히 계산하며 초1 수 감각과 생활 셈 능력을 길러요.",
+    "description": "떡볶이(150원)·붕어빵(120원)·사과주스(200원)·김밥(250원)·딸기우유(160원)·아이스크림(300원) 6개 간식 가격에 맞춰 10원·50원·100원 동전을 눌러 내는 생활 수학 놀이입니다.",
+    "entry_html": "jangyoon-coin-snack-market/index.html",
+    "thumb_svg": "jangyoon-coin-snack-market/thumb.svg",
+    "added_date": "2026-12-31",
+    "tags": [
+      "동전",
+      "화폐",
+      "덧셈",
+      "초1"
+    ],
+    "path": "jangyoon-coin-snack-market/index.html",
+    "thumb": "jangyoon-coin-snack-market/thumb.svg",
+    "thumbnail": "jangyoon-coin-snack-market/thumb.svg",
+    "date": "2026-12-31",
+    "created": "2026-12-31",
+    "title_ko": "🎮 동전 간식 가게"
+  },
+  {
     "id": "jangyoon-antonym-seesaw-park",
     "number": 144,
     "title": "반대말 시소 놀이터",

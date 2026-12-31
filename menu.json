@@ -65,6 +65,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-coin-snack-market",
+        "title": "🎮 동전 간식 가게",
+        "path": "jangyoon-coin-snack-market/index.html"
+      },
+      {
+        "id": "jangyoon-final-consonant-train",
+        "title": "🎮 받침 기차 연결하기",
+        "path": "jangyoon-final-consonant-train/index.html"
+      },
+      {
         "id": "jangyoon-clock-half-bakery",
         "title": "🎮 시계 빵집 30분 굽기",
         "path": "jangyoon-clock-half-bakery/index.html"
