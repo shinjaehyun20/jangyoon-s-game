@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>받침 칙칙폭폭 기차</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#FEF3C7 0%,#FFFBEB 55%,#ECFDF5 100%);color:#1E293B;user-select:none}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:12px 14px 14px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.home-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFFFFF;border:2px solid #059669;color:#047857;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #A7F3D0}
+.title-wrap{text-align:center;flex:1}
+.title-wrap h1{font-size:19px;font-weight:900;color:#065F46;letter-spacing:-0.4px}
+.badge{padding:6px 12px;border-radius:999px;background:#D1FAE5;border:2px solid #10B981;font-size:14px;font-weight:900;color:#065F46}
+.progress{display:flex;gap:6px;justify-content:center;flex-shrink:0}
+.dot{width:24px;height:10px;border-radius:999px;background:#E2E8F0;transition:all .25s}
+.dot.done{background:#10B981}
+.dot.now{background:#059669;width:34px}
+.stage{flex:1;min-height:0;background:#FFFFFF;border-radius:24px;border:3px solid #6EE7B7;box-shadow:0 8px 20px rgba(5,150,105,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px}
+.prompt-box{width:100%;text-align:center;background:#ECFDF5;border:2px dashed #34D399;border-radius:16px;padding:10px 12px}
+.prompt-sub{font-size:13px;font-weight:700;color:#047857;margin-bottom:2px}
+.prompt-main{font-size:18px;font-weight:900;color:#1E293B;word-break:keep-all}
+.train-card{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%}
+.emoji-hint{font-size:56px;line-height:1}
+.clue-text{font-size:15px;font-weight:800;color:#475569}
+.word-display{display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:20px;background:#FEF9C3;border:3px solid #F59E0B}
+.base-syl{font-size:44px;font-weight:900;color:#92400E;line-height:1}
+.plus-sign{font-size:26px;font-weight:900;color:#D97706}
+.batchim-slot{min-width:54px;height:54px;border-radius:14px;background:#FFFFFF;border:3px dashed #EA580C;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#EA580C}
+.feedback{min-height:24px;font-size:15px;font-weight:800;color:#047857;text-align:center}
+.feedback.err{color:#DC2626}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;flex-shrink:0}
+.choice-btn{padding:14px 8px;border-radius:18px;border:3px solid #6EE7B7;background:#ECFDF5;font-size:24px;font-weight:900;color:#065F46;cursor:pointer;box-shadow:0 4px 0 #059669;transition:transform .1s,background .15s}
+.choice-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #059669}
+.choice-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#166534;box-shadow:0 4px 0 #16A34A}
+.choice-btn.no{background:#FEE2E2;border-color:#EF4444;color:#991B1B;box-shadow:0 4px 0 #EF4444}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFFFF;border-radius:26px;border:4px solid #059669;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.modal .icon{font-size:54px;line-height:1.1;margin-bottom:8px}
+.modal h2{font-size:22px;font-weight:900;color:#065F46;margin-bottom:8px}
+.modal p{font-size:15px;font-weight:700;color:#475569;line-height:1.5;margin-bottom:16px;word-break:keep-all}
+.modal-btns{display:flex;gap:10px}
+.btn-primary,.btn-sub{flex:1;padding:13px 10px;border-radius:16px;font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:#059669;color:#FFFFFF;border:none;box-shadow:0 4px 0 #065F46}
+.btn-sub{background:#ECFDF5;color:#065F46;border:2px solid #34D399}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="title-wrap"><h1>🚂 받침 칙칙폭폭 기차</h1></div>
+    <div class="badge" id="scoreBadge">0 / 8</div>
+  </header>
+  <div class="progress" id="progressBar"></div>
+  <main class="stage">
+    <div class="prompt-box">
+      <div class="prompt-sub">그림을 보고 알맞은 받침을 기차에 실어요!</div>
+      <div class="prompt-main">어떤 받침이 들어가면 완성될까요?</div>
+    </div>
+    <div class="train-card">
+      <div class="emoji-hint" id="emojiHint">🐻</div>
+      <div class="clue-text" id="clueText">숲속에 사는 커다란 동물</div>
+      <div class="word-display">
+        <span class="base-syl" id="baseSyl">고</span>
+        <span class="plus-sign">+</span>
+        <span class="batchim-slot" id="batchimSlot">?</span>
+        <span class="plus-sign">=</span>
+        <span class="base-syl" id="resultSyl">?</span>
+      </div>
+    </div>
+    <div class="feedback" id="feedback">소리 내어 읽어 보며 받침을 골라 보아요!</div>
+  </main>
+  <section class="choices" id="choices"></section>
+</div>
+<div class="overlay" id="winOverlay">
+  <div class="modal">
+    <div class="icon">🚂🌟</div>
+    <h2>받침 기차 기관사 성공!</h2>
+    <p>여덟 개의 받침 낱말을 모두 정확하게 완성했어요!<br>한글 읽기 실력이 쑥쑥 자랐어요.</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="replayBtn">다시 하기</button>
+      <a class="btn-sub" href="../index.html">홈으로</a>
+    </div>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {emoji:"🐻", clue:"숲속에 사는 커다란 동물", base:"고", ans:"ㅁ", full:"곰", opts:["ㅁ","ㄴ","ㄱ","ㅇ"]},
+  {emoji:"🌙", clue:"밤하늘에 반짝 뜨는 것", base:"다", ans:"ㄹ", full:"달", opts:["ㄹ","ㅁ","ㅂ","ㄱ"]},
+  {emoji:"🍚", clue:"매일 맛있게 먹는 식사", base:"바", ans:"ㅂ", full:"밥", opts:["ㅂ","ㄴ","ㄹ","ㅇ"]},
+  {emoji:"⭐", clue:"밤하늘에서 반짝반짝 빛나요", base:"벼", ans:"ㄹ", full:"별", opts:["ㄹ","ㄱ","ㅁ","ㅅ"]},
+  {emoji:"⚽", clue:"발로 뻥 차며 노는 것", base:"고", ans:"ㅇ", full:"공", opts:["ㅇ","ㄴ","ㅂ","ㄱ"]},
+  {emoji:"📖", clue:"재미있는 이야기가 담긴 것", base:"채", ans:"ㄱ", full:"책", opts:["ㄱ","ㄹ","ㅁ","ㄴ"]},
+  {emoji:"❄️", clue:"겨울 하늘에서 하얗게 내려요", base:"누", ans:"ㄴ", full:"눈", opts:["ㄴ","ㅂ","ㄱ","ㅇ"]},
+  {emoji:"👕", clue:"몸을 따뜻하게 감싸며 입어요", base:"오", ans:"ㅅ", full:"옷", opts:["ㅅ","ㅁ","ㄹ","ㅇ"]}
+];
+let idx = 0, locked = false, audioCtx = null;
+function beep(freq, dur, type="sine") {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function render() {
+  locked = false;
+  const q = QUESTIONS[idx];
+  document.getElementById("scoreBadge").textContent = `${idx} / ${QUESTIONS.length}`;
+  document.getElementById("emojiHint").textContent = q.emoji;
+  document.getElementById("clueText").textContent = q.clue;
+  document.getElementById("baseSyl").textContent = q.base;
+  document.getElementById("batchimSlot").textContent = "?";
+  document.getElementById("resultSyl").textContent = "?";
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "그림과 힌트를 보고 알맞은 받침을 터치해요!";
+  document.getElementById("progressBar").innerHTML = QUESTIONS.map((_, i) => `<span class="dot ${i<idx?'done':i===idx?'now':''}"></span>`).join("");
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (locked) return;
+      if (opt === q.ans) {
+        locked = true;
+        btn.classList.add("ok");
+        document.getElementById("batchimSlot").textContent = opt;
+        document.getElementById("resultSyl").textContent = q.full;
+        fb.className = "feedback";
+        fb.textContent = `칙칙폭폭! '${q.full}' 완성했어요! 🚂`;
+        beep(659, 0.14); setTimeout(() => beep(880, 0.2), 110);
+        setTimeout(() => {
+          idx++;
+          if (idx >= QUESTIONS.length) {
+            document.getElementById("scoreBadge").textContent = `${QUESTIONS.length} / ${QUESTIONS.length}`;
+            document.getElementById("winOverlay").classList.add("show");
+          } else {
+            render();
+          }
+        }, 780);
+      } else {
+        btn.classList.add("no");
+        fb.className = "feedback err";
+        fb.textContent = `'${q.full}' 소리를 입으로 천천히 발음해 볼까요?`;
+        beep(210, 0.18, "triangle");
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+document.getElementById("replayBtn").onclick = () => {
+  idx = 0;
+  document.getElementById("winOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

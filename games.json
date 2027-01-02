@@ -1,5 +1,51 @@
 [
   {
+    "id": "jangyoon-korean-batchim-train",
+    "number": 150,
+    "title": "받침 칙칙폭폭 기차",
+    "category": "한글·받침",
+    "learning_goal": "그림과 뜻 힌트를 보고 기초 7받침(ㄱ·ㄴ·ㄹ·ㅁ·ㅂ·ㅅ·ㅇ)을 조합해 '곰·달·밥·별·공·책·눈·옷' 8개 낱말을 완성해요.",
+    "description": "기차에 알맞은 받침 자음을 실어 8가지 친숙한 받침 낱말을 소리 내어 완성하는 초1 한글 기초 놀이입니다.",
+    "entry_html": "jangyoon-korean-batchim-train/index.html",
+    "thumb_svg": "jangyoon-korean-batchim-train/thumb.svg",
+    "added_date": "2027-01-02",
+    "tags": [
+      "한글",
+      "받침",
+      "낱말",
+      "초1"
+    ],
+    "path": "jangyoon-korean-batchim-train/index.html",
+    "thumb": "jangyoon-korean-batchim-train/thumb.svg",
+    "thumbnail": "jangyoon-korean-batchim-train/thumb.svg",
+    "date": "2027-01-02",
+    "created": "2027-01-02",
+    "title_ko": "🎮 받침 칙칙폭폭 기차"
+  },
+  {
+    "id": "jangyoon-winter-snowball-add10",
+    "number": 149,
+    "title": "겨울 눈사람 10 만들기",
+    "category": "수·연산",
+    "learning_goal": "주어진 수(2~9)와 빈 동그라미 힌트를 보고 합이 10이 되는 짝꿍 숫자(10의 보수)를 빠르게 찾고 덧셈식을 완성해요.",
+    "description": "겨울 눈사람 배에 적힌 숫자에 알맞은 눈뭉치 숫자를 더해 10을 완성하며 8마리 눈사람을 꾸미는 초1 수 감각 놀이입니다.",
+    "entry_html": "jangyoon-winter-snowball-add10/index.html",
+    "thumb_svg": "jangyoon-winter-snowball-add10/thumb.svg",
+    "added_date": "2027-01-02",
+    "tags": [
+      "10의보수",
+      "덧셈",
+      "눈사람",
+      "초1"
+    ],
+    "path": "jangyoon-winter-snowball-add10/index.html",
+    "thumb": "jangyoon-winter-snowball-add10/thumb.svg",
+    "thumbnail": "jangyoon-winter-snowball-add10/thumb.svg",
+    "date": "2027-01-02",
+    "created": "2027-01-02",
+    "title_ko": "🎮 겨울 눈사람 10 만들기"
+  },
+  {
     "id": "jangyoon-korean-antonym-kite",
     "number": 148,
     "title": "신정 반대말 연날리기",

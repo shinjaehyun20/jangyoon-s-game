@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>겨울 눈사람 10 만들기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#E0F2FE 0%,#F0F9FF 55%,#FFFFFF 100%);color:#0F172A;user-select:none}
+.app{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;padding:12px 14px 14px;gap:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.home-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:#FFFFFF;border:2px solid #0284C7;color:#0369A1;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 2px 0 #BAE6FD}
+.title-wrap{text-align:center;flex:1}
+.title-wrap h1{font-size:19px;font-weight:900;color:#0C4A6E;letter-spacing:-0.4px}
+.badge{padding:6px 12px;border-radius:999px;background:#DBEAFE;border:2px solid #3B82F6;font-size:14px;font-weight:900;color:#1D4ED8}
+.progress{display:flex;gap:6px;justify-content:center;flex-shrink:0}
+.dot{width:24px;height:10px;border-radius:999px;background:#E2E8F0;transition:all .25s}
+.dot.done{background:#38BDF8}
+.dot.now{background:#0284C7;width:34px}
+.stage{flex:1;min-height:0;background:#FFFFFF;border-radius:24px;border:3px solid #7DD3FC;box-shadow:0 8px 20px rgba(2,132,199,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px}
+.prompt-box{width:100%;text-align:center;background:#F0F9FF;border:2px dashed #38BDF8;border-radius:16px;padding:10px 12px}
+.prompt-sub{font-size:13px;font-weight:700;color:#0369A1;margin-bottom:2px}
+.prompt-main{font-size:18px;font-weight:900;color:#0F172A;word-break:keep-all}
+.snowman-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.snowman-svg{height:min(100%,195px);width:auto}
+.eq-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.eq-row{display:flex;align-items:center;gap:8px;font-size:32px;font-weight:900;color:#0F172A}
+.num-pill{min-width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
+.num-given{background:#DBEAFE;color:#1D4ED8;border:3px solid #60A5FA}
+.num-blank{background:#FEF9C3;color:#B45309;border:3px dashed #F59E0B}
+.num-ten{background:#DCFCE7;color:#15803D;border:3px solid #4ADE80}
+.hint-dots{display:flex;flex-wrap:wrap;gap:5px;max-width:160px;justify-content:center}
+.hdot{width:14px;height:14px;border-radius:50%;background:#38BDF8;border:2px solid #0284C7}
+.hdot.empty{background:#F1F5F9;border:2px dashed #94A3B8}
+.feedback{min-height:24px;font-size:15px;font-weight:800;color:#0F766E;text-align:center}
+.feedback.err{color:#DC2626}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;flex-shrink:0}
+.choice-btn{padding:14px 8px;border-radius:18px;border:3px solid #7DD3FC;background:#F0F9FF;font-size:24px;font-weight:900;color:#0C4A6E;cursor:pointer;box-shadow:0 4px 0 #0284C7;transition:transform .1s,background .15s}
+.choice-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0284C7}
+.choice-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#166534;box-shadow:0 4px 0 #16A34A}
+.choice-btn.no{background:#FEE2E2;border-color:#EF4444;color:#991B1B;box-shadow:0 4px 0 #EF4444}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#FFFFFF;border-radius:26px;border:4px solid #0284C7;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+.modal .icon{font-size:54px;line-height:1.1;margin-bottom:8px}
+.modal h2{font-size:22px;font-weight:900;color:#0C4A6E;margin-bottom:8px}
+.modal p{font-size:15px;font-weight:700;color:#475569;line-height:1.5;margin-bottom:16px;word-break:keep-all}
+.modal-btns{display:flex;gap:10px}
+.btn-primary,.btn-sub{flex:1;padding:13px 10px;border-radius:16px;font-size:16px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:#0284C7;color:#FFFFFF;border:none;box-shadow:0 4px 0 #075985}
+.btn-sub{background:#F0F9FF;color:#0C4A6E;border:2px solid #38BDF8}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="home-btn" href="../index.html">← 홈으로</a>
+    <div class="title-wrap"><h1>⛄ 눈사람 10 만들기</h1></div>
+    <div class="badge" id="scoreBadge">0 / 8</div>
+  </header>
+  <div class="progress" id="progressBar"></div>
+  <main class="stage">
+    <div class="prompt-box">
+      <div class="prompt-sub" id="sceneLabel">눈뭉치 두 개를 더해 10을 만들어요!</div>
+      <div class="prompt-main" id="promptMain">빈칸에 들어갈 숫자는 얼마일까요?</div>
+    </div>
+    <div class="snowman-area">
+      <svg class="snowman-svg" viewBox="0 0 130 190" aria-label="겨울 눈사람">
+        <rect x="42" y="10" width="46" height="22" rx="6" fill="#EF4444"/>
+        <rect x="32" y="28" width="66" height="9" rx="4" fill="#DC2626"/>
+        <circle cx="65" cy="64" r="30" fill="#F8FAFC" stroke="#38BDF8" stroke-width="4"/>
+        <circle cx="55" cy="58" r="3.5" fill="#0F172A"/>
+        <circle cx="75" cy="58" r="3.5" fill="#0F172A"/>
+        <polygon points="65,64 78,68 65,71" fill="#F97316"/>
+        <rect x="41" y="88" width="48" height="11" rx="5" fill="#F59E0B"/>
+        <circle cx="65" cy="136" r="42" fill="#F8FAFC" stroke="#38BDF8" stroke-width="4"/>
+        <text id="topNumSvg" x="65" y="146" text-anchor="middle" font-size="30" font-weight="900" fill="#0369A1">7</text>
+      </svg>
+      <div class="eq-box">
+        <div class="eq-row">
+          <span class="num-pill num-given" id="givenNum">7</span>
+          <span>+</span>
+          <span class="num-pill num-blank" id="blankNum">?</span>
+          <span>=</span>
+          <span class="num-pill num-ten">10</span>
+        </div>
+        <div class="hint-dots" id="hintDots"></div>
+      </div>
+    </div>
+    <div class="feedback" id="feedback">파란 동그라미와 빈 동그라미를 함께 세어 보아요!</div>
+  </main>
+  <section class="choices" id="choices"></section>
+</div>
+<div class="overlay" id="winOverlay">
+  <div class="modal">
+    <div class="icon">⛄🎉</div>
+    <h2>10 만들기 눈사람 박사!</h2>
+    <p>여덟 마리 겨울 눈사람을 모두 완성했어요!<br>10의 짝꿍 숫자를 정말 잘 찾았어요.</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="replayBtn">다시 하기</button>
+      <a class="btn-sub" href="../index.html">홈으로</a>
+    </div>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {a:7, ans:3, opts:[3,2,4,5], scene:"❄️ 첫 번째 눈사람을 굴려요"},
+  {a:5, ans:5, opts:[5,4,6,3], scene:"🧣 따뜻한 목도리를 둘러요"},
+  {a:8, ans:2, opts:[2,1,3,4], scene:"🥕 당근 코를 쏙 붙여요"},
+  {a:4, ans:6, opts:[6,5,7,4], scene:"🎩 빨간 모자를 씌워요"},
+  {a:9, ans:1, opts:[1,2,3,0], scene:"🧤 장갑 낀 손을 달아요"},
+  {a:3, ans:7, opts:[7,6,8,5], scene:"⭐ 반짝반짝 단추를 달아요"},
+  {a:6, ans:4, opts:[4,3,5,6], scene:"🎄 눈밭 친구와 인사해요"},
+  {a:2, ans:8, opts:[8,7,9,6], scene:"⛄ 마지막 대장 눈사람 완성!"}
+];
+let idx = 0, locked = false, audioCtx = null;
+function beep(freq, dur, type="sine") {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function render() {
+  locked = false;
+  const q = QUESTIONS[idx];
+  document.getElementById("scoreBadge").textContent = `${idx} / ${QUESTIONS.length}`;
+  document.getElementById("sceneLabel").textContent = q.scene;
+  document.getElementById("givenNum").textContent = q.a;
+  document.getElementById("topNumSvg").textContent = q.a;
+  document.getElementById("blankNum").textContent = "?";
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = `${q.a}에 몇을 더하면 10이 될까요?`;
+  const hd = document.getElementById("hintDots");
+  hd.innerHTML = Array.from({length:10}, (_,i) => `<span class="hdot ${i<q.a?'':'empty'}"></span>`).join("");
+  document.getElementById("progressBar").innerHTML = QUESTIONS.map((_, i) => `<span class="dot ${i<idx?'done':i===idx?'now':''}"></span>`).join("");
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (locked) return;
+      if (opt === q.ans) {
+        locked = true;
+        btn.classList.add("ok");
+        document.getElementById("blankNum").textContent = opt;
+        fb.className = "feedback";
+        fb.textContent = `딩동댕! ${q.a} + ${q.ans} = 10이에요! ⛄`;
+        beep(587, 0.14); setTimeout(() => beep(880, 0.2), 110);
+        setTimeout(() => {
+          idx++;
+          if (idx >= QUESTIONS.length) {
+            document.getElementById("scoreBadge").textContent = `${QUESTIONS.length} / ${QUESTIONS.length}`;
+            document.getElementById("winOverlay").classList.add("show");
+          } else {
+            render();
+          }
+        }, 760);
+      } else {
+        btn.classList.add("no");
+        fb.className = "feedback err";
+        fb.textContent = "빈 동그라미 개수를 하나씩 세어 볼까요?";
+        beep(220, 0.18, "triangle");
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+document.getElementById("replayBtn").onclick = () => {
+  idx = 0;
+  document.getElementById("winOverlay").classList.remove("show");
+  render();
+};
+render();
+</script>
+</body>
+</html>

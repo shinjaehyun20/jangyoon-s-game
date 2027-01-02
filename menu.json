@@ -65,6 +65,16 @@
     "label": "어린이 추천",
     "items": [
       {
+        "id": "jangyoon-winter-snowball-add10",
+        "title": "🎮 겨울 눈사람 10 만들기",
+        "path": "jangyoon-winter-snowball-add10/index.html"
+      },
+      {
+        "id": "jangyoon-korean-batchim-train",
+        "title": "🎮 받침 칙칙폭폭 기차",
+        "path": "jangyoon-korean-batchim-train/index.html"
+      },
+      {
         "id": "jangyoon-newyear-clock-sunrise",
         "title": "🎮 새해 해돋이 시계 맞추기",
         "path": "jangyoon-newyear-clock-sunrise/index.html"

@@ -2,14 +2,14 @@
 <div align="center">
 
 <a href="https://shinjaehyun20.github.io/jangyoon-s-game/">
-  <img src="docs/assets/portfolio-hero.svg" alt="장윤이 게임 놀이터 · 450개의 게임을 한 곳에서" width="100%" />
+  <img src="docs/assets/portfolio-hero.svg" alt="장윤이 게임 놀이터 · 452개의 게임을 한 곳에서" width="100%" />
 </a>
 
 # 🕹️ 장윤이 게임 놀이터 · Jangyoon's Game Arcade
 
-> **설치 없이 바로 여는, 터치 중심 어린이 미니게임 450개 · 450 Zero-Install Browser Games for Kids & Families (3D · 2P · Learning)**
+> **설치 없이 바로 여는, 터치 중심 어린이 미니게임 452개 · 452 Zero-Install Browser Games for Kids & Families (3D · 2P · Learning)**
 
-[![Games](https://img.shields.io/badge/games-450-6C5CE7?style=flat-square)](CATALOG.md)
+[![Games](https://img.shields.io/badge/games-452-6C5CE7?style=flat-square)](CATALOG.md)
 [![3D & Canvas](https://img.shields.io/badge/engine-Three.js_%2B_Canvas_2D-00B894?style=flat-square)](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d)
 [![Play Live](https://img.shields.io/badge/play-GitHub_Pages-FF5A5F?style=flat-square)](https://shinjaehyun20.github.io/jangyoon-s-game/)
 [![Zero Install](https://img.shields.io/badge/install-None_(Instant_Play)-FFB703?style=flat-square)](#-빠른-실행--로컬-테스트)
@@ -18,7 +18,7 @@
 
 <h3>
   <a href="https://shinjaehyun20.github.io/jangyoon-s-game/">🚀 지금 바로 플레이하기 (Play Live)</a> ·
-  <a href="CATALOG.md">📚 450개의 게임을 한눈에 보기 (전체 도감)</a> ·
+  <a href="CATALOG.md">📚 452개의 게임을 한눈에 보기 (전체 도감)</a> ·
   <a href="https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d">🏎️ 3D 게임</a>
 </h3>
 
@@ -90,17 +90,18 @@
 | **🏎️ 3D 레이싱·액션** — 솔라 코스트 그랑프리 3D · 별길 요새 · 구름섬 공방 (터치·키보드) | [3D 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=3d) |
 | **👨‍👧 아빠와 함께 (2인)** — 에이펙스 드라이브 화면 분할 · 협동 놀이 (WASD + 방향키) | [2인 게임 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/?group=family) |
 | **📚 한글·수학·시계** — 달 로켓 수학 · 초성 마술 모자 · 시계 빵집 30분 오븐 | [아케이드 열기 →](https://shinjaehyun20.github.io/jangyoon-s-game/) |
-| **🎨 만들기·모험·전통** — 색칠 놀이 · 우봉고 · 스도쿠 · 터널 달리기 · 제기차기 | [전체 450개 목록 (`CATALOG.md`) →](CATALOG.md) |
+| **🎨 만들기·모험·전통** — 색칠 놀이 · 우봉고 · 스도쿠 · 터널 달리기 · 제기차기 | [전체 452개 목록 (`CATALOG.md`) →](CATALOG.md) |
 
 ---
 
 ## 📚 전체 게임 목록 & 최근 업데이트
 
 > 모바일 GitHub 앱에서도 빠르게 열람할 수 있도록 418개 전체 표는 전용 도감 문서로 분리했습니다.
-> - 📖 **[전체 450개 게임 목록 바로가기 (`CATALOG.md`)](CATALOG.md)**
+> - 📖 **[전체 452개 게임 목록 바로가기 (`CATALOG.md`)](CATALOG.md)**
 > - 🕒 **[전체 업데이트 이력 보기 (`CHANGES.md`)](CHANGES.md)** · **[프로젝트 현황 (`STATUS.md`)](STATUS.md)**
 
 ## 최근 변경사항 (2027-01)
+- 2027-01-02: [🎮 받침 칙칙폭폭 기차](jangyoon-korean-batchim-train/index.html), [🎮 겨울 눈사람 10 만들기](jangyoon-winter-snowball-add10/index.html) (총 452개)
 - 2027-01-01: [🎮 신정 반대말 연날리기](jangyoon-korean-antonym-kite/index.html), [🎮 새해 해돋이 시계 맞추기](jangyoon-newyear-clock-sunrise/index.html) (총 450개)
 
 ## 최근 변경사항 (2026-12)

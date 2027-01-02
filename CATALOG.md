@@ -1,8 +1,8 @@
-# 📚 장윤이 게임 놀이터 전체 도감 (450개)
+# 📚 장윤이 게임 놀이터 전체 도감 (452개)
 
 > [← README로 돌아가기](README.md) · [🚀 지금 바로 플레이](https://shinjaehyun20.github.io/jangyoon-s-game/)
 
-총 **450개**의 무료 브라우저 미니게임 전체 목록입니다.
+총 **452개**의 무료 브라우저 미니게임 전체 목록입니다.
 
 | # | 게임 | 설명 | 카테고리 | 바로 실행 |
 |---:|---|---|---|---|
@@ -456,3 +456,5 @@
 | 448 | [🎮 받침 기차 연결하기 (`jangyoon-final-consonant-train`)](./jangyoon-final-consonant-train/index.html) | 그림과 초성·중성을 보고 알맞은 받침(ㄱ·ㄴ·ㄹ·ㅁ·ㅂ·ㅇ) 기차 칸을 연결해 6량 새해 기차를 출발시키는 한글 받침 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-final-consonant-train/) |
 | 449 | [🎮 새해 해돋이 시계 맞추기 (`jangyoon-newyear-clock-sunrise`)](./jangyoon-newyear-clock-sunrise/index.html) | 7시 해돋이부터 8시 30분 떡국, 11시 30분 연날리기, 9시 30분 취침까지 새해 하루 일과 8개 아날로그 시계를 읽고 맞추는 초1 시각 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-newyear-clock-sunrise/) |
 | 450 | [🎮 신정 반대말 연날리기 (`jangyoon-korean-antonym-kite`)](./jangyoon-korean-antonym-kite/index.html) | 방패연에 적힌 낱말의 반대말을 골라 새해 푸른 하늘로 연을 높이 띄우는 초1 국어 어휘 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-korean-antonym-kite/) |
+| 451 | [🎮 겨울 눈사람 10 만들기 (`jangyoon-winter-snowball-add10`)](./jangyoon-winter-snowball-add10/index.html) | 겨울 눈사람 배에 적힌 숫자에 알맞은 눈뭉치 숫자를 더해 10을 완성하며 8마리 눈사람을 꾸미는 초1 수 감각 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-winter-snowball-add10/) |
+| 452 | [🎮 받침 칙칙폭폭 기차 (`jangyoon-korean-batchim-train`)](./jangyoon-korean-batchim-train/index.html) | 기차에 알맞은 받침 자음을 실어 8가지 친숙한 받침 낱말을 소리 내어 완성하는 초1 한글 기초 놀이입니다. | 어린이/아케이드 | [플레이](https://shinjaehyun20.github.io/jangyoon-s-game/jangyoon-korean-batchim-train/) |
